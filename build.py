@@ -15,16 +15,16 @@ TOOLS = [
         slug="trading",
         name="Trading tool",
         status="build",
-        one="A trading tool I'm building for my own use first.",
-        what="A tool to support how I trade. I'm building it for myself before anyone else, so it has to earn its place in my own routine.",
-        why="I'd rather build the tool I need than rent one that almost fits. Building it also forces me to write down exactly how I make decisions.",
+        one="A trading tool built around rules, not gut feel. I'm building it for my own use first.",
+        what="Alongside ad accounts, I manage money in the stock market. This tool is for that work: it turns the way I pick, size and exit trades into written rules I can check before any money moves. I'm its first user, so it has to earn its place in my own routine.",
+        why="Markets punish decisions made on a feeling, the same way ad accounts do. Writing my process down as a tool forces me to be exact about it, and shows me quickly where I'm fooling myself.",
     ),
     dict(
         slug="performance-marketing",
         name="Performance marketing tool",
         status="build",
-        one="A tool shaped by what running ad accounts every day has taught me.",
-        what="A tool for the performance marketing work I do every day. It comes straight out of client work: the checks, reports and decisions I repeat across accounts.",
+        one="A tool for finding where an ad budget is leaking, shaped by running accounts every day.",
+        what="I manage ₹5 Cr+ in monthly ad spend across Meta, Google and ChatGPT Ads. The same questions come up in every account: where is the money leaking, which leads are real, what changed this week. This tool is my way of answering them the same way every time, instead of by hand.",
         why="The best tools I use were built by people who do the job. I do this job daily, so I'm building the one I wish I had.",
     ),
 ]
@@ -181,15 +181,17 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
       </div>
       <div class="two-col">
         <div class="prose">
-          <p class="rv">I'm <strong>Vishnuprasad N S</strong>. Most people call me Vishnu. Day to day I'm a performance marketer: I run paid advertising where every rupee has to justify itself, and I'm judged on numbers, not on how the deck looks.</p>
-          <p class="rv" style="--i:1">That habit of <strong>trusting numbers over opinions</strong> is what I'm now pointing at my own ideas. I'm building tools I need myself, and I'd rather ship something small and real than talk about something big.</p>
+          <p class="rv">I'm <strong>Vishnuprasad N S</strong>. Most people call me Vishnu. I've spent years inside ad accounts, running them rather than writing decks about them. Today I manage <strong>₹5 Cr+ in monthly ad spend</strong> across real estate, healthcare, education, e-commerce and hospitality.</p>
+          <p class="rv" style="--i:1">I also manage investor accounts in the stock market and run my own venture. Having my own money at risk changed how I treat other people's budgets: <strong>I trust numbers over opinions</strong>, and I optimise for returns, not reports.</p>
+          <p class="rv" style="--i:1">Now I'm pointing that habit at my own ideas, building the tools I need myself. I'd rather ship something small and real than talk about something big.</p>
           <p class="rv" style="--i:2">I build in public. This site is the long version: one page per thing I'm working on. Instagram is the short version, as it happens.</p>
         </div>
         <div class="facts">
           <div class="fact wide rv"><b>Meta · Google · ChatGPT</b><span>Ad platforms I run</span></div>
+          <div class="fact rv" style="--i:1"><b>₹5 Cr+</b><span>Ad spend managed monthly</span></div>
           <div class="fact rv" style="--i:1"><b>{len(TOOLS)} tools</b><span>Currently in build</span></div>
           <div class="fact rv" style="--i:2"><b>@vixnue</b><span>Where the journey is posted</span></div>
-          <div class="fact rv" style="--i:3"><b>Open</b><span>For new ad clients</span></div>
+          
         </div>
       </div>
     </div>
@@ -251,7 +253,7 @@ for t in TOOLS:
          f"""  <section class="hero wrap" aria-label="{t['name']}">
     <a class="crumb" href="/tools/">← All tools</a>
     <div class="hero-eyebrow"><span class="lbl">Tool</span>{chip(t['status'])}</div>
-    <h1 class="d">{t['name']}</h1>
+    <h1 class="d tight">{t['name']}</h1>
     <p class="hero-sub">{t['one']}</p>
   </section>
   <section class="section sep" aria-label="About this tool">
@@ -265,6 +267,7 @@ for t in TOOLS:
       <div class="facts" style="grid-template-columns:1fr">
         <div class="fact"><b>In build</b><span>Status</span></div>
         <div class="fact"><b>Myself, first</b><span>Who it's for right now</span></div>
+        <div class="fact"><b>Not for sale</b><span>No signup, no pricing yet</span></div>
       </div>
     </div>
   </section>
