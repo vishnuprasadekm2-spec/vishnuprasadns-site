@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/site.css?v=9">
 </head>
 <body>
 <header class="nav">
@@ -47,8 +47,50 @@
     <div class="wrap">
       <h2 class="lbl" id="ways-h" style="margin-bottom:22px">Two ways in. Choose one.</h2>
       <div class="ways">
-        <a class="way rv" href="/invest/?as=investor#enquire" data-pick="An investor"><i>01</i><b>Invest in what I'm building</b><span>Noxspire and Dresser Crab are at an early stage and open to the right backers. If one of them is the kind of thing you support, I'd like to hear from you.</span><u>I want to invest →</u></a>
+        <a class="way rv" href="/invest/?as=investor#enquire" data-pick="An investor"><i>01</i><b>Invest in what I'm building</b><span>All five of my products are open to the right backers. Pick one below, or tell me which kind of thing you support.</span><u>I want to invest →</u></a>
         <a class="way rv" style="--i:1" href="/invest/?as=idea#enquire" data-pick="Someone with an idea to build"><i>02</i><b>Bring an idea, build it with me</b><span>You have the idea and the capital. I bring the product, the brand, the marketing and the build. We agree who owns what before any work starts.</span><u>I have an idea →</u></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule" aria-labelledby="open-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="lbl">Open to investment · 05 products</span>
+        <h2 class="d" id="open-h">Choose what <em>to back.</em></h2>
+        <p>Tap a product to enquire about it. Each one also has a full page under Work.</p>
+      </div>
+      <div class="index">
+        <a class="row rv" href="/invest/?as=investor&amp;in=noxspire#enquire" data-in="noxspire">
+          <span class="row-n">01</span>
+          <span class="row-name">Noxspire</span>
+          <span class="row-meta"><span class="row-kind">Software · AI for ads</span><span class="status build">Pre-launch</span></span>
+          <span class="row-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="row rv" href="/invest/?as=investor&amp;in=stock-sense#enquire" data-in="stock-sense">
+          <span class="row-n">02</span>
+          <span class="row-name">Stock Sense</span>
+          <span class="row-meta"><span class="row-kind">Software · Algo trading</span><span class="status build">Private · in testing</span></span>
+          <span class="row-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="row rv" href="/invest/?as=investor&amp;in=punch-edit#enquire" data-in="punch-edit">
+          <span class="row-n">03</span>
+          <span class="row-name">Punch Edit</span>
+          <span class="row-meta"><span class="row-kind">Software · Video editing</span><span class="status live">In personal use</span></span>
+          <span class="row-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="row rv" href="/invest/?as=investor&amp;in=dresser-crab#enquire" data-in="dresser-crab">
+          <span class="row-n">04</span>
+          <span class="row-name">Dresser Crab</span>
+          <span class="row-meta"><span class="row-kind">Clothing brand · Streetwear</span><span class="status build">Pre-launch</span></span>
+          <span class="row-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="row rv" href="/invest/?as=investor&amp;in=tantara#enquire" data-in="tantara">
+          <span class="row-n">05</span>
+          <span class="row-name">Tantara</span>
+          <span class="row-meta"><span class="row-kind">Clothing brand · Ethnic wear</span><span class="status build">In build</span></span>
+          <span class="row-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -95,8 +137,12 @@
           <div class="field"><label class="lbl" for="i-what">Interested in</label>
             <select id="i-what" name="Interested in">
               <option value="">Not sure yet</option>
-              <option>Noxspire</option>
-              <option>Dresser Crab</option>
+              <option data-in="noxspire">Noxspire</option>
+              <option data-in="stock-sense">Stock Sense</option>
+              <option data-in="punch-edit">Punch Edit</option>
+              <option data-in="dresser-crab">Dresser Crab</option>
+              <option data-in="tantara">Tantara</option>
+              <option>More than one of them</option>
               <option>My own idea</option>
               <option>Something else</option>
             </select></div>
@@ -125,6 +171,6 @@
     <small>© 2026 Vishnuprasad N S</small>
   </div>
 </footer>
-<script src="/assets/site.js?v=8" defer></script>
+<script src="/assets/site.js?v=9" defer></script>
 </body>
 </html>

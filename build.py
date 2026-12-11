@@ -22,7 +22,7 @@ PROJECTS = [
         line="Paid advertising for businesses that want returns, not reports.",
     ),
     dict(
-        slug="noxspire", name="Noxspire", kind="Software · AI for ads", invest=True,
+        slug="noxspire", name="Noxspire", kind="Software · AI for ads",
         status=("build", "Pre-launch"),
         line="AI for Google Ads and Meta Ads. It audits your accounts and changes nothing until you approve it.",
         desc="Noxspire is an AI performance marketer Vishnuprasad N S is building: it audits Google Ads and Meta Ads accounts and makes changes only when you approve them.",
@@ -100,7 +100,7 @@ PROJECTS = [
         link=("See it in use on Instagram", INSTAGRAM),
     ),
     dict(
-        slug="dresser-crab", name="Dresser Crab", kind="Clothing brand · Streetwear", invest=True,
+        slug="dresser-crab", name="Dresser Crab", kind="Clothing brand · Streetwear",
         status=("build", "Pre-launch"),
         line="Dress to Blend. Blend to Thieve. Premium oversized streetwear, made in India.",
         desc="Dresser Crab is the premium oversized streetwear brand founded by Vishnuprasad N S. India-first and online-first, built around a heavyweight oversized T-shirt.",
@@ -192,7 +192,7 @@ def page(path, title, desc, body, graph, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/site.css?v=9">
 </head>
 <body>
 <header class="nav">
@@ -224,7 +224,7 @@ def page(path, title, desc, body, graph, current=""):
     <small>© 2026 Vishnuprasad N S</small>
   </div>
 </footer>
-<script src="/assets/site.js?v=8" defer></script>
+<script src="/assets/site.js?v=9" defer></script>
 </body>
 </html>
 """)
@@ -236,6 +236,11 @@ def status(s):
 
 PHOTO = """<img class="photo-light" src="/assets/hero-light.webp" alt="Portrait of Vishnuprasad N S" width="1344" height="756">
         <img class="photo-dark" src="/assets/hero-dark.webp" alt="Portrait of Vishnuprasad N S" width="1344" height="756" loading="lazy">"""
+
+OWN = [p for p in PROJECTS if not p.get("external")]
+for p in OWN:
+    p["invest"] = True
+NAMES = ", ".join(p["name"] for p in OWN[:-1]) + " and " + OWN[-1]["name"]
 
 # ── HOME ──
 rows = "\n".join(f"""      <a class="row rv" style="--i:{i}" href="/{p['slug']}/">
@@ -276,7 +281,7 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
       <h2 class="d" id="invest-h" style="margin-top:20px">Invest in what <em>I'm building.</em></h2>
       <p>I'm looking for investors for my products and the ideas behind them. Back one that already exists, or bring an idea of your own and I'll build it with you.</p>
       <div class="ways">
-        <a class="way rv" href="/invest/?as=investor#enquire" data-pick="An investor"><i>01</i><b>Invest in what I'm building</b><span>Noxspire and Dresser Crab are at an early stage and open to the right backers. Every product has its own page below.</span><u>I want to invest →</u></a>
+        <a class="way rv" href="/invest/?as=investor#enquire" data-pick="An investor"><i>01</i><b>Invest in what I'm building</b><span>All five of my products are open to the right backers: {NAMES}. Each has its own page below.</span><u>I want to invest →</u></a>
         <a class="way rv" style="--i:1" href="/invest/?as=idea#enquire" data-pick="Someone with an idea to build"><i>02</i><b>Bring an idea, build it with me</b><span>You bring the idea and the capital. I bring the product, the brand and the marketing.</span><u>I have an idea →</u></a>
       </div>
       <a class="tlink" href="/invest/" style="display:inline-block;margin-top:28px">How it works →</a>
@@ -439,7 +444,7 @@ for i, p in enumerate(PROJECTS):
           <p>{p['state']}</p>
           <p class="note">Progress is posted on <a href="{INSTAGRAM}" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">Instagram @vixnue</a> as it happens.</p>{link}
 {f"""          <p>{p['name']} is open to investors.</p>
-          <a class="btn btn-solid" href="/invest/#enquire" style="justify-self:start">Invest in {p['name']}</a>
+          <a class="btn btn-solid" href="/invest/?as=investor&amp;in={p['slug']}#enquire" style="justify-self:start">Invest in {p['name']}</a>
 """ if p.get("invest") else ""}          <a class="tlink" href="{WA}" target="_blank" rel="noopener" style="justify-self:start">Ask me about {p['name']} →</a>
       </div>
     </div>
@@ -470,8 +475,26 @@ page("/invest/", "Invest or build with Vishnuprasad N S",
     <div class="wrap">
       <h2 class="lbl" id="ways-h" style="margin-bottom:22px">Two ways in. Choose one.</h2>
       <div class="ways">
-        <a class="way rv" href="/invest/?as=investor#enquire" data-pick="An investor"><i>01</i><b>Invest in what I'm building</b><span>Noxspire and Dresser Crab are at an early stage and open to the right backers. If one of them is the kind of thing you support, I'd like to hear from you.</span><u>I want to invest →</u></a>
+        <a class="way rv" href="/invest/?as=investor#enquire" data-pick="An investor"><i>01</i><b>Invest in what I'm building</b><span>All five of my products are open to the right backers. Pick one below, or tell me which kind of thing you support.</span><u>I want to invest →</u></a>
         <a class="way rv" style="--i:1" href="/invest/?as=idea#enquire" data-pick="Someone with an idea to build"><i>02</i><b>Bring an idea, build it with me</b><span>You have the idea and the capital. I bring the product, the brand, the marketing and the build. We agree who owns what before any work starts.</span><u>I have an idea →</u></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule" aria-labelledby="open-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="lbl">Open to investment · {len(OWN):02d} products</span>
+        <h2 class="d" id="open-h">Choose what <em>to back.</em></h2>
+        <p>Tap a product to enquire about it. Each one also has a full page under Work.</p>
+      </div>
+      <div class="index">
+{chr(10).join(f"""        <a class="row rv" href="/invest/?as=investor&amp;in={p['slug']}#enquire" data-in="{p['slug']}">
+          <span class="row-n">{i:02d}</span>
+          <span class="row-name">{p['name']}</span>
+          <span class="row-meta"><span class="row-kind">{p['kind']}</span>{status(p['status'])}</span>
+          <span class="row-arrow" aria-hidden="true">→</span>
+        </a>""" for i, p in enumerate(OWN, start=1))}
       </div>
     </div>
   </section>
@@ -522,8 +545,8 @@ page("/invest/", "Invest or build with Vishnuprasad N S",
           <div class="field"><label class="lbl" for="i-what">Interested in</label>
             <select id="i-what" name="Interested in">
               <option value="">Not sure yet</option>
-              <option>Noxspire</option>
-              <option>Dresser Crab</option>
+{chr(10).join(f'              <option data-in="{p["slug"]}">{p["name"]}</option>' for p in OWN)}
+              <option>More than one of them</option>
               <option>My own idea</option>
               <option>Something else</option>
             </select></div>
