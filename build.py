@@ -67,7 +67,11 @@ PROJECTS = [
         ],
         why="I manage money in the markets as well as in ad accounts. Both punish decisions made on a feeling. Building the tool forces me to be exact about my own process.",
         shots=[
-            ("stock-sense-1.jpg", "A private desk", "Stock Sense sits behind a sign-in. The screens inside show live account data, so they are not published here."),
+            ("stock-sense-1.jpg", "The dashboard", "Indian indices, currencies and gold along the top. Below it, the account balance, open trades and live signals. Shown here on a demo paper account."),
+            ("stock-sense-2.jpg", "Live charts", "Candles from one minute to one month, with moving averages and RSI, and the state of any open trade underneath."),
+            ("stock-sense-3.jpg", "Indian stocks", "A live NSE watchlist, and a scan that checks every stock against the tested rules."),
+            ("stock-sense-4.jpg", "Forex and gold", "Gold and the major currency pairs, each with a switch that allows or blocks trading in it."),
+            ("stock-sense-5.jpg", "Alerts on your phone", "Every trade call and exit goes to Telegram and WhatsApp, with a daily and weekly summary."),
         ],
         state="Stock Sense is a personal tool, in testing and mostly paper trading. It is not a product, not open to the public, and nothing on this page is investment advice or a claim about returns.",
     ),
@@ -192,7 +196,7 @@ def page(path, title, desc, body, graph, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/site.css?v=10">
 </head>
 <body>
 <header class="nav">
@@ -224,7 +228,7 @@ def page(path, title, desc, body, graph, current=""):
     <small>© 2026 Vishnuprasad N S</small>
   </div>
 </footer>
-<script src="/assets/site.js?v=9" defer></script>
+<script src="/assets/site.js?v=10" defer></script>
 </body>
 </html>
 """)
