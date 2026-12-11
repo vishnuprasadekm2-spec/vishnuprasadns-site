@@ -953,7 +953,9 @@ document.getElementById('audit-form').addEventListener('submit', e => {
   const msg = "Hi Vishnu, I'd like a free 30-min audit of my ad accounts.\n\n" +
     'Name: ' + name + '\n' + (company ? 'Company: ' + company + '\n' : '') +
     'Email: ' + email + '\nMonthly ad budget: ' + budget + "\n\nWhat's not working: " + problem;
-  window.open('https://wa.me/918075706171?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  const waUrl = 'https://wa.me/918075706171?text=' + encodeURIComponent(msg);
+  const waWin = window.open(waUrl, '_blank');
+  if (waWin) { waWin.opener = null; } else { window.location.href = waUrl; }
   document.getElementById('form-btn').style.display = 'none';
   document.getElementById('form-ok').style.display = 'block';
 });

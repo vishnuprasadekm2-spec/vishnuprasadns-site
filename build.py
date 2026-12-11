@@ -192,7 +192,7 @@ def page(path, title, desc, body, graph, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 </head>
 <body>
 <header class="nav">
@@ -224,7 +224,7 @@ def page(path, title, desc, body, graph, current=""):
     <small>© 2026 Vishnuprasad N S</small>
   </div>
 </footer>
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </body>
 </html>
 """)
@@ -253,9 +253,9 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
       <span class="lbl">Vishnuprasad N S</span>
       <span class="lbl">Entrepreneur · India</span>
     </div>
-    <h1 class="d">Marketer, builder, <em>founder.</em></h1>
+    <h1 class="d">I build <em>businesses.</em></h1>
     <div class="hero-foot">
-      <p class="hero-sub">I'm Vishnu. I manage <strong>₹5 Cr+ a month in advertising</strong> for clients, and I build my own software and clothing brands alongside it. This site is the record of all of it.</p>
+      <p class="hero-sub">I'm Vishnu. Advertising is my trade: I manage <strong>₹5 Cr+ a month in ad spend</strong> for clients. Alongside it I build my own software and clothing brands. This site is the record of all of it.</p>
       <div class="cta">
         <a class="btn btn-solid" href="#work">View the work</a>
         <a class="btn btn-line" href="{INSTAGRAM}" target="_blank" rel="noopener">@vixnue</a>
@@ -325,7 +325,7 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
     </div>
   </section>"""
 
-page("/", "Vishnuprasad N S — Marketer, builder, founder",
+page("/", "Vishnuprasad N S — Entrepreneur in advertising, software and fashion",
      "Vishnuprasad N S (Vishnu) is a performance marketer and entrepreneur in India. He manages ₹5 Cr+ in monthly ad spend and builds Noxspire, Stock Sense, Punch Edit, Dresser Crab and Tantara.",
      home,
      [{"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Vishnuprasad N S", "publisher": {"@id": SITE + "/#vishnu-ns"}},
@@ -516,7 +516,8 @@ page("/invest/", "Invest or build with Vishnuprasad N S",
           <div class="field"><label class="lbl" for="i-msg">Tell me more</label><textarea id="i-msg" name="Message" placeholder="What you have in mind, in a few lines." required></textarea></div>
           <button class="btn btn-solid" type="submit">Start the conversation →</button>
           <p class="note">This opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
-          <p class="form-ok" hidden>WhatsApp opened with your details. Press send there and I'll reply personally.</p>
+          <p class="form-err" role="alert" hidden>Please fill in the highlighted fields.</p>
+          <p class="form-ok" role="status" hidden>WhatsApp should now be open with your details. Press send there and I'll reply personally. Didn't open? <a class="wa-link" href="{WA}" target="_blank" rel="noopener">Open WhatsApp</a>.</p>
         </form>
         <p class="fine">This page is an invitation to talk. It is not an offer of shares or securities and not a promise of returns. Early-stage ventures are risky and can lose the money put into them. Any investment would be discussed privately and agreed in writing.</p>
       </div>

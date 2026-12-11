@@ -177,6 +177,11 @@ main{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))}
 .field input::placeholder,.field textarea::placeholder{color:var(--subtle)}
 .form button{justify-self:start;cursor:pointer}
 .form-ok{color:var(--live);font-size:15px}
+.form-ok a{border-bottom:1px solid currentColor}
+.form-err{color:#B3261E;font-size:15px}
+[data-theme="dark"] .form-err{color:#F2877F}
+.field .bad{border-bottom-color:#B3261E}
+[data-theme="dark"] .field .bad{border-bottom-color:#F2877F}
 .fine{color:var(--subtle);font-size:12.5px;line-height:1.7;max-width:46em}
 .invite h2{font-size:clamp(38px,8vw,84px);letter-spacing:-.025em}
 .invite p{color:var(--muted);max-width:34em;margin-block:22px 30px}
