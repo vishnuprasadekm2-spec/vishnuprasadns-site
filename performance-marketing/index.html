@@ -385,6 +385,14 @@ body{font-variant-numeric:lining-nums;}
 .pf-strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;}
 .pf-strip figure{flex:0 0 min(88%,760px);scroll-snap-align:start;aspect-ratio:16/9;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg2);}
 .pf-strip img{width:100%;height:100%;object-fit:cover;}
+
+.phone-row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:8px;}
+.consent{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:13px;line-height:1.55;color:var(--muted);cursor:pointer;}
+.consent input{width:20px;height:20px;margin-top:1px;accent-color:var(--accent);cursor:pointer;}
+.fg .bad,.consent input.bad{border-color:#B3261E!important;outline:2px solid #B3261E;outline-offset:1px;}
+.form-err{color:#B3261E;font-size:13px;font-weight:500;}
+[data-theme="dark"] .form-err{color:#F2877F;}
+[hidden]{display:none!important;}
 </style>
 <link rel="canonical" href="https://vishnuprasadns.com/performance-marketing/">
 <meta property="og:url" content="https://vishnuprasadns.com/performance-marketing/">
@@ -807,12 +815,14 @@ body{font-variant-numeric:lining-nums;}
         </div>
       </div>
       <div class="rv" style="--i:2">
-        <form class="audit-form" id="audit-form" novalidate>
+        <form class="audit-form" id="audit-form" data-vns novalidate>
           <div class="form-row">
-            <div class="fg"><label for="f-name">Your name *</label><input type="text" id="f-name" placeholder="Rahul Sharma" required autocomplete="name"></div>
+            <div class="fg"><label for="f-name">Your name *</label><input type="text" id="f-name" data-name placeholder="Rahul Sharma" required autocomplete="name"></div>
             <div class="fg"><label for="f-company">Company / Brand</label><input type="text" id="f-company" placeholder="Acme Realty" autocomplete="organization"></div>
           </div>
           <div class="fg"><label for="f-email">Email address *</label><input type="email" id="f-email" placeholder="rahul@company.com" required autocomplete="email"></div>
+          <div class="fg"><label for="f-phone">Phone number *</label>
+            <div class="phone-row"><select id="f-cc" data-cc aria-label="Country code"></select><input type="tel" id="f-phone" data-phone inputmode="numeric" autocomplete="tel-national" required></div></div>
           <div class="fg"><label for="f-budget">Monthly ad budget *</label>
             <select id="f-budget" required>
               <option value="">Select a range</option>
@@ -825,6 +835,8 @@ body{font-variant-numeric:lining-nums;}
           </div>
           <div class="fg"><label for="f-problem">What's not working right now? *</label><textarea id="f-problem" placeholder="Tell me what you're spending, what you're getting back, and what's frustrating you. The more specific, the better I can help." required></textarea></div>
           <p class="form-note">This opens WhatsApp with your details filled in — press send and I'll reply within a few hours. A genuine look at your situation, not a sales call.</p>
+          <label class="consent"><input type="checkbox" id="f-consent" data-consent required><span>I agree that Vishnuprasad N S may contact me by phone, WhatsApp or email about this enquiry. *</span></label>
+          <p class="form-err" id="form-err" role="alert" hidden></p>
           <button type="submit" class="form-submit" id="form-btn">Request free audit →</button>
           <div class="form-success" id="form-ok">✓ WhatsApp opened with your details — press send there and I'll reply within a few hours.<br><span style="font-size:12px;opacity:.8;font-weight:400">Didn't open? Message me directly: +91 80757 06171</span></div>
         </form>
@@ -857,6 +869,7 @@ body{font-variant-numeric:lining-nums;}
   </footer>
 </div>
 
+<script src="/assets/forms.js?v=1"></script>
 <script>
 /* ── SCROLL REVEAL ── */
 const revIO = new IntersectionObserver(e => {
@@ -904,7 +917,8 @@ window.addEventListener('scroll', () => {
   document.getElementById('progress-bar').style.width = pct + '%';
   document.getElementById('nav').style.boxShadow = doc.scrollTop > 20 ? '0 1px 24px color-mix(in srgb,var(--ink) 7%,transparent)' : 'none';
   const heroH = heroEl ? heroEl.offsetHeight : 300;
-  floatCta.classList.toggle('show', doc.scrollTop > heroH);
+  const auditTop = document.getElementById('audit').getBoundingClientRect().top;
+  floatCta.classList.toggle('show', doc.scrollTop > heroH && auditTop > innerHeight * 0.6);
 },{passive:true});
 
 /* ── CASE STUDY TOGGLE ── */
@@ -939,22 +953,17 @@ document.querySelectorAll('.faq-q').forEach(q => {
 /* ── FORM ── */
 document.getElementById('audit-form').addEventListener('submit', e => {
   e.preventDefault();
+  const form = e.target, res = window.VNSForm.validate(form), err = document.getElementById('form-err');
+  err.textContent = res.message; err.hidden = !res.bad.length;
+  if (res.bad.length) { res.bad[0].focus(); return; }
   const name = document.getElementById('f-name').value.trim();
   const email = document.getElementById('f-email').value.trim();
   const budget = document.getElementById('f-budget').value;
   const problem = document.getElementById('f-problem').value.trim();
-  ['f-name','f-email','f-budget','f-problem'].forEach(id => document.getElementById(id).style.borderColor = '');
-  if(!name || !email || !budget || !problem) {
-    if(!name) document.getElementById('f-name').style.borderColor = 'var(--accent)';
-    if(!email) document.getElementById('f-email').style.borderColor = 'var(--accent)';
-    if(!budget) document.getElementById('f-budget').style.borderColor = 'var(--accent)';
-    if(!problem) document.getElementById('f-problem').style.borderColor = 'var(--accent)';
-    return;
-  }
   const company = document.getElementById('f-company').value.trim();
   const msg = "Hi Vishnu, I'd like a free 30-min audit of my ad accounts.\n\n" +
     'Name: ' + name + '\n' + (company ? 'Company: ' + company + '\n' : '') +
-    'Email: ' + email + '\nMonthly ad budget: ' + budget + "\n\nWhat's not working: " + problem;
+    'Email: ' + email + '\nPhone: ' + res.phone + '\nMonthly ad budget: ' + budget + "\n\nWhat's not working: " + problem + '\n\nAgreed to be contacted: Yes';
   const waUrl = 'https://wa.me/918075706171?text=' + encodeURIComponent(msg);
   const waWin = window.open(waUrl, '_blank');
   if (waWin) { waWin.opener = null; } else { window.location.href = waUrl; }

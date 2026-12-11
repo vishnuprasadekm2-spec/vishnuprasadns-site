@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 </head>
 <body>
 <header class="nav">
@@ -123,11 +123,13 @@
       <div class="form-card">
         <span class="lbl">Enquiry form</span>
         <h2 class="d" id="enq-h">Start the <em>conversation.</em></h2>
-        <p class="note">Five short fields. I read every message myself and reply personally.</p>
-        <form class="form" data-wa="Hi Vishnu, I'm writing from the Invest page on your website.">
-          <div class="field"><label class="lbl" for="i-name">Your name</label><input id="i-name" name="Name" autocomplete="name" required></div>
-          <div class="field"><label class="lbl" for="i-contact">Email or phone</label><input id="i-contact" name="Contact" autocomplete="email" required></div>
-          <div class="field"><label class="lbl" for="i-who">I am</label>
+        <p class="note">Fields marked * are required. I read every message myself and reply personally.</p>
+        <form class="form" data-vns data-wa="Hi Vishnu, I'm writing from the Invest page on your website.">
+          <div class="field"><label class="lbl" for="i-name">Your name *</label><input id="i-name" name="Name" data-name autocomplete="name" required></div>
+          <div class="field"><label class="lbl" for="i-email">Email *</label><input id="i-email" name="Email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required></div>
+          <div class="field"><label class="lbl" for="i-phone">Phone number *</label>
+            <div class="phone"><select id="i-cc" data-cc aria-label="Country code"></select><input id="i-phone" data-phone type="tel" inputmode="numeric" autocomplete="tel-national" required><input type="hidden" name="Phone"></div></div>
+          <div class="field"><label class="lbl" for="i-who">I am *</label>
             <select id="i-who" name="I am" required>
               <option value="">Choose one</option>
               <option data-as="investor">An investor</option>
@@ -146,7 +148,8 @@
               <option>My own idea</option>
               <option>Something else</option>
             </select></div>
-          <div class="field"><label class="lbl" for="i-msg">Tell me more</label><textarea id="i-msg" name="Message" placeholder="What you have in mind, in a few lines." required></textarea></div>
+          <div class="field"><label class="lbl" for="i-msg">Tell me more *</label><textarea id="i-msg" name="Message" placeholder="What you have in mind, in a few lines." required></textarea></div>
+          <label class="consent"><input type="checkbox" data-consent required><span>I agree that Vishnuprasad N S may contact me by phone, WhatsApp or email about this enquiry. I understand this is a conversation, not an offer of investment. *</span></label>
           <button class="btn btn-solid" type="submit">Start the conversation →</button>
           <p class="note">This opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
           <p class="form-err" role="alert" hidden>Please fill in the highlighted fields.</p>
@@ -171,6 +174,7 @@
     <small>© 2026 Vishnuprasad N S</small>
   </div>
 </footer>
-<script src="/assets/site.js?v=10" defer></script>
+<script src="/assets/forms.js?v=1" defer></script>
+<script src="/assets/site.js?v=11" defer></script>
 </body>
 </html>
