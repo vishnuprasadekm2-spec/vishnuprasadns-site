@@ -20,17 +20,14 @@
     var err = f.querySelector('.form-err'), ok = f.querySelector('.form-ok'), link = f.querySelector('.wa-link');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var bad = [];
-      f.querySelectorAll('[required]').forEach(function (el) {
-        var miss = !String(el.value).trim();
-        el.classList.toggle('bad', miss);
-        el.setAttribute('aria-invalid', miss ? 'true' : 'false');
-        if (miss) bad.push(el);
-      });
-      if (err) err.hidden = !bad.length;
+      var res = window.VNSForm.validate(f), bad = res.bad;
+      var hidden = f.querySelector('input[name="Phone"]');
+      if (hidden) hidden.value = res.phone;
+      if (err) { err.textContent = res.message; err.hidden = !bad.length; }
       if (bad.length) { if (ok) ok.hidden = true; bad[0].focus(); return; }
       var lines = [f.dataset.wa, ''];
       new FormData(f).forEach(function (v, k) { if (String(v).trim()) lines.push(k + ': ' + String(v).trim()); });
+      lines.push('Agreed to be contacted: Yes');
       var url = 'https://wa.me/918075706171?text=' + encodeURIComponent(lines.join('\n'));
       if (link) link.href = url;
       if (ok) ok.hidden = false;
