@@ -146,6 +146,26 @@ main{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))}
 .shots.tall{grid-template-columns:1fr 1fr}
 .shots.tall .wide{grid-column:1/-1}
 
+/* drawn video frames (no real footage) */
+.mocks{display:grid;grid-template-columns:1fr 1fr;gap:32px 20px}
+.mock{container-type:inline-size;position:relative;aspect-ratio:9/16;overflow:hidden;background:radial-gradient(120% 80% at 50% 100%,#4a443d 0%,#26221e 55%,#141210 100%);color:#fff;font-family:var(--sans)}
+.m-cap{position:absolute;left:0;right:0;bottom:22%;text-align:center;font-size:8cqw;font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.55)}
+.m-cap b{color:#fff;font-weight:600}
+.m-ring{position:absolute;top:14%;left:10%;display:flex;align-items:center;gap:5cqw}
+.m-ring i{font-style:normal;display:grid;place-items:center;width:22cqw;height:22cqw;border-radius:50%;border:1.2cqw solid #C9A45C;background:#141210;font-size:12cqw;font-weight:700}
+.m-ring b{font-size:13cqw;font-weight:800;letter-spacing:-.02em}
+.m-cards{position:absolute;top:13%;left:6%;right:6%;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5cqw}
+.m-cards span{aspect-ratio:1;display:flex;flex-direction:column;justify-content:flex-end;padding:3cqw;border-radius:3cqw;background:rgba(20,18,16,.82);font-size:4.6cqw;font-weight:600;line-height:1.15}
+.m-cards span.on{outline:.6cqw solid #C9A45C}
+.m-cards i{font-style:normal;font-size:3.2cqw;font-weight:500;opacity:.55;margin-bottom:auto;align-self:flex-end}
+.m-note{position:absolute;top:13%;left:9%;width:66%;padding:6cqw 6cqw 7cqw;background:#F6EFDF;color:#191613;transform:rotate(-3deg);box-shadow:0 2cqw 5cqw rgba(0,0,0,.35)}
+.m-note em{display:block;font-family:var(--serif);font-size:10cqw;line-height:1}
+.m-note u{display:block;width:62%;height:.9cqw;margin:2.5cqw 0 3.5cqw;background:#FF4320;border-radius:1cqw;transform:rotate(-1.5deg)}
+.m-note small{font-family:var(--serif);font-style:italic;font-size:6.4cqw;line-height:1.2}
+.mocks figcaption{grid-template-columns:1fr}
+.mocks figcaption i{display:none}
+.mocks figcaption span{grid-column:1}
+
 /* forms */
 .form{display:grid;gap:26px;max-width:40em}
 .field{display:grid;gap:6px}
@@ -197,4 +217,8 @@ main{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))}
   .shots{grid-template-columns:1fr 1fr}
   .shots.one{grid-template-columns:1fr}
   .shots.tall{grid-template-columns:repeat(3,1fr)}
+  .mocks{grid-template-columns:repeat(3,1fr);gap:28px;max-width:900px}
+  .mocks figcaption{grid-template-columns:2.4em 1fr}
+  .mocks figcaption i{display:block}
+  .mocks figcaption span{grid-column:2}
 }
