@@ -38,6 +38,25 @@
       if (w) { w.opener = null; } else { window.location.href = url; } // pop-up blocked: open in this tab
     });
   });
+  // A chosen path pre-fills the "I am" field and draws the eye to the form.
+  var who = document.getElementById('i-who'), card = document.querySelector('.form-card');
+  if (who && card) {
+    var pick = function (match) {
+      Array.prototype.forEach.call(who.options, function (o, n) { if (match(o)) who.selectedIndex = n; });
+      card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+    };
+    var as = new URLSearchParams(location.search).get('as');
+    if (as) pick(function (o) { return o.dataset.as === as; });
+    document.querySelectorAll('a.way[data-pick]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        pick(function (o) { return o.text === a.dataset.pick; });
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var first = document.getElementById('i-name');
+        if (first) first.focus({ preventScroll: true });
+      });
+    });
+  }
   var nav = document.querySelector('.nav');
   if (nav) {
     var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
