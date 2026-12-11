@@ -51,7 +51,7 @@ PROJECTS = [
         slug="stock-sense", name="Stock Sense", kind="Software · Algo trading",
         status=("build", "Private · in testing"),
         line="An algorithmic trading desk for Indian stocks, forex, gold and Bitcoin, built for my own use.",
-        desc="Stock Sense is a personal algorithmic trading tool built by Vishnuprasad N S: scanning, backtesting, paper trading and MetaTrader 5 execution across Indian stocks, forex, gold and Bitcoin.",
+        desc="Stock Sense is an algorithmic trading tool built by Vishnuprasad N S: scanning, backtesting and paper trading across Indian stocks, forex, gold and Bitcoin.",
         meta=[("Type", "Algorithmic trading tool"), ("Markets", "Indian stocks, forex, gold, Bitcoin"), ("Role", "Builder and only user"), ("Stage", "Private, in testing")],
         what=[
             "Stock Sense turns the way I trade into rules a machine can follow. It scans markets, tests strategies against past data, runs them on paper, and can pass orders to a MetaTrader 5 account, including funded prop-firm accounts.",
@@ -79,7 +79,7 @@ PROJECTS = [
         slug="punch-edit", name="Punch Edit", kind="Software · Video editing",
         status=("live", "In personal use"),
         line="My own video editor. Raw clips go in; a finished, captioned video with motion graphics comes out.",
-        desc="Punch Edit is the personal video editing tool Vishnuprasad N S built to edit his vlogs: automatic cuts, captions and hand-drawn motion graphics, rendered on his own computer.",
+        desc="Punch Edit is the video editing tool Vishnuprasad N S built for his vlogs: automatic cuts, captions and hand-drawn motion graphics, rendered on his own computer.",
         meta=[("Type", "Video editing tool"), ("For", "Vlogs, reels and shorts"), ("Role", "Builder and only user"), ("Stage", "In use")],
         what=[
             "I post what I'm building on Instagram, and editing was eating the time I wanted to spend building. Punch Edit is my answer: I drop raw talking-to-camera clips in a folder and it returns a finished video.",
@@ -188,7 +188,11 @@ def page(path, title, desc, body, graph, current=""):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/hero-light.webp">
+<meta property="og:image" content="{SITE}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F4EF">
 <script>document.documentElement.className='js';try{{document.documentElement.dataset.theme=localStorage.getItem('vns-t')||'light'}}catch(e){{document.documentElement.dataset.theme='light'}}</script>
@@ -196,9 +200,10 @@ def page(path, title, desc, body, graph, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/site.css?v=12">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="/" aria-label="Vishnuprasad N S, home">Vishnu<em>.</em></a>
@@ -211,7 +216,7 @@ def page(path, title, desc, body, graph, current=""):
     <button id="theme-btn" class="theme-btn" aria-label="Dark theme" aria-pressed="false">{MOON}</button>
   </div>
 </header>
-<main>
+<main id="main">
 {body}
 </main>
 <footer class="footer">
@@ -224,6 +229,7 @@ def page(path, title, desc, body, graph, current=""):
       <a href="/#contact">Contact</a>
       <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>
       <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="/privacy/">Privacy</a>
     </nav>
     <small>© 2026 Vishnuprasad N S</small>
   </div>
@@ -347,8 +353,8 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
     </div>
   </section>"""
 
-page("/", "Vishnuprasad N S — Entrepreneur in advertising, software and fashion",
-     "Vishnuprasad N S (Vishnu) is a performance marketer and entrepreneur in India. He manages ₹5 Cr+ in monthly ad spend and builds Noxspire, Stock Sense, Punch Edit, Dresser Crab and Tantara.",
+page("/", "Vishnuprasad N S — Entrepreneur from Kerala, India",
+     "Vishnuprasad N S is an entrepreneur from Kerala, India. He manages ₹5 Cr+ a month in ad spend and builds his own software and clothing brands. Open to investors.",
      home,
      [{"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Vishnuprasad N S", "publisher": {"@id": SITE + "/#vishnu-ns"}},
       {"@type": "ItemList", "name": "Projects by Vishnuprasad N S",
@@ -367,7 +373,7 @@ for i, p in enumerate(PROJECTS):
     shots = p.get("shots", [])
     tall = p.get("shots_tall")
     figs = "\n".join(
-        f'''        <figure class="shot rv{' wide' if tall and n == len(shots) else ''}"><div class="pic"><img src="/assets/shots/{f}" alt="{p['name']}: {t}" loading="lazy" decoding="async"></div><figcaption><i>{n:02d}</i><b>{t}</b><span>{c}</span></figcaption></figure>'''
+        f'''        <figure class="shot rv{' wide' if tall and n == len(shots) else ''}"><div class="pic"><img src="/assets/shots/{f}" alt="{p['name']}: {t}" width="1440" height="{760 if f == 'tantara-3.jpg' else 900}" loading="lazy" decoding="async"></div><figcaption><i>{n:02d}</i><b>{t}</b><span>{c}</span></figcaption></figure>'''
         for n, (f, t, c) in enumerate(shots, start=1))
     cls = "shots tall" if tall else ("shots one" if len(shots) == 1 else "shots")
     look = f'''
@@ -558,7 +564,7 @@ page("/invest/", "Invest or build with Vishnuprasad N S",
               <option>Something else</option>
             </select></div>
           <div class="field"><label class="lbl" for="i-msg">Tell me more *</label><textarea id="i-msg" name="Message" placeholder="What you have in mind, in a few lines." required></textarea></div>
-          <label class="consent"><input type="checkbox" data-consent required><span>I agree that Vishnuprasad N S may contact me by phone, WhatsApp or email about this enquiry. I understand this is a conversation, not an offer of investment. *</span></label>
+          <label class="consent"><input type="checkbox" data-consent required><span>I agree that Vishnuprasad N S may contact me by phone, WhatsApp or email about this enquiry, as set out in the <a href="/privacy/" target="_blank" rel="noopener">privacy note</a>. I understand this is a conversation, not an offer of investment. *</span></label>
           <button class="btn btn-solid" type="submit">Start the conversation →</button>
           <p class="note">This opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
           <p class="form-err" role="alert" hidden>Please fill in the highlighted fields.</p>
@@ -572,6 +578,44 @@ page("/invest/", "Invest or build with Vishnuprasad N S",
          {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
          {"@type": "ListItem", "position": 2, "name": "Invest", "item": SITE + "/invest/"}]}],
      current="invest")
+
+# ── PRIVACY ──
+page("/privacy/", "Privacy note — Vishnuprasad N S",
+     "How vishnuprasadns.com handles the details you enter in its enquiry forms: nothing is stored by the site, and your message goes to Vishnu on WhatsApp.",
+     f"""  <section class="p-hero wrap" aria-label="Privacy note">
+    <a class="crumb lbl" href="/">← Home</a>
+    <h1 class="d">Privacy <em>note.</em></h1>
+    <p class="p-line">What happens to the details you enter on this site, in plain words.</p>
+  </section>
+
+  <section class="section rule">
+    <div class="wrap block">
+      <h2 class="lbl">The short version</h2>
+      <ul class="list">
+{items([
+    ("What the forms ask for", "Your name, email, phone number and your message. They are needed so I can reply to you."),
+    ("Where they go", "This website does not store them. Pressing the button opens WhatsApp with your details written into a message, and nothing is sent until you press send there. The message then reaches me, Vishnuprasad N S, on WhatsApp, under WhatsApp's own privacy terms."),
+    ("What I use them for", "Only to reply to your enquiry and continue that conversation by phone, WhatsApp or email. I do not sell or share your details, and I do not add you to a mailing list."),
+    ("The tick box", "Ticking it means you agree to be contacted about your enquiry. You can ask me to stop at any time."),
+    ("Cookies and tracking", "This site sets no advertising or tracking cookies. It remembers your light or dark theme choice in your own browser. Fonts are loaded from Google Fonts, and the site is hosted on GitHub Pages; both see your IP address when a page loads, as any web host does."),
+    ("Removing your details", "Message me on WhatsApp or by email and I will delete your details from my conversations and records."),
+])}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section rule">
+    <div class="wrap block">
+      <h2 class="lbl">Contact</h2>
+      <div class="prose">
+        <p>Vishnuprasad N S, Kerala, India.</p>
+        <a class="tlink" href="{WA}" target="_blank" rel="noopener" style="justify-self:start">Message me on WhatsApp →</a>
+      </div>
+    </div>
+  </section>""",
+     [{"@type": "BreadcrumbList", "itemListElement": [
+         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+         {"@type": "ListItem", "position": 2, "name": "Privacy", "item": SITE + "/privacy/"}]}])
 
 # ── REDIRECTS FOR OLD URLS ──
 for old, new in OLD_URLS.items():
