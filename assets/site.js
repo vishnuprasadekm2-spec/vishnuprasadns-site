@@ -45,15 +45,31 @@
       Array.prototype.forEach.call(who.options, function (o, n) { if (match(o)) who.selectedIndex = n; });
       card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
     };
-    var as = new URLSearchParams(location.search).get('as');
-    if (as) pick(function (o) { return o.dataset.as === as; });
+    var what = document.getElementById('i-what');
+    var pickWhat = function (slug) {
+      if (what) Array.prototype.forEach.call(what.options, function (o, n) { if (o.dataset.in === slug) what.selectedIndex = n; });
+    };
+    var go = function () {
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var first = document.getElementById('i-name');
+      if (first) first.focus({ preventScroll: true });
+    };
+    var q = new URLSearchParams(location.search);
+    if (q.get('in')) pickWhat(q.get('in'));
+    if (q.get('as')) pick(function (o) { return o.dataset.as === q.get('as'); });
     document.querySelectorAll('a.way[data-pick]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
         pick(function (o) { return o.text === a.dataset.pick; });
-        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        var first = document.getElementById('i-name');
-        if (first) first.focus({ preventScroll: true });
+        go();
+      });
+    });
+    document.querySelectorAll('a.row[data-in]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        pickWhat(a.dataset.in);
+        pick(function (o) { return o.dataset.as === 'investor'; });
+        go();
       });
     });
   }
