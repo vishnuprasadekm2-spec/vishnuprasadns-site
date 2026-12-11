@@ -380,6 +380,11 @@ body{font-variant-numeric:lining-nums;}
   .footer-links a{padding-block:8px;display:inline-block;}
   .footer-socials a,.ps-icon{width:44px;height:44px;}
 }
+
+/* ── PORTFOLIO STRIP ── */
+.pf-strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;}
+.pf-strip figure{flex:0 0 min(88%,760px);scroll-snap-align:start;aspect-ratio:16/9;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg2);}
+.pf-strip img{width:100%;height:100%;object-fit:cover;}
 </style>
 <link rel="canonical" href="https://vishnuprasadns.com/performance-marketing/">
 <meta property="og:url" content="https://vishnuprasadns.com/performance-marketing/">
@@ -762,6 +767,30 @@ body{font-variant-numeric:lining-nums;}
   </section>
 
   <!-- ═══ AUDIT FORM ═══ -->
+  <!-- PORTFOLIO -->
+  <section class="section wrap sep" id="portfolio" aria-labelledby="pf-heading">
+    <div style="margin-bottom:32px" class="rv">
+      <div class="lbl">Portfolio 2026</div>
+      <h2 class="d" id="pf-heading" style="font-size:clamp(34px,4.6vw,53px);margin-top:12px">The deck I send to clients.</h2>
+      <p style="color:var(--muted);font-size:15px;margin-top:11px;max-width:460px;line-height:1.65">Selected slides: how I work, what I measure, and what the first 30 days look like. Swipe sideways to read. Client case studies are walked through on the audit call.</p>
+    </div>
+    <div class="pf-strip" tabindex="0" role="group" aria-label="Portfolio slides, scroll sideways">
+      <figure><img class="photo-light" src="/assets/portfolio/light-01.jpg" alt="Portfolio slide: Cover" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-01.jpg" alt="Portfolio slide: Cover" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img class="photo-light" src="/assets/portfolio/light-02.jpg" alt="Portfolio slide: My story" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-02.jpg" alt="Portfolio slide: My story" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img class="photo-light" src="/assets/portfolio/light-03.jpg" alt="Portfolio slide: What I'm building" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-03.jpg" alt="Portfolio slide: What I'm building" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img class="photo-light" src="/assets/portfolio/light-04.jpg" alt="Portfolio slide: The numbers" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-04.jpg" alt="Portfolio slide: The numbers" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img class="photo-light" src="/assets/portfolio/light-07.jpg" alt="Portfolio slide: Services, end to end" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-07.jpg" alt="Portfolio slide: Services, end to end" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img class="photo-light" src="/assets/portfolio/light-08.jpg" alt="Portfolio slide: Creative studio" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-08.jpg" alt="Portfolio slide: Creative studio" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img class="photo-light" src="/assets/portfolio/light-09.jpg" alt="Portfolio slide: How I measure success" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-09.jpg" alt="Portfolio slide: How I measure success" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img class="photo-light" src="/assets/portfolio/light-15.jpg" alt="Portfolio slide: My AI systems" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-15.jpg" alt="Portfolio slide: My AI systems" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img class="photo-light" src="/assets/portfolio/light-16.jpg" alt="Portfolio slide: How I work" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-16.jpg" alt="Portfolio slide: How I work" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img class="photo-light" src="/assets/portfolio/light-17.jpg" alt="Portfolio slide: Your first 30 days" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-17.jpg" alt="Portfolio slide: Your first 30 days" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img class="photo-light" src="/assets/portfolio/light-18.jpg" alt="Portfolio slide: Ways to work with me" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-18.jpg" alt="Portfolio slide: Ways to work with me" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img class="photo-light" src="/assets/portfolio/light-19.jpg" alt="Portfolio slide: Why choose me" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-19.jpg" alt="Portfolio slide: Why choose me" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img class="photo-light" src="/assets/portfolio/light-20.jpg" alt="Portfolio slide: Contact" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-20.jpg" alt="Portfolio slide: Contact" width="1440" height="810" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
   <section class="audit-section section" id="audit" aria-labelledby="audit-heading">
     <div class="wrap audit-grid">
       <div class="audit-left">
@@ -808,6 +837,8 @@ body{font-variant-numeric:lining-nums;}
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="/">Home</a>
         <a href="/#work">All work</a>
+        <a href="/invest/">Invest</a>
+        <a href="#portfolio">Portfolio</a>
         <a href="#results">Results</a>
         <a href="#about">About</a>
         <a href="#how">How it works</a>

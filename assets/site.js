@@ -14,6 +14,17 @@
       label();
     });
   }
+  // Forms hand off to WhatsApp: nothing is sent until the visitor presses send there.
+  document.querySelectorAll('form[data-wa]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [f.dataset.wa, ''];
+      new FormData(f).forEach(function (v, k) { if (String(v).trim()) lines.push(k + ': ' + String(v).trim()); });
+      window.open('https://wa.me/918075706171?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      var ok = f.querySelector('.form-ok');
+      if (ok) ok.hidden = false;
+    });
+  });
   var nav = document.querySelector('.nav');
   if (nav) {
     var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };

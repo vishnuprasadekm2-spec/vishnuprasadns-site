@@ -39,6 +39,12 @@ PROJECTS = [
             ("Built for agencies too", "Multiple accounts and white-label reporting for teams that manage ads for others."),
         ],
         why="I manage ₹5 Cr+ in ad spend every month, and most of the work is the same careful checks repeated across accounts. Noxspire is those checks, written down as software.",
+        shots=[
+            ("noxspire-1.jpg", "The front door", "One sentence says what it does: audit the accounts, and change nothing without approval."),
+            ("noxspire-2.jpg", "The AI marketer", "Connect Google Ads and Meta Ads. The assistant audits, explains what it found, and waits for a yes."),
+            ("noxspire-3.jpg", "Reports a client can read", "An audit becomes a clear report in one click, with an agency's own branding on it."),
+            ("noxspire-4.jpg", "Ad copy in minutes", "Describe the product and the audience; get headlines and descriptions sized for each platform."),
+        ],
         state="Noxspire is pre-launch. The product is built and is being tested before it touches real ad accounts. It promises no results, and nothing here is a performance claim.",
     ),
     dict(
@@ -60,6 +66,9 @@ PROJECTS = [
             ("Alerts and a journal", "Telegram and WhatsApp alerts, an activity log, and a journal of every trade."),
         ],
         why="I manage money in the markets as well as in ad accounts. Both punish decisions made on a feeling. Building the tool forces me to be exact about my own process.",
+        shots=[
+            ("stock-sense-1.jpg", "A private desk", "Stock Sense sits behind a sign-in. The screens inside show live account data, so they are not published here."),
+        ],
         state="Stock Sense is a personal tool, in testing and mostly paper trading. It is not a product, not open to the public, and nothing on this page is investment advice or a claim about returns.",
     ),
     dict(
@@ -81,6 +90,13 @@ PROJECTS = [
             ("Shorts, automatically", "Vertical crops that follow the face, in up to 4K."),
         ],
         why="Good editing is mostly consistency. I wanted every video to look like mine without spending a night on each one.",
+        shots_tall=True,
+        shots=[
+            ("punch-edit-1.jpg", "Count-up cards and captions", "A number card animates in while each spoken word is captioned in time."),
+            ("punch-edit-3.jpg", "Chapter cards", "Three cards appear as I list what the video covers, picked up from the script."),
+            ("punch-edit-5.jpg", "Another style, same footage", "The same clip in a second look. The footage underneath is untouched."),
+            ("punch-edit-8.jpg", "Dark studio", "The background is replaced with a studio set, in a horizontal cut for longer videos."),
+        ],
         state="Punch Edit is a working personal tool that I use for my own videos on Instagram. It is not released and there is no plan to sell it yet.",
         link=("See it in use on Instagram", INSTAGRAM),
     ),
@@ -121,6 +137,11 @@ PROJECTS = [
             ("An editorial store", "Deep plum, warm ivory and antique gold, with generous white space and a calm, assured voice."),
         ],
         why="Ethnic wear online is crowded and loud. Tantara is an attempt at the opposite: fewer pieces, shown properly.",
+        shots=[
+            ("tantara-1.jpg", "The home page", "The store opens on the line the brand is built around: Indian elegance, thoughtfully reimagined."),
+            ("tantara-2.jpg", "Six silhouettes", "The collection is organised by cut, so a customer shops by shape first."),
+            ("tantara-3.jpg", "The name", "Tantara comes from the Sanskrit tantu, meaning thread."),
+        ],
         state="Tantara is in build. The brand and a prototype of its online store exist; the collection, prices and launch date are not final.",
     ),
 ]
@@ -172,7 +193,7 @@ def page(path, title, desc, body, graph, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 </head>
 <body>
 <header class="nav">
@@ -180,8 +201,9 @@ def page(path, title, desc, body, graph, current=""):
     <a class="logo" href="/" aria-label="Vishnuprasad N S, home">Vishnu<em>.</em></a>
     <nav class="nav-links" aria-label="Main">
       <a href="/#work"{cur("work")}>Work</a>
+      <a href="/invest/"{cur("invest")}>Invest</a>
       <a class="opt" href="/#about">About</a>
-      <a href="/#contact">Contact</a>
+      <a class="opt" href="/#contact">Contact</a>
     </nav>
     <button id="theme-btn" class="theme-btn" aria-label="Dark theme" aria-pressed="false">{MOON}</button>
   </div>
@@ -194,6 +216,7 @@ def page(path, title, desc, body, graph, current=""):
     <a class="logo" href="/">Vishnu<em>.</em></a>
     <nav aria-label="Footer">
       <a href="/#work">Work</a>
+      <a href="/invest/">Invest</a>
       <a href="/#about">About</a>
       <a href="/#contact">Contact</a>
       <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>
@@ -202,7 +225,7 @@ def page(path, title, desc, body, graph, current=""):
     <small>© 2026 Vishnuprasad N S</small>
   </div>
 </footer>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=4" defer></script>
 </body>
 </html>
 """)
@@ -281,6 +304,15 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
     </div>
   </section>
 
+  <section class="section rule invite" id="invest" aria-labelledby="invest-h">
+    <div class="wrap">
+      <span class="lbl">Invest · Partner</span>
+      <h2 class="d" id="invest-h" style="margin-top:20px">Back the work, or <em>build with me.</em></h2>
+      <p>Two ways in. Put capital behind something I'm building, or bring your own idea and I'll help you build and launch it.</p>
+      <a class="btn btn-solid" href="/invest/">See how it works</a>
+    </div>
+  </section>
+
   <section class="section rule contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <span class="lbl">Contact</span>
@@ -311,6 +343,25 @@ for i, p in enumerate(PROJECTS):
     what = "\n".join(f'          <p class="rv">{t}</p>' for t in p["what"])
     feats = "\n".join(f'          <li class="rv"><b>{a}</b><span>{b}</span></li>' for a, b in p["features"])
     link = f'\n          <a class="tlink" href="{p["link"][1]}" target="_blank" rel="noopener" style="justify-self:start">{p["link"][0]} →</a>' if p.get("link") else ""
+    shots = p.get("shots", [])
+    tall = p.get("shots_tall")
+    figs = "\n".join(
+        f'''        <figure class="shot rv{' wide' if tall and n == len(shots) else ''}"><div class="pic"><img src="/assets/shots/{f}" alt="{p['name']}: {t}" loading="lazy" decoding="async"></div><figcaption><i>{n:02d}</i><b>{t}</b><span>{c}</span></figcaption></figure>'''
+        for n, (f, t, c) in enumerate(shots, start=1))
+    cls = "shots tall" if tall else ("shots one" if len(shots) == 1 else "shots")
+    look = f'''
+  <section class="section rule" aria-labelledby="look-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="lbl">A look inside</span>
+        <h2 class="d" id="look-h">{p['name']}, <em>on screen.</em></h2>
+      </div>
+      <div class="{cls}">
+{figs}
+      </div>
+    </div>
+  </section>
+''' if shots else ""
     kind = "SoftwareApplication" if p["kind"].startswith("Software") else "Brand"
     thing = {"@type": kind, "name": p["name"], "description": p["desc"], "url": f"{SITE}/{p['slug']}/"}
     thing["author" if kind == "SoftwareApplication" else "founder"] = {"@id": SITE + "/#vishnu-ns"}
@@ -341,6 +392,7 @@ for i, p in enumerate(PROJECTS):
     </div>
   </section>
 
+{look}
   <section class="section rule" aria-labelledby="feat-h">
     <div class="wrap block">
       <h2 class="lbl" id="feat-h">{'What it does' if kind == 'SoftwareApplication' else 'The brand'}</h2>
@@ -375,6 +427,95 @@ for i, p in enumerate(PROJECTS):
     </div>
   </section>""", [thing, crumbs], current="work")
 
+# ── INVEST / PARTNER ──
+def items(rows):
+    return "\n".join(f'          <li class="rv"><b>{a}</b><span>{c}</span></li>' for a, c in rows)
+
+
+page("/invest/", "Invest or build with Vishnuprasad N S",
+     "Two ways to work with Vishnuprasad N S: invest in the software and brands he is building, or bring your own idea and build it with him.",
+     f"""  <section class="p-hero wrap" aria-label="Invest or partner">
+    <a class="crumb lbl" href="/">← Home</a>
+    <div class="p-top"><span class="lbl">Invest · Partner</span>{status(("live", "Open to conversations"))}</div>
+    <h1 class="d">Back the work, or <em>build with me.</em></h1>
+    <p class="p-line">Put capital behind something I'm building, or bring your own idea and I'll help you build and launch it.</p>
+  </section>
+
+  <section class="section rule" aria-labelledby="ways-h">
+    <div class="wrap block">
+      <h2 class="lbl" id="ways-h">Two ways in</h2>
+      <ul class="list">
+{items([
+    ("Invest in what I'm building", "Noxspire and Dresser Crab are both at an early stage and open to the right backers. If one of them is the kind of thing you support, I'd like to hear from you."),
+    ("Bring an idea, build it with me", "You have the idea and the capital. I bring the product, the brand, the marketing and the build. We agree who owns what before any work starts."),
+])}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section rule" aria-labelledby="bring-h">
+    <div class="wrap block">
+      <h2 class="lbl" id="bring-h">What I bring</h2>
+      <ul class="list">
+{items([
+    ("Marketing that is measured", "I manage ₹5 Cr+ in ad spend every month. A product I'm involved in does not launch without a plan to sell it."),
+    ("Software, built fast", "Three working products so far: Noxspire, Stock Sense and Punch Edit. Each has its own page on this site."),
+    ("Brands from zero", "Name, story, product and store, taken from nothing to launch-ready for Dresser Crab and Tantara."),
+    ("My own name on it", "I build in public and put my name on the result, so you can see the work as it happens."),
+])}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section rule" aria-labelledby="how-h">
+    <div class="wrap block">
+      <h2 class="lbl" id="how-h">How it works</h2>
+      <ul class="list">
+{items([
+    ("A conversation", "A message, then a call. No deck needed. You tell me what you're looking for, and I tell you honestly whether I'm the right person."),
+    ("The details, in private", "Numbers, plans and risks are shared one to one, not on a public page."),
+    ("Terms on paper", "Nothing moves until it is written down and signed by both of us."),
+])}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section rule" id="enquire" aria-labelledby="enq-h">
+    <div class="wrap block">
+      <h2 class="lbl" id="enq-h">Start the conversation</h2>
+      <div style="display:grid;gap:28px">
+        <form class="form" data-wa="Hi Vishnu, I'm writing from the Invest page on your website.">
+          <div class="field"><label class="lbl" for="i-name">Your name</label><input id="i-name" name="Name" autocomplete="name" required></div>
+          <div class="field"><label class="lbl" for="i-contact">Email or phone</label><input id="i-contact" name="Contact" autocomplete="email" required></div>
+          <div class="field"><label class="lbl" for="i-who">I am</label>
+            <select id="i-who" name="I am" required>
+              <option value="">Choose one</option>
+              <option>An investor</option>
+              <option>Someone with an idea to build</option>
+              <option>Something else</option>
+            </select></div>
+          <div class="field"><label class="lbl" for="i-what">Interested in</label>
+            <select id="i-what" name="Interested in">
+              <option value="">Not sure yet</option>
+              <option>Noxspire</option>
+              <option>Dresser Crab</option>
+              <option>My own idea</option>
+              <option>Something else</option>
+            </select></div>
+          <div class="field"><label class="lbl" for="i-msg">Tell me more</label><textarea id="i-msg" name="Message" placeholder="What you have in mind, in a few lines." required></textarea></div>
+          <button class="btn btn-solid" type="submit">Start the conversation →</button>
+          <p class="note">This opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
+          <p class="form-ok" hidden>WhatsApp opened with your details. Press send there and I'll reply personally.</p>
+        </form>
+        <p class="fine">This page is an invitation to talk. It is not an offer of shares or securities and not a promise of returns. Early-stage ventures are risky and can lose the money put into them. Any investment would be discussed privately and agreed in writing.</p>
+      </div>
+    </div>
+  </section>""",
+     [{"@type": "BreadcrumbList", "itemListElement": [
+         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+         {"@type": "ListItem", "position": 2, "name": "Invest", "item": SITE + "/invest/"}]}],
+     current="invest")
+
 # ── REDIRECTS FOR OLD URLS ──
 for old, new in OLD_URLS.items():
     write(old + "index.html", f"""<!doctype html>
@@ -392,4 +533,5 @@ write("/llms.txt", "# Vishnuprasad N S\n\n"
       "> Vishnuprasad N S (Vishnu) is a performance marketer and entrepreneur in India. He manages ₹5 Cr+ in monthly ad spend "
       "across Meta Ads, Google Ads and ChatGPT Ads, and builds his own software and clothing brands.\n\n## Projects\n\n"
       + "".join(f"- [{p['name']}]({SITE}/{p['slug']}/): {p['line']}\n" for p in PROJECTS)
+      + f"\n## Invest or partner\n\n- [Invest or build with Vishnu]({SITE}/invest/): invest in what he is building, or bring an idea and build it with him.\n"
       + f"\n## Contact\n\n- WhatsApp: +91 80757 06171\n- Instagram: {INSTAGRAM}\n- LinkedIn: {LINKEDIN}\n")
