@@ -398,6 +398,15 @@ body{font-variant-numeric:lining-nums;}
 [data-theme="dark"] .btn-accent,[data-theme="dark"] .float-btn,[data-theme="dark"] .form-submit,[data-theme="dark"] .ticker-item{color:#161412;}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-accent,:root:not([data-theme="light"]) .float-btn,:root:not([data-theme="light"]) .form-submit,:root:not([data-theme="light"]) .ticker-item{color:#161412;}}
 .consent a{text-decoration:underline;}
+
+.pf-cover{display:block;max-width:820px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg2);transition:border-color .2s,transform .2s;}
+.pf-cover:hover{border-color:var(--ink);transform:translateY(-2px);}
+.pf-cover-img{display:block;aspect-ratio:16/9;}
+.pf-cover-img img{width:100%;height:100%;object-fit:cover;}
+.pf-cover-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px 18px;border-top:1px solid var(--border);}
+.pf-cover-bar b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:22px;line-height:1.2;}
+.pf-cover-bar small{font-size:12px;color:var(--muted);}
+.pf-cover-go{background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:11px 16px;border-radius:7px;white-space:nowrap;}
 </style>
 <link rel="canonical" href="https://vishnuprasadns.com/performance-marketing/">
 <meta property="og:url" content="https://vishnuprasadns.com/performance-marketing/">
@@ -434,7 +443,7 @@ body{font-variant-numeric:lining-nums;}
     <ul class="nav-links" role="list">
       <li><a href="/">Home</a></li>
       <li><a href="#results">Results</a></li>
-      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="/performance-marketing/portfolio/">Portfolio</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -456,7 +465,7 @@ body{font-variant-numeric:lining-nums;}
 <div id="mobile-menu" role="dialog" aria-label="Navigation menu" aria-modal="true">
   <a href="/">← Home</a>
   <a href="#results">Results</a>
-  <a href="#portfolio">Portfolio</a>
+  <a href="/performance-marketing/portfolio/">Portfolio</a>
   <a href="#about">About</a>
   <a href="#how">How it works</a>
   <a href="#faq">FAQ</a>
@@ -486,7 +495,7 @@ body{font-variant-numeric:lining-nums;}
         </p>
         <div class="hero-cta" style="animation:fadeUp .7s .44s both">
           <a href="#audit" class="btn btn-accent" style="padding:12px 26px;font-size:15px">Get a free 30-min audit →</a>
-          <a href="#portfolio" class="btn btn-outline">See my portfolio</a>
+          <a href="/performance-marketing/portfolio/" class="btn btn-outline">See my portfolio</a>
         </div>
         <div class="hero-proof" style="animation:fadeUp .7s .56s both">
           <div class="hp-stat"><div class="hp-num counter" data-target="5" data-suffix=" Cr+" data-prefix="₹">₹0</div><div class="hp-txt">Monthly spend managed</div></div>
@@ -694,23 +703,12 @@ body{font-variant-numeric:lining-nums;}
     <div style="margin-bottom:32px" class="rv">
       <div class="lbl">Portfolio 2026</div>
       <h2 class="d" id="pf-heading" style="font-size:clamp(34px,4.6vw,53px);margin-top:12px">The deck I send to clients.</h2>
-      <p style="color:var(--muted);font-size:15px;margin-top:11px;max-width:460px;line-height:1.65">Selected slides: how I work, what I measure, and what the first 30 days look like. Swipe sideways to read. Client case studies are walked through on the audit call.</p>
+      <p style="color:var(--muted);font-size:15px;margin-top:11px;max-width:460px;line-height:1.65">How I work, what I measure, and what the first 30 days look like, page by page.</p>
     </div>
-    <div class="pf-strip" tabindex="0" role="group" aria-label="Portfolio slides, scroll sideways">
-      <figure><img class="photo-light" src="/assets/portfolio/light-01.jpg" alt="Portfolio slide: Cover" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-01.jpg" alt="Portfolio slide: Cover" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img class="photo-light" src="/assets/portfolio/light-02.jpg" alt="Portfolio slide: My story" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-02.jpg" alt="Portfolio slide: My story" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img class="photo-light" src="/assets/portfolio/light-03.jpg" alt="Portfolio slide: What I'm building" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-03.jpg" alt="Portfolio slide: What I'm building" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img class="photo-light" src="/assets/portfolio/light-04.jpg" alt="Portfolio slide: The numbers" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-04.jpg" alt="Portfolio slide: The numbers" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img class="photo-light" src="/assets/portfolio/light-07.jpg" alt="Portfolio slide: Services, end to end" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-07.jpg" alt="Portfolio slide: Services, end to end" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img class="photo-light" src="/assets/portfolio/light-08.jpg" alt="Portfolio slide: Creative studio" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-08.jpg" alt="Portfolio slide: Creative studio" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img class="photo-light" src="/assets/portfolio/light-09.jpg" alt="Portfolio slide: How I measure success" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-09.jpg" alt="Portfolio slide: How I measure success" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img class="photo-light" src="/assets/portfolio/light-15.jpg" alt="Portfolio slide: My AI systems" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-15.jpg" alt="Portfolio slide: My AI systems" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img class="photo-light" src="/assets/portfolio/light-16.jpg" alt="Portfolio slide: How I work" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-16.jpg" alt="Portfolio slide: How I work" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img class="photo-light" src="/assets/portfolio/light-17.jpg" alt="Portfolio slide: Your first 30 days" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-17.jpg" alt="Portfolio slide: Your first 30 days" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img class="photo-light" src="/assets/portfolio/light-18.jpg" alt="Portfolio slide: Ways to work with me" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-18.jpg" alt="Portfolio slide: Ways to work with me" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img class="photo-light" src="/assets/portfolio/light-19.jpg" alt="Portfolio slide: Why choose me" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-19.jpg" alt="Portfolio slide: Why choose me" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img class="photo-light" src="/assets/portfolio/light-20.jpg" alt="Portfolio slide: Contact" width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-20.jpg" alt="Portfolio slide: Contact" width="1440" height="810" loading="lazy" decoding="async"></figure>
-    </div>
+    <a class="pf-cover rv" href="/performance-marketing/portfolio/" aria-label="Open the 2026 portfolio">
+      <span class="pf-cover-img"><img class="photo-light" src="/assets/portfolio/light-01.jpg" alt="Portfolio cover: Spend in. Pipeline out." width="1440" height="810" loading="lazy" decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-01.jpg" alt="Portfolio cover: Spend in. Pipeline out." width="1440" height="810" loading="lazy" decoding="async"></span>
+      <span class="pf-cover-bar"><span><b>Portfolio 2026</b><small>13 pages · opens as a slideshow</small></span><span class="pf-cover-go">Open the portfolio →</span></span>
+    </a>
   </section>
 
   <section class="section wrap sep" id="about" aria-labelledby="about-heading">
@@ -860,7 +858,7 @@ body{font-variant-numeric:lining-nums;}
         <a href="/">Home</a>
         <a href="/#work">All work</a>
         <a href="/invest/">Invest</a>
-        <a href="#portfolio">Portfolio</a>
+        <a href="/performance-marketing/portfolio/">Portfolio</a>
         <a href="#results">Results</a>
         <a href="#about">About</a>
         <a href="#how">How it works</a>
