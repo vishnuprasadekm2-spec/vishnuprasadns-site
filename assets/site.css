@@ -244,6 +244,7 @@ main{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))}
   .next{padding-block:104px}
   .shots{grid-template-columns:1fr 1fr}
   .shots.one{grid-template-columns:1fr}
+  .shots>.shot:first-child:nth-last-child(odd){grid-column:1/-1}
   .shots.tall{grid-template-columns:repeat(3,1fr)}
   .mocks{grid-template-columns:repeat(3,1fr);gap:28px;max-width:900px}
   .mocks figcaption{grid-template-columns:2.4em 1fr}
