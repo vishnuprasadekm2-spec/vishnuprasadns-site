@@ -255,7 +255,7 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
     </div>
     <h1 class="d">I build <em>businesses.</em></h1>
     <div class="hero-foot">
-      <p class="hero-sub">I'm Vishnu. Advertising is my trade: I manage <strong>₹5 Cr+ a month in ad spend</strong> for clients. Alongside it I build my own software and clothing brands, and I'm looking for investors to back them.</p>
+      <p class="hero-sub">I'm Vishnu, 25, from Kerala, India. Advertising is my trade: I manage <strong>₹5 Cr+ a month in ad spend</strong> for clients. Alongside it I build my own software and clothing brands, and I'm looking for investors to back them.</p>
       <div class="cta">
         <a class="btn btn-solid" href="/invest/">Invest with me</a>
         <a class="btn btn-line" href="#work">View the work</a>
@@ -303,11 +303,11 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
     <div class="wrap">
       <span class="lbl" id="about-h">About</span>
       <div class="split" style="margin-top:28px">
-        <p class="quote rv">I trust numbers over opinions, and I optimise for <em>returns, not reports.</em></p>
+        <p class="quote rv">I've always wanted to build something, and I've never been satisfied with <em>enough.</em></p>
         <div class="prose">
-          <p class="rv">I'm <strong>Vishnuprasad N S</strong>. Most people call me Vishnu. I've spent years inside ad accounts, running them rather than writing decks about them. Today I manage ₹5 Cr+ in monthly ad spend across real estate, healthcare, education, e-commerce and hospitality.</p>
-          <p class="rv" style="--i:1">I also manage investor accounts in the stock market and run my own ventures. Having my own money at risk changed how I treat other people's budgets.</p>
-          <p class="rv" style="--i:2">Now I'm pointing that habit at my own ideas: software I need myself, and brands I'd want to wear. I build in public. This site is the long version; Instagram is the short one.</p>
+          <p class="rv">I'm <strong>Vishnuprasad N S</strong>, a 25-year-old from Kerala, India. Most people call me Vishnu.</p>
+          <p class="rv" style="--i:1">I couldn't settle for an ordinary path, so I made my own. I manage ₹5 Cr+ a month in ad spend for clients across real estate, healthcare, education, e-commerce and hospitality, and I build my own products alongside it.</p>
+          <p class="rv" style="--i:2">Every one of them started as something I wanted to exist: software I need myself, and brands I'd want to wear. I build in public. This site is the long version; Instagram is the short one.</p>
         </div>
       </div>
       <div class="figures">
