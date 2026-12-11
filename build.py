@@ -22,7 +22,7 @@ PROJECTS = [
         line="Paid advertising for businesses that want returns, not reports.",
     ),
     dict(
-        slug="noxspire", name="Noxspire", kind="Software · AI for ads",
+        slug="noxspire", name="Noxspire", kind="Software · AI for ads", invest=True,
         status=("build", "Pre-launch"),
         line="AI for Google Ads and Meta Ads. It audits your accounts and changes nothing until you approve it.",
         desc="Noxspire is an AI performance marketer Vishnuprasad N S is building: it audits Google Ads and Meta Ads accounts and makes changes only when you approve them.",
@@ -100,7 +100,7 @@ PROJECTS = [
         link=("See it in use on Instagram", INSTAGRAM),
     ),
     dict(
-        slug="dresser-crab", name="Dresser Crab", kind="Clothing brand · Streetwear",
+        slug="dresser-crab", name="Dresser Crab", kind="Clothing brand · Streetwear", invest=True,
         status=("build", "Pre-launch"),
         line="Dress to Blend. Blend to Thieve. Premium oversized streetwear, made in India.",
         desc="Dresser Crab is the premium oversized streetwear brand founded by Vishnuprasad N S. India-first and online-first, built around a heavyweight oversized T-shirt.",
@@ -192,7 +192,7 @@ def page(path, title, desc, body, graph, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 </head>
 <body>
 <header class="nav">
@@ -200,9 +200,9 @@ def page(path, title, desc, body, graph, current=""):
     <a class="logo" href="/" aria-label="Vishnuprasad N S, home">Vishnu<em>.</em></a>
     <nav class="nav-links" aria-label="Main">
       <a href="/#work"{cur("work")}>Work</a>
-      <a href="/invest/"{cur("invest")}>Invest</a>
       <a class="opt" href="/#about">About</a>
       <a class="opt" href="/#contact">Contact</a>
+      <a class="nav-cta" href="/invest/"{cur("invest")}>Invest</a>
     </nav>
     <button id="theme-btn" class="theme-btn" aria-label="Dark theme" aria-pressed="false">{MOON}</button>
   </div>
@@ -224,7 +224,7 @@ def page(path, title, desc, body, graph, current=""):
     <small>© 2026 Vishnuprasad N S</small>
   </div>
 </footer>
-<script src="/assets/site.js?v=6" defer></script>
+<script src="/assets/site.js?v=7" defer></script>
 </body>
 </html>
 """)
@@ -251,14 +251,14 @@ mail_row = (f'<a class="channel" href="mailto:{CONTACT}"><small class="lbl">Emai
 home = f"""  <section class="hero wrap" aria-label="Introduction">
     <div class="hero-top">
       <span class="lbl">Vishnuprasad N S</span>
-      <span class="lbl">Entrepreneur · India</span>
+      {status(("live", "Open to investors"))}
     </div>
     <h1 class="d">I build <em>businesses.</em></h1>
     <div class="hero-foot">
-      <p class="hero-sub">I'm Vishnu. Advertising is my trade: I manage <strong>₹5 Cr+ a month in ad spend</strong> for clients. Alongside it I build my own software and clothing brands. This site is the record of all of it.</p>
+      <p class="hero-sub">I'm Vishnu. Advertising is my trade: I manage <strong>₹5 Cr+ a month in ad spend</strong> for clients. Alongside it I build my own software and clothing brands, and I'm looking for investors to back them.</p>
       <div class="cta">
-        <a class="btn btn-solid" href="#work">View the work</a>
-        <a class="btn btn-line" href="{INSTAGRAM}" target="_blank" rel="noopener">@vixnue</a>
+        <a class="btn btn-solid" href="/invest/">Invest with me</a>
+        <a class="btn btn-line" href="#work">View the work</a>
       </div>
     </div>
   </section>
@@ -267,10 +267,26 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
     <div class="frame">
         {PHOTO}
     </div>
-    <figcaption><span class="lbl">Vishnuprasad N S</span>{status(("live", "Open for new ad clients"))}</figcaption>
+    <figcaption><span class="lbl">Vishnuprasad N S</span>{status(("live", "Open to investors"))}</figcaption>
   </figure>
 
-  <section class="section" id="work" aria-labelledby="work-h">
+  <section class="section invite" id="invest" aria-labelledby="invest-h">
+    <div class="wrap">
+      <span class="lbl">For investors</span>
+      <h2 class="d" id="invest-h" style="margin-top:20px">Invest in what <em>I'm building.</em></h2>
+      <p>I'm looking for investors for my products and the ideas behind them. Back one that already exists, or bring an idea of your own and I'll build it with you.</p>
+      <ul class="list" style="margin-bottom:36px">
+        <li class="rv"><b>Back a product</b><span>Noxspire and Dresser Crab are at an early stage and open to the right backers. Every product has its own page below, so you can see the work first.</span></li>
+        <li class="rv"><b>Build your idea</b><span>You bring the idea and the capital. I bring the product, the brand and the marketing.</span></li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-solid" href="/invest/#enquire">Start the conversation</a>
+        <a class="btn btn-line" href="/invest/">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="section-head">
         <span class="lbl">Index · {len(PROJECTS):02d} projects</span>
@@ -300,15 +316,6 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
         <div class="figure rv" style="--i:2"><b>2</b><span>Clothing brands</span></div>
         <div class="figure rv" style="--i:3"><b>@vixnue</b><span>Where the build is posted</span></div>
       </div>
-    </div>
-  </section>
-
-  <section class="section rule invite" id="invest" aria-labelledby="invest-h">
-    <div class="wrap">
-      <span class="lbl">Invest · Partner</span>
-      <h2 class="d" id="invest-h" style="margin-top:20px">Back the work, or <em>build with me.</em></h2>
-      <p>Two ways in. Put capital behind something I'm building, or bring your own idea and I'll help you build and launch it.</p>
-      <a class="btn btn-solid" href="/invest/">See how it works</a>
     </div>
   </section>
 
@@ -426,7 +433,9 @@ for i, p in enumerate(PROJECTS):
       <div class="prose">
           <p>{p['state']}</p>
           <p class="note">Progress is posted on <a href="{INSTAGRAM}" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">Instagram @vixnue</a> as it happens.</p>{link}
-          <a class="tlink" href="{WA}" target="_blank" rel="noopener" style="justify-self:start">Ask me about {p['name']} →</a>
+{f"""          <p>{p['name']} is open to investors.</p>
+          <a class="btn btn-solid" href="/invest/#enquire" style="justify-self:start">Invest in {p['name']}</a>
+""" if p.get("invest") else ""}          <a class="tlink" href="{WA}" target="_blank" rel="noopener" style="justify-self:start">Ask me about {p['name']} →</a>
       </div>
     </div>
   </section>
@@ -448,8 +457,8 @@ page("/invest/", "Invest or build with Vishnuprasad N S",
      f"""  <section class="p-hero wrap" aria-label="Invest or partner">
     <a class="crumb lbl" href="/">← Home</a>
     <div class="p-top"><span class="lbl">Invest · Partner</span>{status(("live", "Open to conversations"))}</div>
-    <h1 class="d">Back the work, or <em>build with me.</em></h1>
-    <p class="p-line">Put capital behind something I'm building, or bring your own idea and I'll help you build and launch it.</p>
+    <h1 class="d">Invest in what <em>I'm building.</em></h1>
+    <p class="p-line">I'm looking for investors for my products and the ideas behind them. Or bring your own idea, and I'll build it with you.</p>
   </section>
 
   <section class="section rule" aria-labelledby="ways-h">
