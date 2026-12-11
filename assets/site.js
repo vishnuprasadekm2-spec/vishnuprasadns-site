@@ -16,13 +16,26 @@
   }
   // Forms hand off to WhatsApp: nothing is sent until the visitor presses send there.
   document.querySelectorAll('form[data-wa]').forEach(function (f) {
+    f.noValidate = true; // we show our own message, so a missed field is never a silent failure
+    var err = f.querySelector('.form-err'), ok = f.querySelector('.form-ok'), link = f.querySelector('.wa-link');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
+      var bad = [];
+      f.querySelectorAll('[required]').forEach(function (el) {
+        var miss = !String(el.value).trim();
+        el.classList.toggle('bad', miss);
+        el.setAttribute('aria-invalid', miss ? 'true' : 'false');
+        if (miss) bad.push(el);
+      });
+      if (err) err.hidden = !bad.length;
+      if (bad.length) { if (ok) ok.hidden = true; bad[0].focus(); return; }
       var lines = [f.dataset.wa, ''];
       new FormData(f).forEach(function (v, k) { if (String(v).trim()) lines.push(k + ': ' + String(v).trim()); });
-      window.open('https://wa.me/918075706171?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-      var ok = f.querySelector('.form-ok');
+      var url = 'https://wa.me/918075706171?text=' + encodeURIComponent(lines.join('\n'));
+      if (link) link.href = url;
       if (ok) ok.hidden = false;
+      var w = window.open(url, '_blank');
+      if (w) { w.opener = null; } else { window.location.href = url; } // pop-up blocked: open in this tab
     });
   });
   var nav = document.querySelector('.nav');
