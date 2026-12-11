@@ -192,7 +192,7 @@ def page(path, title, desc, body, graph, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 </head>
 <body>
 <header class="nav">
@@ -224,7 +224,7 @@ def page(path, title, desc, body, graph, current=""):
     <small>© 2026 Vishnuprasad N S</small>
   </div>
 </footer>
-<script src="/assets/site.js?v=7" defer></script>
+<script src="/assets/site.js?v=8" defer></script>
 </body>
 </html>
 """)
@@ -275,14 +275,11 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
       <span class="lbl">For investors</span>
       <h2 class="d" id="invest-h" style="margin-top:20px">Invest in what <em>I'm building.</em></h2>
       <p>I'm looking for investors for my products and the ideas behind them. Back one that already exists, or bring an idea of your own and I'll build it with you.</p>
-      <ul class="list" style="margin-bottom:36px">
-        <li class="rv"><b>Back a product</b><span>Noxspire and Dresser Crab are at an early stage and open to the right backers. Every product has its own page below, so you can see the work first.</span></li>
-        <li class="rv"><b>Build your idea</b><span>You bring the idea and the capital. I bring the product, the brand and the marketing.</span></li>
-      </ul>
-      <div class="cta">
-        <a class="btn btn-solid" href="/invest/#enquire">Start the conversation</a>
-        <a class="btn btn-line" href="/invest/">How it works</a>
+      <div class="ways">
+        <a class="way rv" href="/invest/?as=investor#enquire" data-pick="An investor"><i>01</i><b>Invest in what I'm building</b><span>Noxspire and Dresser Crab are at an early stage and open to the right backers. Every product has its own page below.</span><u>I want to invest →</u></a>
+        <a class="way rv" style="--i:1" href="/invest/?as=idea#enquire" data-pick="Someone with an idea to build"><i>02</i><b>Bring an idea, build it with me</b><span>You bring the idea and the capital. I bring the product, the brand and the marketing.</span><u>I have an idea →</u></a>
       </div>
+      <a class="tlink" href="/invest/" style="display:inline-block;margin-top:28px">How it works →</a>
     </div>
   </section>
 
@@ -310,6 +307,14 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
           <p class="rv" style="--i:2">Every one of them started as something I wanted to exist: software I need myself, and brands I'd want to wear. I build in public. This site is the long version; Instagram is the short one.</p>
         </div>
       </div>
+      <h3 class="lbl" style="margin-top:56px">What I do</h3>
+      <ul class="list" style="margin-top:18px">
+        <li class="rv"><b>I run ads</b><span>₹5 Cr+ a month in ad spend on Google and Meta, managed for clients.</span></li>
+        <li class="rv"><b>I build software</b><span>Noxspire for advertising, Stock Sense for trading, Punch Edit for video.</span></li>
+        <li class="rv"><b>I build brands</b><span>Dresser Crab in streetwear and Tantara in ethnic wear.</span></li>
+        <li class="rv"><b>I model</b><span>I work in front of the camera as well as behind the product.</span></li>
+        <li class="rv"><b>I document all of it</b><span>The wins and the mistakes go on Instagram at @vixnue as they happen.</span></li>
+      </ul>
       <div class="figures">
         <div class="figure rv"><b>₹5 Cr+</b><span>Ad spend managed monthly</span></div>
         <div class="figure rv" style="--i:1"><b>3</b><span>Software products in build</span></div>
@@ -462,14 +467,12 @@ page("/invest/", "Invest or build with Vishnuprasad N S",
   </section>
 
   <section class="section rule" aria-labelledby="ways-h">
-    <div class="wrap block">
-      <h2 class="lbl" id="ways-h">Two ways in</h2>
-      <ul class="list">
-{items([
-    ("Invest in what I'm building", "Noxspire and Dresser Crab are both at an early stage and open to the right backers. If one of them is the kind of thing you support, I'd like to hear from you."),
-    ("Bring an idea, build it with me", "You have the idea and the capital. I bring the product, the brand, the marketing and the build. We agree who owns what before any work starts."),
-])}
-      </ul>
+    <div class="wrap">
+      <h2 class="lbl" id="ways-h" style="margin-bottom:22px">Two ways in. Choose one.</h2>
+      <div class="ways">
+        <a class="way rv" href="/invest/?as=investor#enquire" data-pick="An investor"><i>01</i><b>Invest in what I'm building</b><span>Noxspire and Dresser Crab are at an early stage and open to the right backers. If one of them is the kind of thing you support, I'd like to hear from you.</span><u>I want to invest →</u></a>
+        <a class="way rv" style="--i:1" href="/invest/?as=idea#enquire" data-pick="Someone with an idea to build"><i>02</i><b>Bring an idea, build it with me</b><span>You have the idea and the capital. I bring the product, the brand, the marketing and the build. We agree who owns what before any work starts.</span><u>I have an idea →</u></a>
+      </div>
     </div>
   </section>
 
@@ -501,17 +504,19 @@ page("/invest/", "Invest or build with Vishnuprasad N S",
   </section>
 
   <section class="section rule" id="enquire" aria-labelledby="enq-h">
-    <div class="wrap block">
-      <h2 class="lbl" id="enq-h">Start the conversation</h2>
-      <div style="display:grid;gap:28px">
+    <div class="wrap">
+      <div class="form-card">
+        <span class="lbl">Enquiry form</span>
+        <h2 class="d" id="enq-h">Start the <em>conversation.</em></h2>
+        <p class="note">Five short fields. I read every message myself and reply personally.</p>
         <form class="form" data-wa="Hi Vishnu, I'm writing from the Invest page on your website.">
           <div class="field"><label class="lbl" for="i-name">Your name</label><input id="i-name" name="Name" autocomplete="name" required></div>
           <div class="field"><label class="lbl" for="i-contact">Email or phone</label><input id="i-contact" name="Contact" autocomplete="email" required></div>
           <div class="field"><label class="lbl" for="i-who">I am</label>
             <select id="i-who" name="I am" required>
               <option value="">Choose one</option>
-              <option>An investor</option>
-              <option>Someone with an idea to build</option>
+              <option data-as="investor">An investor</option>
+              <option data-as="idea">Someone with an idea to build</option>
               <option>Something else</option>
             </select></div>
           <div class="field"><label class="lbl" for="i-what">Interested in</label>
