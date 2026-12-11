@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 </head>
 <body>
 <header class="nav">
@@ -28,9 +28,9 @@
     <a class="logo" href="/" aria-label="Vishnuprasad N S, home">Vishnu<em>.</em></a>
     <nav class="nav-links" aria-label="Main">
       <a href="/#work">Work</a>
-      <a href="/invest/">Invest</a>
       <a class="opt" href="/#about">About</a>
       <a class="opt" href="/#contact">Contact</a>
+      <a class="nav-cta" href="/invest/">Invest</a>
     </nav>
     <button id="theme-btn" class="theme-btn" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.3"/><path class="half" d="M10 2.7a7.3 7.3 0 010 14.6z"/></svg></button>
   </div>
@@ -39,14 +39,14 @@
   <section class="hero wrap" aria-label="Introduction">
     <div class="hero-top">
       <span class="lbl">Vishnuprasad N S</span>
-      <span class="lbl">Entrepreneur · India</span>
+      <span class="status live">Open to investors</span>
     </div>
     <h1 class="d">I build <em>businesses.</em></h1>
     <div class="hero-foot">
-      <p class="hero-sub">I'm Vishnu. Advertising is my trade: I manage <strong>₹5 Cr+ a month in ad spend</strong> for clients. Alongside it I build my own software and clothing brands. This site is the record of all of it.</p>
+      <p class="hero-sub">I'm Vishnu. Advertising is my trade: I manage <strong>₹5 Cr+ a month in ad spend</strong> for clients. Alongside it I build my own software and clothing brands, and I'm looking for investors to back them.</p>
       <div class="cta">
-        <a class="btn btn-solid" href="#work">View the work</a>
-        <a class="btn btn-line" href="https://instagram.com/vixnue" target="_blank" rel="noopener">@vixnue</a>
+        <a class="btn btn-solid" href="/invest/">Invest with me</a>
+        <a class="btn btn-line" href="#work">View the work</a>
       </div>
     </div>
   </section>
@@ -56,10 +56,26 @@
         <img class="photo-light" src="/assets/hero-light.webp" alt="Portrait of Vishnuprasad N S" width="1344" height="756">
         <img class="photo-dark" src="/assets/hero-dark.webp" alt="Portrait of Vishnuprasad N S" width="1344" height="756" loading="lazy">
     </div>
-    <figcaption><span class="lbl">Vishnuprasad N S</span><span class="status live">Open for new ad clients</span></figcaption>
+    <figcaption><span class="lbl">Vishnuprasad N S</span><span class="status live">Open to investors</span></figcaption>
   </figure>
 
-  <section class="section" id="work" aria-labelledby="work-h">
+  <section class="section invite" id="invest" aria-labelledby="invest-h">
+    <div class="wrap">
+      <span class="lbl">For investors</span>
+      <h2 class="d" id="invest-h" style="margin-top:20px">Invest in what <em>I'm building.</em></h2>
+      <p>I'm looking for investors for my products and the ideas behind them. Back one that already exists, or bring an idea of your own and I'll build it with you.</p>
+      <ul class="list" style="margin-bottom:36px">
+        <li class="rv"><b>Back a product</b><span>Noxspire and Dresser Crab are at an early stage and open to the right backers. Every product has its own page below, so you can see the work first.</span></li>
+        <li class="rv"><b>Build your idea</b><span>You bring the idea and the capital. I bring the product, the brand and the marketing.</span></li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-solid" href="/invest/#enquire">Start the conversation</a>
+        <a class="btn btn-line" href="/invest/">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="section-head">
         <span class="lbl">Index · 06 projects</span>
@@ -127,15 +143,6 @@
     </div>
   </section>
 
-  <section class="section rule invite" id="invest" aria-labelledby="invest-h">
-    <div class="wrap">
-      <span class="lbl">Invest · Partner</span>
-      <h2 class="d" id="invest-h" style="margin-top:20px">Back the work, or <em>build with me.</em></h2>
-      <p>Two ways in. Put capital behind something I'm building, or bring your own idea and I'll help you build and launch it.</p>
-      <a class="btn btn-solid" href="/invest/">See how it works</a>
-    </div>
-  </section>
-
   <section class="section rule contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <span class="lbl">Contact</span>
@@ -163,6 +170,6 @@
     <small>© 2026 Vishnuprasad N S</small>
   </div>
 </footer>
-<script src="/assets/site.js?v=6" defer></script>
+<script src="/assets/site.js?v=7" defer></script>
 </body>
 </html>
