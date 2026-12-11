@@ -90,13 +90,12 @@ PROJECTS = [
             ("Shorts, automatically", "Vertical crops that follow the face, in up to 4K."),
         ],
         why="Good editing is mostly consistency. I wanted every video to look like mine without spending a night on each one.",
-        shots_tall=True,
-        shots=[
-            ("punch-edit-1.jpg", "Count-up cards and captions", "A number card animates in while each spoken word is captioned in time."),
-            ("punch-edit-3.jpg", "Chapter cards", "Three cards appear as I list what the video covers, picked up from the script."),
-            ("punch-edit-5.jpg", "Another style, same footage", "The same clip in a second look. The footage underneath is untouched."),
-            ("punch-edit-8.jpg", "Dark studio", "The background is replaced with a studio set, in a horizontal cut for longer videos."),
-        ],
+        look="""      <p class="note" style="margin-bottom:28px">Drawn examples of the graphics it adds. These are illustrations, not real footage.</p>
+      <div class="mocks">
+        <figure class="shot rv"><div class="mock"><div class="m-ring"><i>1</i><b>YEAR</b></div><p class="m-cap"><b>start this</b> year</p></div><figcaption><i>01</i><b>Count-up cards</b><span>A number animates in as it is spoken, with every word captioned in time.</span></figcaption></figure>
+        <figure class="shot rv"><div class="mock"><div class="m-cards"><span><i>01</i>Things I'm doing</span><span><i>02</i>What I'm building</span><span class="on"><i>03</i>Glimpse of my life</span></div><p class="m-cap"><b>and a</b> little</p></div><figcaption><i>02</i><b>Chapter cards</b><span>Cards appear as the video lists what it covers, picked up from the script.</span></figcaption></figure>
+        <figure class="shot rv"><div class="mock"><div class="m-note"><em>note to self</em><u></u><small>ship it small,<br>ship it real</small></div><p class="m-cap"><b>ship</b> it</p></div><figcaption><i>03</i><b>The journal style</b><span>Hand-drawn paper notes with a single red accent, laid over untouched footage.</span></figcaption></figure>
+      </div>""",
         state="Punch Edit is a working personal tool that I use for my own videos on Instagram. It is not released and there is no plan to sell it yet.",
         link=("See it in use on Instagram", INSTAGRAM),
     ),
@@ -193,7 +192,7 @@ def page(path, title, desc, body, graph, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
 <body>
 <header class="nav">
@@ -225,7 +224,7 @@ def page(path, title, desc, body, graph, current=""):
     <small>© 2026 Vishnuprasad N S</small>
   </div>
 </footer>
-<script src="/assets/site.js?v=4" defer></script>
+<script src="/assets/site.js?v=5" defer></script>
 </body>
 </html>
 """)
@@ -362,6 +361,18 @@ for i, p in enumerate(PROJECTS):
     </div>
   </section>
 ''' if shots else ""
+    if p.get("look"):
+        look = f'''
+  <section class="section rule" aria-labelledby="look-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="lbl">A look inside</span>
+        <h2 class="d" id="look-h">{p['name']}, <em>on screen.</em></h2>
+      </div>
+{p['look']}
+    </div>
+  </section>
+'''
     kind = "SoftwareApplication" if p["kind"].startswith("Software") else "Brand"
     thing = {"@type": kind, "name": p["name"], "description": p["desc"], "url": f"{SITE}/{p['slug']}/"}
     thing["author" if kind == "SoftwareApplication" else "founder"] = {"@id": SITE + "/#vishnu-ns"}
