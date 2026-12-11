@@ -200,7 +200,7 @@ def page(path, title, desc, body, graph, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=12">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -578,6 +578,73 @@ page("/invest/", "Invest or build with Vishnuprasad N S",
          {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
          {"@type": "ListItem", "position": 2, "name": "Invest", "item": SITE + "/invest/"}]}],
      current="invest")
+
+# ── PORTFOLIO SLIDESHOW ──
+SLIDES = {1: "Cover", 2: "My story", 3: "What I'm building", 4: "The numbers", 7: "Services, end to end", 8: "Creative studio",
+          9: "How I measure success", 15: "My AI systems", 16: "How I work", 17: "Your first 30 days", 18: "Ways to work with me",
+          19: "Why choose me", 20: "Contact"}
+deck = "\n".join(
+    f'''        <figure{' class="on"' if k == 0 else ''} data-title="{t}"><img class="photo-light" src="/assets/portfolio/light-{n:02d}.jpg" alt="Portfolio page {k + 1}: {t}" width="1440" height="810"{'' if k == 0 else ' loading="lazy"'} decoding="async"><img class="photo-dark" src="/assets/portfolio/dark-{n:02d}.jpg" alt="Portfolio page {k + 1}: {t}" width="1440" height="810" loading="lazy" decoding="async"></figure>'''
+    for k, (n, t) in enumerate(SLIDES.items()))
+page("/performance-marketing/portfolio/", "Performance Marketing Portfolio 2026 — Vishnu NS",
+     "The 2026 performance marketing portfolio of Vishnuprasad N S: how he works, what he measures, his services and what the first 30 days look like.",
+     f"""  <section class="deck-page wrap" aria-label="Portfolio 2026">
+    <div class="deck-head">
+      <a class="crumb lbl" href="/performance-marketing/">← Performance marketing</a>
+      <h1 class="d">Portfolio <em>2026.</em></h1>
+    </div>
+    <div class="deck" id="deck" tabindex="0" aria-roledescription="slideshow" aria-label="Portfolio pages">
+      <div class="deck-stage">
+{deck}
+      </div>
+      <div class="deck-bar">
+        <button class="deck-btn" id="deck-prev" type="button" aria-label="Previous page">←</button>
+        <div class="deck-info" aria-live="polite"><b id="deck-title">Cover</b><span id="deck-count">1 / {len(SLIDES)}</span></div>
+        <button class="deck-btn" id="deck-next" type="button" aria-label="Next page">→</button>
+      </div>
+      <div class="deck-progress" aria-hidden="true"><i id="deck-fill"></i></div>
+    </div>
+    <p class="note deck-hint">Tap the arrows or swipe to turn the page. Turn your phone sideways for a larger view.</p>
+    <div class="cta" style="margin-top:28px">
+      <a class="btn btn-solid" href="/performance-marketing/#audit">Get a free audit</a>
+      <a class="btn btn-line" href="/performance-marketing/#results">See client results</a>
+    </div>
+    <p class="note" style="margin-top:22px">Client case studies are not in this public copy. I walk through them on the audit call.</p>
+  </section>
+  <script>
+  (function () {{
+    var deck = document.getElementById('deck'), figs = deck.querySelectorAll('figure'), i = 0;
+    var show = function (n) {{
+      i = Math.max(0, Math.min(figs.length - 1, n));
+      figs.forEach(function (f, k) {{ f.classList.toggle('on', k === i); }});
+      [i, i + 1].forEach(function (k) {{ if (figs[k]) figs[k].querySelectorAll('img').forEach(function (m) {{ m.loading = 'eager'; }}); }});
+      document.getElementById('deck-title').textContent = figs[i].dataset.title;
+      document.getElementById('deck-count').textContent = (i + 1) + ' / ' + figs.length;
+      document.getElementById('deck-fill').style.width = ((i + 1) / figs.length * 100) + '%';
+      document.getElementById('deck-prev').disabled = i === 0;
+      document.getElementById('deck-next').disabled = i === figs.length - 1;
+    }};
+    document.getElementById('deck-prev').onclick = function () {{ show(i - 1); }};
+    document.getElementById('deck-next').onclick = function () {{ show(i + 1); }};
+    document.addEventListener('keydown', function (e) {{
+      if (e.key === 'ArrowRight') show(i + 1);
+      if (e.key === 'ArrowLeft') show(i - 1);
+    }});
+    var x0 = null, y0 = null;
+    deck.addEventListener('touchstart', function (e) {{ if (e.touches.length === 1) {{ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }} else x0 = null; }}, {{ passive: true }});
+    deck.addEventListener('touchend', function (e) {{
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    }}, {{ passive: true }});
+    show(0);
+  }})();
+  </script>""",
+     [{"@type": "BreadcrumbList", "itemListElement": [
+         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+         {"@type": "ListItem", "position": 2, "name": "Performance marketing", "item": SITE + "/performance-marketing/"},
+         {"@type": "ListItem", "position": 3, "name": "Portfolio", "item": SITE + "/performance-marketing/portfolio/"}]}])
 
 # ── PRIVACY ──
 page("/privacy/", "Privacy note — Vishnuprasad N S",
