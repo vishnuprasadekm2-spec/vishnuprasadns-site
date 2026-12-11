@@ -837,7 +837,9 @@ body{font-variant-numeric:lining-nums;}
               <option>₹50 Lakh – ₹1 Cr</option>
               <option>₹1 Cr – ₹5 Cr</option>
               <option>₹5 Cr+</option>
+              <option value="other">Other (type your budget)</option>
             </select>
+            <input type="text" id="f-budget-other" inputmode="numeric" maxlength="12" placeholder="Monthly budget in ₹, e.g. 5,000" aria-label="Your monthly ad budget in rupees" hidden>
           </div>
           <div class="fg"><label for="f-problem">What's not working right now? *</label><textarea id="f-problem" placeholder="Tell me what you're spending, what you're getting back, and what's frustrating you. The more specific, the better I can help." required></textarea></div>
           <p class="form-note">This opens WhatsApp with your details filled in — press send and I'll reply within a few hours. A genuine look at your situation, not a sales call.</p>
@@ -958,6 +960,20 @@ document.querySelectorAll('.faq-q').forEach(q => {
 });
 
 /* ── FORM ── */
+(function(){
+  const sel = document.getElementById('f-budget'), other = document.getElementById('f-budget-other');
+  sel.addEventListener('change', () => {
+    const on = sel.value === 'other';
+    other.hidden = !on; other.required = on;
+    if (on) other.focus(); else { other.value = ''; other.classList.remove('bad'); }
+  });
+  // digits only, shown with Indian comma grouping (5,000 · 1,50,000)
+  other.addEventListener('input', () => {
+    const d = other.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 9);
+    other.value = d ? Number(d).toLocaleString('en-IN') : '';
+    if (d) other.classList.remove('bad');
+  });
+})();
 document.getElementById('audit-form').addEventListener('submit', e => {
   e.preventDefault();
   const form = e.target, res = window.VNSForm.validate(form), err = document.getElementById('form-err');
@@ -965,7 +981,8 @@ document.getElementById('audit-form').addEventListener('submit', e => {
   if (res.bad.length) { res.bad[0].focus(); return; }
   const name = document.getElementById('f-name').value.trim();
   const email = document.getElementById('f-email').value.trim();
-  const budget = document.getElementById('f-budget').value;
+  const budgetSel = document.getElementById('f-budget').value;
+  const budget = budgetSel === 'other' ? '₹' + document.getElementById('f-budget-other').value + ' a month' : budgetSel;
   const problem = document.getElementById('f-problem').value.trim();
   const company = document.getElementById('f-company').value.trim();
   const msg = "Hi Vishnu, I'd like a free 30-min audit of my ad accounts.\n\n" +
