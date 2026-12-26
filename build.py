@@ -96,6 +96,13 @@ PROJECTS = [
             ("Coaches and gyms", "A marketplace of coaches you can request sessions from. Gyms can list their own coaches for their members."),
             ("A shop", "A store with partner sellers, a cart and pay-on-delivery orders."),
         ],
+        shots_phone=(720, 1564),
+        shots=[
+            ("dietx-1.jpg", "Today", "Calories left, macros and one-tap shortcuts for logging a meal. Shown on a demo profile."),
+            ("dietx-2.jpg", "Food diary", "Log by photo, barcode or voice, with protein tracked meal by meal."),
+            ("dietx-3.jpg", "Exercise guide", "Every exercise shows the muscles it works and how to do it."),
+            ("dietx-4.jpg", "Body and activity", "Steps, sleep and heart rate beside a smoothed weight trend."),
+        ],
         why="I track my own food and training every day, and I kept switching between three apps to do it. DietX is those three in one, built the way I use them.",
         state="DietX is in build. It runs on my own iPhone and is being tested daily. It is not in the App Store or Play Store yet, and online payment, coach payouts, video calls and delivery are not connected. It is not medical advice.",
     ),
@@ -116,6 +123,13 @@ PROJECTS = [
             ("Door entry", "Visits are recorded from the gym's fingerprint device, so attendance needs no manual check-in."),
             ("Money rules built in", "Fees stored before GST, numbered invoices and receipts, and renewals that start the day after the current plan ends."),
             ("Security basics", "Hashed passwords, role checks on every request, sign-in throttling and input validation."),
+        ],
+        shots_phone=(720, 1560),
+        shots=[
+            ("gymapp-1.jpg", "Member home", "Days left on the plan, fees due, check-in and today's training. Sample data throughout."),
+            ("gymapp-2.jpg", "A workout", "The day's session with sets to log and a how-to for each exercise."),
+            ("gymapp-3.jpg", "Coach view", "Coaching requests, the coach's own clients and who is in today."),
+            ("gymapp-4.jpg", "Front desk", "Active members, entries today, money collected and fees pending."),
         ],
         why="Most gyms run on a spreadsheet, a billing tool and a WhatsApp group. I wanted to see how much of that one well-made app could replace.",
         state="The gym app is in build. A working demo runs today; it is not in the App Store or Play Store, and it needs permanent hosting before real members use it. Online payment is written but not switched on.",
@@ -245,7 +259,7 @@ def page(path, title, desc, body, graph, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=13">
+<link rel="stylesheet" href="/assets/site.css?v=14">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -418,10 +432,11 @@ for i, p in enumerate(PROJECTS):
     link = f'\n          <a class="tlink" href="{p["link"][1]}" target="_blank" rel="noopener" style="justify-self:start">{p["link"][0]} →</a>' if p.get("link") else ""
     shots = p.get("shots", [])
     tall = p.get("shots_tall")
+    phone = p.get("shots_phone")
     figs = "\n".join(
-        f'''        <figure class="shot rv{' wide' if tall and n == len(shots) else ''}"><div class="pic"><img src="/assets/shots/{f}" alt="{p['name']}: {t}" width="1440" height="{760 if f == 'tantara-3.jpg' else 900}" loading="lazy" decoding="async"></div><figcaption><i>{n:02d}</i><b>{t}</b><span>{c}</span></figcaption></figure>'''
+        f'''        <figure class="shot rv{' wide' if tall and n == len(shots) else ''}"><div class="pic"><img src="/assets/shots/{f}" alt="{p['name']}: {t}" width="{phone[0] if phone else 1440}" height="{phone[1] if phone else 760 if f == 'tantara-3.jpg' else 900}" loading="lazy" decoding="async"></div><figcaption><i>{n:02d}</i><b>{t}</b><span>{c}</span></figcaption></figure>'''
         for n, (f, t, c) in enumerate(shots, start=1))
-    cls = "shots tall" if tall else ("shots one" if len(shots) == 1 else "shots")
+    cls = "shots tall phone" if phone else "shots tall" if tall else ("shots one" if len(shots) == 1 else "shots")
     look = f'''
   <section class="section rule" aria-labelledby="look-h">
     <div class="wrap">

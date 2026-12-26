@@ -288,3 +288,6 @@ main{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))}
   .mocks figcaption i{display:block}
   .mocks figcaption span{grid-column:2}
 }
+
+.shots.phone .pic{border-radius:18px}
+@media(min-width:760px){.shots.phone{grid-template-columns:repeat(4,1fr)}}
