@@ -291,3 +291,10 @@ main{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))}
 
 .shots.phone .pic{border-radius:18px}
 @media(min-width:760px){.shots.phone{grid-template-columns:repeat(4,1fr)}}
+.apps{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.app{display:grid;gap:12px;padding:22px;background:var(--bg2);border:1px solid var(--line)}
+.app-head{display:grid;gap:4px}
+.app-head b{font-size:19px;font-weight:500}
+.app .btn{justify-self:start}
+.app .btn[disabled]{opacity:.55;cursor:progress}
+button.tlink{background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;font-family:inherit;color:inherit;cursor:pointer}

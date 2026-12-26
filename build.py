@@ -228,9 +228,11 @@ def write(path, text):
     print("wrote", target)
 
 
-def page(path, title, desc, body, graph, current=""):
+def page(path, title, desc, body, graph, current="", index=True, scripts=""):
     url = SITE + path
-    pages.append(path)
+    if index:
+        pages.append(path)
+    robots = "" if index else '<meta name="robots" content="noindex,nofollow">\n'
     ld = {"@context": "https://schema.org", "@graph": [PERSON] + graph}
     cur = lambda p: ' aria-current="page"' if p == current else ""
     write(path + "index.html", f"""<!doctype html>
@@ -242,7 +244,7 @@ def page(path, title, desc, body, graph, current=""):
 <meta name="description" content="{html.escape(desc)}">
 <meta name="author" content="Vishnuprasad N S">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+{robots}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Vishnuprasad N S">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
@@ -259,7 +261,7 @@ def page(path, title, desc, body, graph, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=14">
+<link rel="stylesheet" href="/assets/site.css?v=15">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -294,7 +296,7 @@ def page(path, title, desc, body, graph, current=""):
   </div>
 </footer>
 <script src="/assets/forms.js?v=1" defer></script>
-<script src="/assets/site.js?v=11" defer></script>
+<script src="/assets/site.js?v=11" defer></script>{scripts}
 </body>
 </html>
 """)
@@ -744,6 +746,49 @@ page("/privacy/", "Privacy note — Vishnuprasad N S",
      [{"@type": "BreadcrumbList", "itemListElement": [
          {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
          {"@type": "ListItem", "position": 2, "name": "Privacy", "item": SITE + "/privacy/"}]}])
+
+# ── PRIVATE DOWNLOADS ──
+# The files in /apps/data/ are encrypted on my Mac by private/publish-apps.py; this page only decrypts them.
+page("/apps/", "Private downloads — Vishnuprasad N S",
+     "Password-protected app downloads for invited testers.",
+     """  <section class="p-hero wrap" aria-label="Private downloads">
+    <a class="crumb lbl" href="/">← Home</a>
+    <h1 class="d">Private <em>downloads.</em></h1>
+    <p class="p-line">Test builds of apps I am working on, for people I have invited. Enter the password I gave you to see them.</p>
+  </section>
+
+  <section class="section rule" id="gate">
+    <div class="wrap">
+      <div class="form-card">
+        <h2 class="d">Enter your <em>password.</em></h2>
+        <form class="form" id="unlock" novalidate>
+        <div class="field">
+          <label class="lbl" for="apps-pw">Password</label>
+          <input id="apps-pw" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <button class="btn btn-solid" type="submit">Unlock downloads →</button>
+        <p id="unlock-msg" class="note" role="alert" hidden></p>
+        <noscript><p class="form-err">This page needs JavaScript switched on to unlock the downloads.</p></noscript>
+        <p class="fine">The files are stored encrypted. Your password is used on your own device to unlock them and is never sent anywhere. No password? Message me and I will send one.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule" id="unlocked" hidden>
+    <div class="wrap block">
+      <h2 class="lbl" tabindex="-1">Available to you</h2>
+      <div class="prose">
+        <ul class="apps" id="app-list"></ul>
+        <p class="fine">These are test builds, shared privately. Please do not pass the files or the password on.</p>
+        <button class="tlink" type="button" id="lock-again" style="justify-self:start">Lock this page again</button>
+      </div>
+    </div>
+  </section>""",
+     [{"@type": "BreadcrumbList", "itemListElement": [
+         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+         {"@type": "ListItem", "position": 2, "name": "Private downloads", "item": SITE + "/apps/"}]}],
+     index=False, scripts='\n<script src="/assets/apps.js?v=1" defer></script>')
 
 # ── REDIRECTS FOR OLD URLS ──
 for old, new in OLD_URLS.items():
