@@ -23,10 +23,10 @@ PROJECTS = [
     ),
     dict(
         slug="noxspire", name="Noxspire", kind="Software · AI for ads",
-        status=("build", "Pre-launch"),
+        status=("build", "Pre-launch · private testing"),
         line="AI for Google Ads and Meta Ads. It audits your accounts and changes nothing until you approve it.",
         desc="Noxspire is an AI performance marketer Vishnuprasad N S is building: it audits Google Ads and Meta Ads accounts and makes changes only when you approve them.",
-        meta=[("Type", "Software as a service"), ("For", "Advertisers and agencies"), ("Role", "Founder"), ("Stage", "Pre-launch")],
+        meta=[("Type", "Software as a service"), ("For", "Advertisers and agencies"), ("Role", "Founder"), ("Stage", "Pre-launch, in private testing")],
         what=[
             "Noxspire is the product version of my day job. It connects to a business's Google Ads and Meta Ads accounts, reads them the way I would, and reports what is wasting money.",
             "The rule it is built around: <strong>you approve every change</strong>. It proposes, you decide, and anything it does can be reverted.",
@@ -34,6 +34,7 @@ PROJECTS = [
         features=[
             ("Account audits", "Looks for wasted spend, broken tracking, weak Quality Scores, budget limits, creative fatigue and overlapping audiences."),
             ("An approvals inbox", "Every proposed change waits for a yes or a no. Approved changes can be reverted."),
+            ("Daily checks", "Campaign health, a daily search-term review and a creative-fatigue check, so problems surface before they cost money."),
             ("Ask your account", "Chat with your own ad data in plain language instead of building reports by hand."),
             ("Reports and scheduled audits", "Regular checks and written reports, without someone remembering to run them."),
             ("Built for agencies too", "Multiple accounts and white-label reporting for teams that manage ads for others."),
@@ -45,7 +46,7 @@ PROJECTS = [
             ("noxspire-3.jpg", "Reports a client can read", "An audit becomes a clear report in one click, with an agency's own branding on it."),
             ("noxspire-4.jpg", "Ad copy in minutes", "Describe the product and the audience; get headlines and descriptions sized for each platform."),
         ],
-        state="Noxspire is pre-launch. The product is built and is being tested before it touches real ad accounts. It promises no results, and nothing here is a performance claim.",
+        state="Noxspire is pre-launch. It runs privately on my own computer and reads real Google Ads and Meta Ads accounts that I manage, with every change still waiting for approval. It is not open to other users yet. It promises no results, and nothing here is a performance claim.",
     ),
     dict(
         slug="stock-sense", name="Stock Sense", kind="Software · Algo trading",
@@ -64,6 +65,7 @@ PROJECTS = [
             ("Autopilot with a kill switch", "Strategies that under-perform are switched off automatically."),
             ("MetaTrader 5 link", "Connects to an MT5 account and shows how much room is left before the account's risk limits."),
             ("Alerts and a journal", "Telegram and WhatsApp alerts, an activity log, and a journal of every trade."),
+            ("On the phone", "A phone app with in-app alerts and strategy calendars, so the desk can be checked away from the computer."),
         ],
         why="I manage money in the markets as well as in ad accounts. Both punish decisions made on a feeling. Building the tool forces me to be exact about my own process.",
         shots=[
@@ -73,7 +75,50 @@ PROJECTS = [
             ("stock-sense-4.jpg", "Forex and gold", "Gold and the major currency pairs, each with a switch that allows or blocks trading in it."),
             ("stock-sense-5.jpg", "Alerts on your phone", "Every trade call and exit goes to Telegram and WhatsApp, with a daily and weekly summary."),
         ],
-        state="Stock Sense is a personal tool, in testing and mostly paper trading. It is not a product, not open to the public, and nothing on this page is investment advice or a claim about returns.",
+        state="Stock Sense is a personal tool, in testing. Strategies run on paper first, and live orders sit behind a separate switch for each account. It is not a product, not open to the public, and nothing on this page is investment advice or a claim about returns.",
+    ),
+    dict(
+        slug="dietx", name="DietX", kind="Software · Nutrition and training app",
+        status=("build", "In build · on my iPhone"),
+        line="One app for what you eat, how you train and how your body is changing. For iPhone and Android.",
+        desc="DietX is a nutrition, training and body-composition app for iPhone and Android that Vishnuprasad N S is building, with an AI assistant, coaches and a shop.",
+        meta=[("Type", "Mobile app"), ("For", "iPhone and Android"), ("Role", "Founder and builder"), ("Stage", "In build, tested on my own phone")],
+        what=[
+            "DietX is the app I wanted for my own training: food, workouts and body measurements in one place, with a plan built from your goal instead of a generic calorie number.",
+            "Your tracking stays on your phone. A photo or a report leaves the device only when you ask the AI to read it. <strong>DietX is a working title</strong>; the app will launch under its own brand name.",
+        ],
+        features=[
+            ("Food logging that is quick", "Indian staples built in, barcode scan, product search, a photo of the plate read by AI, and saved usuals for one-tap logging."),
+            ("Fasting", "Timed fasts, full-day and repeating fasts, with a suggested meal for breaking one."),
+            ("Training", "Routines, a live workout screen showing your previous numbers, a rest timer, drop sets, timed cardio and personal records."),
+            ("Body", "Weigh-ins with a smoothed trend, and body-composition reports read from a photo or PDF of a scan."),
+            ("An AI assistant", "Answers questions about training, food and recovery from your own goal and records."),
+            ("Coaches and gyms", "A marketplace of coaches you can request sessions from. Gyms can list their own coaches for their members."),
+            ("A shop", "A store with partner sellers, a cart and pay-on-delivery orders."),
+        ],
+        why="I track my own food and training every day, and I kept switching between three apps to do it. DietX is those three in one, built the way I use them.",
+        state="DietX is in build. It runs on my own iPhone and is being tested daily. It is not in the App Store or Play Store yet, and online payment, coach payouts, video calls and delivery are not connected. It is not medical advice.",
+    ),
+    dict(
+        slug="gym", name="Gym App", kind="Software · Gym membership app", client=True,
+        status=("build", "In build · demo running"),
+        line="One app for a gym's members, coaches and front desk: memberships, entry, training and payments.",
+        desc="A membership app for a gym, built by Vishnuprasad N S: members, coaches and admins in one app, with plans, invoices, door entry, training and community.",
+        meta=[("Type", "Web and mobile app"), ("For", "A gym and its members"), ("Role", "Builder"), ("Stage", "In build, demo running")],
+        what=[
+            "This is an app I am building for a gym. Members, coaches and the people who run the gym all sign in to the same app and each sees what they need.",
+            "It runs in a browser, installs to a phone's home screen, and is packaged for iPhone and Android. The gym's name is kept private here.",
+        ],
+        features=[
+            ("For members", "Membership pass, plans and renewals, GST invoices and receipts, freeze requests, a referral code, visit streaks, training plans, diet log, classes, events and chat."),
+            ("For coaches", "Their clients, coaching requests, workout and diet plans, body-composition entries and a public coach profile."),
+            ("For the front desk", "Sales with discounts and part payments, collections by month, unpaid invoices, freeze approvals, team and announcements."),
+            ("Door entry", "Visits are recorded from the gym's fingerprint device, so attendance needs no manual check-in."),
+            ("Money rules built in", "Fees stored before GST, numbered invoices and receipts, and renewals that start the day after the current plan ends."),
+            ("Security basics", "Hashed passwords, role checks on every request, sign-in throttling and input validation."),
+        ],
+        why="Most gyms run on a spreadsheet, a billing tool and a WhatsApp group. I wanted to see how much of that one well-made app could replace.",
+        state="The gym app is in build. A working demo runs today; it is not in the App Store or Play Store, and it needs permanent hosting before real members use it. Online payment is written but not switched on.",
     ),
     dict(
         slug="punch-edit", name="Punch Edit", kind="Software · Video editing",
@@ -248,7 +293,8 @@ def status(s):
 PHOTO = """<img class="photo-light" src="/assets/hero-light.webp" alt="Portrait of Vishnuprasad N S" width="1344" height="756">
         <img class="photo-dark" src="/assets/hero-dark.webp" alt="Portrait of Vishnuprasad N S" width="1344" height="756" loading="lazy">"""
 
-OWN = [p for p in PROJECTS if not p.get("external")]
+OWN = [p for p in PROJECTS if not p.get("external") and not p.get("client")]
+COUNT = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][len(OWN)]
 for p in OWN:
     p["invest"] = True
 NAMES = ", ".join(p["name"] for p in OWN[:-1]) + " and " + OWN[-1]["name"]
@@ -292,7 +338,7 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
       <h2 class="d" id="invest-h" style="margin-top:20px">Invest in what <em>I'm building.</em></h2>
       <p>I'm looking for investors for my products and the ideas behind them. Back one that already exists, or bring an idea of your own and I'll build it with you.</p>
       <div class="ways">
-        <a class="way rv" href="/invest/?as=investor#enquire" data-pick="An investor"><i>01</i><b>Invest in what I'm building</b><span>All five of my products are open to the right backers: {NAMES}. Each has its own page below.</span><u>I want to invest →</u></a>
+        <a class="way rv" href="/invest/?as=investor#enquire" data-pick="An investor"><i>01</i><b>Invest in what I'm building</b><span>All {COUNT} of my products are open to the right backers: {NAMES}. Each has its own page below.</span><u>I want to invest →</u></a>
         <a class="way rv" style="--i:1" href="/invest/?as=idea#enquire" data-pick="Someone with an idea to build"><i>02</i><b>Bring an idea, build it with me</b><span>You bring the idea and the capital. I bring the product, the brand and the marketing.</span><u>I have an idea →</u></a>
       </div>
       <a class="tlink" href="/invest/" style="display:inline-block;margin-top:28px">How it works →</a>
@@ -304,7 +350,7 @@ home = f"""  <section class="hero wrap" aria-label="Introduction">
       <div class="section-head">
         <span class="lbl">Index · {len(PROJECTS):02d} projects</span>
         <h2 class="d" id="work-h">One trade, <em>several bets.</em></h2>
-        <p>Client work pays for the experiments. Three pieces of software and two clothing brands, each with a page of its own.</p>
+        <p>Client work pays for the experiments. Five pieces of software and two clothing brands, each with a page of its own.</p>
       </div>
       <div class="index">
 {rows}
@@ -486,7 +532,7 @@ page("/invest/", "Invest or build with Vishnuprasad N S",
     <div class="wrap">
       <h2 class="lbl" id="ways-h" style="margin-bottom:22px">Two ways in. Choose one.</h2>
       <div class="ways">
-        <a class="way rv" href="/invest/?as=investor#enquire" data-pick="An investor"><i>01</i><b>Invest in what I'm building</b><span>All five of my products are open to the right backers. Pick one below, or tell me which kind of thing you support.</span><u>I want to invest →</u></a>
+        <a class="way rv" href="/invest/?as=investor#enquire" data-pick="An investor"><i>01</i><b>Invest in what I'm building</b><span>All {COUNT} of my products are open to the right backers. Pick one below, or tell me which kind of thing you support.</span><u>I want to invest →</u></a>
         <a class="way rv" style="--i:1" href="/invest/?as=idea#enquire" data-pick="Someone with an idea to build"><i>02</i><b>Bring an idea, build it with me</b><span>You have the idea and the capital. I bring the product, the brand, the marketing and the build. We agree who owns what before any work starts.</span><u>I have an idea →</u></a>
       </div>
     </div>

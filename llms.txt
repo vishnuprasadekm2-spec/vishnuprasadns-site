@@ -7,6 +7,8 @@
 - [Performance Marketing](https://vishnuprasadns.com/performance-marketing/): Paid advertising for businesses that want returns, not reports.
 - [Noxspire](https://vishnuprasadns.com/noxspire/): AI for Google Ads and Meta Ads. It audits your accounts and changes nothing until you approve it.
 - [Stock Sense](https://vishnuprasadns.com/stock-sense/): An algorithmic trading desk for Indian stocks, forex, gold and Bitcoin, built for my own use.
+- [DietX](https://vishnuprasadns.com/dietx/): One app for what you eat, how you train and how your body is changing. For iPhone and Android.
+- [Gym App](https://vishnuprasadns.com/gym/): One app for a gym's members, coaches and front desk: memberships, entry, training and payments.
 - [Punch Edit](https://vishnuprasadns.com/punch-edit/): My own video editor. Raw clips go in; a finished, captioned video with motion graphics comes out.
 - [Dresser Crab](https://vishnuprasadns.com/dresser-crab/): Dress to Blend. Blend to Thieve. Premium oversized streetwear, made in India.
 - [Tantara](https://vishnuprasadns.com/tantara/): Woven Beyond Time. Indian elegance, thoughtfully reimagined.
