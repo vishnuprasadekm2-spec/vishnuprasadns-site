@@ -107,7 +107,7 @@ PROJECTS = [
         state="DietX is in build. It runs on my own iPhone and is being tested daily. It is not in the App Store or Play Store yet, and online payment, coach payouts, video calls and delivery are not connected. It is not medical advice.",
     ),
     dict(
-        slug="gym", name="Gym App", kind="Software · Gym membership app",
+        slug="gym", download=True, name="Gym App", kind="Software · Gym membership app",
         status=("build", "In build · demo running"),
         line="One app for a gym's members, coaches and front desk: memberships, entry, training and payments.",
         desc="A membership app for a gym, built by Vishnuprasad N S: members, coaches and admins in one app, with plans, invoices, door entry, training and community.",
@@ -519,7 +519,9 @@ for i, p in enumerate(PROJECTS):
           <p class="note">Progress is posted on <a href="{INSTAGRAM}" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">Instagram @vixnue</a> as it happens.</p>{link}
 {f"""          <p>{p['name']} is open to investors.</p>
           <a class="btn btn-solid" href="/invest/?as=investor&amp;in={p['slug']}#enquire" style="justify-self:start">Invest in {p['name']}</a>
-""" if p.get("invest") else ""}          <a class="tlink" href="{WA}" target="_blank" rel="noopener" style="justify-self:start">Ask me about {p['name']} →</a>
+""" if p.get("invest") else ""}{f"""          <p>A test build is available to people I have invited. It asks for the password I gave you.</p>
+          <a class="btn btn-line" href="/apps/#{p['slug']}" rel="nofollow" style="justify-self:start">Download {p['name']} ↓</a>
+""" if p.get("download") else ""}          <a class="tlink" href="{WA}" target="_blank" rel="noopener" style="justify-self:start">Ask me about {p['name']} →</a>
       </div>
     </div>
   </section>
@@ -788,7 +790,7 @@ page("/apps/", "Private downloads — Vishnuprasad N S",
      [{"@type": "BreadcrumbList", "itemListElement": [
          {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
          {"@type": "ListItem", "position": 2, "name": "Private downloads", "item": SITE + "/apps/"}]}],
-     index=False, scripts='\n<script src="/assets/apps.js?v=1" defer></script>')
+     index=False, scripts='\n<script src="/assets/apps.js?v=2" defer></script>')
 
 # ── REDIRECTS FOR OLD URLS ──
 for old, new in OLD_URLS.items():

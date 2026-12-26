@@ -75,7 +75,8 @@
     try {
       var data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(await decrypt(await get('index.bin'), value)));
       if (data.v !== 1 || !Array.isArray(data.apps)) throw new Error('bad');
-      pw = value; input.value = ''; say(''); show(data.apps);
+      var want = location.hash.slice(1), mine = data.apps.filter(function (x) { return x.slug === want; });
+      pw = value; input.value = ''; say(''); show(mine.length ? mine : data.apps);
     } catch (e) {
       if (e.message === 'missing') say('Nothing is available to download right now.', true);
       else if (e.message === 'network') say('Could not reach the site. Check your connection and try again.', true);
