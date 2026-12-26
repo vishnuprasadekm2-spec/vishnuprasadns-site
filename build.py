@@ -100,7 +100,7 @@ PROJECTS = [
         state="DietX is in build. It runs on my own iPhone and is being tested daily. It is not in the App Store or Play Store yet, and online payment, coach payouts, video calls and delivery are not connected. It is not medical advice.",
     ),
     dict(
-        slug="gym", name="Gym App", kind="Software · Gym membership app", client=True,
+        slug="gym", name="Gym App", kind="Software · Gym membership app",
         status=("build", "In build · demo running"),
         line="One app for a gym's members, coaches and front desk: memberships, entry, training and payments.",
         desc="A membership app for a gym, built by Vishnuprasad N S: members, coaches and admins in one app, with plans, invoices, door entry, training and community.",
