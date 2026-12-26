@@ -78,7 +78,7 @@ PROJECTS = [
         state="Stock Sense is a personal tool, in testing. Strategies run on paper first, and live orders sit behind a separate switch for each account. It is not a product, not open to the public, and nothing on this page is investment advice or a claim about returns.",
     ),
     dict(
-        slug="dietx", name="DietX", kind="Software · Nutrition and training app",
+        slug="dietx", download="soon", name="DietX", kind="Software · Nutrition and training app",
         status=("build", "In build · on my iPhone"),
         line="One app for what you eat, how you train and how your body is changing. For iPhone and Android.",
         desc="DietX is a nutrition, training and body-composition app for iPhone and Android that Vishnuprasad N S is building, with an AI assistant, coaches and a shop.",
@@ -519,7 +519,7 @@ for i, p in enumerate(PROJECTS):
           <p class="note">Progress is posted on <a href="{INSTAGRAM}" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">Instagram @vixnue</a> as it happens.</p>{link}
 {f"""          <p>{p['name']} is open to investors.</p>
           <a class="btn btn-solid" href="/invest/?as=investor&amp;in={p['slug']}#enquire" style="justify-self:start">Invest in {p['name']}</a>
-""" if p.get("invest") else ""}{f"""          <p>A test build is available to people I have invited. It asks for the password I gave you.</p>
+""" if p.get("invest") else ""}{f"""          <p>{"A test build is on the way for people I have invited." if p["download"] == "soon" else "A test build is available to people I have invited."} It asks for the password I gave you.</p>
           <a class="btn btn-line" href="/apps/#{p['slug']}" rel="nofollow" style="justify-self:start">Download {p['name']} ↓</a>
 """ if p.get("download") else ""}          <a class="tlink" href="{WA}" target="_blank" rel="noopener" style="justify-self:start">Ask me about {p['name']} →</a>
       </div>
