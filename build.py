@@ -11,7 +11,7 @@ WA = "918075706171"
 PHONE = "+91 80757 06171"
 LINKEDIN = "https://www.linkedin.com/in/vishnuprasad-ns"
 INSTAGRAM = "https://www.instagram.com/vixnue"
-CSS_V, JS_V = 2, 1
+CSS_V, JS_V = 3, 2
 YEAR = 2027
 pages = []  # (path, lastmod-worthy) for the sitemap
 
@@ -73,9 +73,9 @@ SERVICES = [
          body=[("What usually goes wrong", "Most Meta accounts I open have the same faults: one broad audience, generic creatives, no retargeting, and a lead form that lets anyone through. The numbers look busy and the sales team complains about lead quality."),
                ("What I do", "I rebuild the structure first. New audiences and warm audiences get their own campaigns, budgets and messages. Lead forms ask the question that separates a buyer from a browser. Then I test creatives in a fixed rhythm and move budget to what earns.")],
          case="real-estate",
-         faqs=[("How long before Meta Ads results improve?", "Most accounts show a measurable change in cost per lead within 60 days. Structural faults can show results sooner. I give you a realistic range after I have seen the account, not before."),
+         faqs=[("How long before Meta Ads results improve?", "Most accounts show a measurable change within 60 days. Structural faults can show sooner. I give you a realistic range after I have seen the account, not before."),
                ("Do you make the ad creatives too?", "I write the copy and direct the creative tests. If you also want your social media content produced and managed, that is a separate service you can add."),
-               ("Can you work with my existing agency or team?", "Yes. Many clients start with an audit while still with an agency. Sometimes the fix is possible inside the current setup, and I will say so.")]),
+               ("Can you work with my existing agency or team?", "Yes. Many clients first speak to me while still with an agency. Sometimes the fix is possible inside the current setup, and I will say so.")]),
     dict(slug="google-ads", name="Google Ads", nav="Google Ads", title="Google Ads management",
          h1="Google Ads aimed at people who are <em>ready to buy.</em>",
          lede="Search, YouTube and Performance Max, managed by me personally. Google is where intent shows up, so I spend there on the searches that lead to a sale and cut the ones that do not.",
@@ -97,7 +97,7 @@ SERVICES = [
          body=[("Why this comes first", "If you spend across three or four channels without attribution, you cannot tell which campaign produced which lead. Every decision after that is opinion. I fix visibility first because it makes all the later work measurable."),
                ("What I do", "I set up the tagging structure, naming rules and conversion events, and connect them to the system where your leads and sales are recorded. Then I show you, by channel and campaign, what each result costs.")],
          case="healthcare",
-         faqs=[("Can I hire you only for tracking and attribution?", "Yes. It works as a fixed-scope project: an audit, a written roadmap and 30 days of implementation."),
+         faqs=[("Can I hire you only for tracking and attribution?", "Yes. It works as a fixed-scope project: a review of your setup, a written roadmap and 30 days of implementation."),
                ("Which tools do you use?", "Whatever you already have where possible: Google Analytics, Google Tag Manager, the ad platforms' own conversion tools and your customer system. I add tools only when something cannot be measured without them."),
                ("What will I see at the end?", "A weekly view of cost per lead, booking or sale by channel and campaign, and a clear list of what to fund and what to cut.")]),
     dict(slug="social-media-management", name="Social media management", nav="Social media", title="Social media management",
@@ -109,14 +109,15 @@ SERVICES = [
          body=[("How approvals work", "Each creative is uploaded to your private login. You open it, look at it, and either approve it or ask for a change in your own words. I make the change and upload the new version. You always see what is waiting for you and what has gone out."),
                ("Why it works this way", "Approvals over chat get lost, and nobody remembers which version was final. One place with a clear status for every piece removes that problem for both of us.")],
          case=None,
-         faqs=[("Which platforms do you manage?", "Tell me where your customers are on the audit call and I will confirm what I can take on for your business."),
+         faqs=[("Which platforms do you manage?", "Tell me where your customers are on the intro call and I will confirm what I can take on for your business."),
                ("Can I have social media management without ads?", "Yes. It is a separate service, though it works best alongside paid campaigns because the same creative learning feeds both."),
                ("How do I ask for a change?", "Open the creative in your client login, choose 'Request a change' and write what you want different. I upload the revised version for you to approve.")]),
 ]
 
-STEPS = [("A free 30-minute audit", "I look at your ad accounts, your cost per lead, your attribution and your landing pages, live on a call. I tell you what is broken, what is wasted and what is working. You leave with a clear picture whether or not we work together."),
-         ("A proposal written for you", "Not a template. A written plan based on what I found: what I would change first, what I would test, and what I expect at 60 and 90 days."),
-         ("I run the accounts", "Weekly updates on what moved. A monthly review with the full picture. Your client login shows approvals, work done and invoices at any time.")]
+STEPS = [("Tell me about your business", "A short form: what you sell, what you spend on ads and what you want to change. I reply within a few hours."),
+         ("A 30-minute intro call", "We look at your ad accounts together, live. I tell you what I see and whether I am the right person for it. If I am not, I say so."),
+         ("A proposal written for you", "A written plan based on what I found: what I would change first, what I would test, and what I expect at 60 and 90 days."),
+         ("Onboarding", "You give me access to the ad accounts you own, and you receive your client login. From then on: weekly updates, a monthly review, and every approval, piece of work and invoice visible to you at any time.")]
 
 PAINS = [("Your agency sends reports, not results", "Every month, a deck full of impressions and reach. Cost per lead keeps creeping up. When you ask why, you hear that the algorithm changed."),
          ("You cannot see where the money leaks", "You spend across three or four channels with no clear attribution. You cannot tell which campaign produced which lead or which ad drove the sale."),
@@ -127,16 +128,16 @@ QUOTES = [("We'd been with two agencies before Vishnu. Both promised results, bo
           ("What I noticed immediately was that Vishnu talks about attribution before he talks about ads. Most performance marketers want to change your creative before they've even set up proper tracking. He insisted we fix visibility first. That discipline is what made everything else work.", "Priya K.", "Chief marketing officer, education platform · Mumbai")]
 
 FAQS = [("What does a performance marketer do?", "A performance marketer runs paid advertising that is judged by measurable results: leads, bookings, sales and what each one costs. I manage Meta Ads and Google Ads, fix the tracking behind them, and move budget to what earns."),
-        ("What budget do you work with?", "I work best with businesses spending ₹10 lakh to ₹5 crore a month on paid media, or the equivalent in your currency. Below that, a retained engagement rarely makes sense for either of us. Above it, the work usually needs a team. If your budget is outside the range, tell me in the form and I will answer honestly."),
-        ("What if I am already with an agency?", "Most clients come to me while still with an agency. The free audit tells us both whether switching makes sense. Sometimes the problem can be fixed within your current setup, and I will tell you that."),
-        ("How quickly will I see results?", "Most clients see a measurable improvement in cost per lead within 60 days. Some accounts have faults that are obvious once you look. Others need 90 days of proper testing. I do not promise a number before I have seen your accounts."),
-        ("What does working together look like?", "Two formats. Retained management: I run your accounts month to month, with weekly updates and monthly reviews. Project consulting: a fixed-scope audit, a roadmap and 30 days of implementation. We decide which fits on the audit call."),
-        ("What exactly is the free audit?", "A 30-minute call where I look at your Meta or Google accounts live. I tell you what is structured wrongly, where spend is wasted, what is missing from your attribution and what I would do first. There is no sales pitch."),
+        ("Who do you work with?", "Businesses spending ₹10 lakh to ₹5 crore a month on paid media, or the equivalent in your currency. Below that, a retained engagement rarely makes sense for either of us. Above it, the work usually needs a team. If you are outside the range, say so in the form and I will answer honestly."),
+        ("How does onboarding work?", "Four steps: a short form, a 30-minute intro call where we look at your accounts together, a written proposal, and then onboarding, when you give me access to the accounts you own and receive your client login."),
+        ("What does working together look like?", "Two formats. Retained management: I run your accounts month to month, with weekly updates and monthly reviews. Project consulting: a fixed-scope review of your accounts, a roadmap and 30 days of implementation. We decide which fits on the intro call."),
+        ("What if I am already with an agency?", "Most clients first speak to me while still with an agency. The intro call tells us both whether switching makes sense. Sometimes the problem can be fixed within your current setup, and I will tell you that."),
+        ("How quickly will I see a change?", "Most clients see a measurable improvement within 60 days. Some accounts have faults that are obvious once you look. Others need 90 days of proper testing. I do not promise a number before I have seen your accounts."),
         ("What is the client login?", "A private area of this website for each client. You see creatives waiting for your approval, ask for changes, follow the work done each month and check your invoices. Only you and I can see your account."),
-        ("Do you work with businesses outside India?", "Yes. I work in English with clients in any time zone, and the audit call, reporting and client login work the same way wherever you are."),
+        ("Do you work with businesses outside India?", "Yes. I am based in Kerala, India, and work in English with clients in any time zone. The intro call, reporting and client login work the same way wherever you are."),
         ("Which industries have you worked in?", "Real estate, healthcare, education, e-commerce, hospitality, finance, automotive and more. Attribution, audience structure, creative testing and bidding work the same way across them. The details differ, and I know them.")]
 
-NAV = [("/work/", "Results"), ("/services/", "Services"), ("/#process", "Process"), ("/about/", "About"), ("/client/", "Client login")]
+NAV = [("/services/", "Services"), ("/#onboarding", "Onboarding"), ("/work/", "Selected work"), ("/about/", "About"), ("/client/", "Client login")]
 
 
 # ── PAGE SHELL ────────────────────────────────────────────────────────────────
@@ -200,17 +201,17 @@ def page(path, title, desc, body, graph=(), index=True):
   <a class="brand" href="/" aria-label="{NAME}, home">Vishnuprasad<i>.</i></a>
   <nav class="nav-links" aria-label="Main">{links}</nav>
   <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
-  <a class="btn btn-solid" href="/#audit">Free audit</a>
+  <a class="btn btn-solid" href="/#start">Work with me</a>
   <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
 </div></header>
-<nav class="menu" id="menu" aria-label="Menu" hidden>{links}<a href="/#audit">Free audit</a></nav>
+<nav class="menu" id="menu" aria-label="Menu" hidden>{links}<a href="/#start">Work with me</a></nav>
 <main id="main">
 {body}
 </main>
 <footer class="foot"><div class="wrap foot-in">
   <div><a class="brand" href="/">Vishnuprasad<i>.</i></a><p>Independent performance marketer.<br>Kerala, India. Working with clients worldwide.</p><p style="margin-top:14px">© {YEAR} {NAME}</p></div>
   <div class="col"><h2>Services</h2>{"".join(f'<a href="/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES)}</div>
-  <div class="col"><h2>Site</h2><a href="/work/">Results</a><a href="/about/">About</a><a href="/client/">Client login</a><a href="/#audit">Free audit</a><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a><a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a><a href="/privacy/">Privacy</a></div>
+  <div class="col"><h2>Site</h2><a href="/work/">Selected work</a><a href="/about/">About</a><a href="/client/">Client login</a><a href="/#start">Work with me</a><a href="/freelance-performance-marketer-kerala/">Kerala</a><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a><a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a><a href="/privacy/">Privacy</a></div>
 </div></footer>
 <script src="/assets/forms.js?v=1" defer></script>
 <script src="/assets/site.js?v={JS_V}" defer></script>
@@ -233,8 +234,7 @@ def ledger(rows):
 
 def case_html(c, tag="h3"):
     return f"""<article class="case rv" id="{c['id']}">
-  <div><p class="meta">{e(c['meta'])}</p><{tag}>{e(c['title'])}</{tag}>
-    <div class="ba" style="margin-top:24px"><div><span>{e(c['before'][0])}</span><b>{e(c['before'][1])}</b></div><div><span>{e(c['after'][0])}</span><b>{e(c['after'][1])}</b></div></div></div>
+  <div><p class="meta">{e(c['meta'])}</p><{tag}>{e(c['title'])}</{tag}></div>
   <div class="body"><div><h4>The situation</h4><p>{e(c['situation'])}</p></div><div><h4>What I changed</h4><p>{e(c['changed'])}</p></div><div><h4>The result</h4><p>{e(c['result'])}</p></div></div>
 </article>"""
 
@@ -243,13 +243,13 @@ def faq_html(faqs):
     return '<div class="faq">' + "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faqs) + "</div>"
 
 
-def audit_block(heading='Your ads should be working <em>harder than this.</em>'):
-    return f"""<section class="section rule" id="audit" aria-labelledby="audit-h"><div class="wrap split" style="align-items:start">
-  <div><p class="lbl">Free audit</p><h2 class="d" id="audit-h" style="font-size:clamp(40px,6.4vw,76px);margin-top:16px">{heading}</h2>
-    <p class="lede" style="margin-top:22px">Thirty minutes, live in your accounts. You leave knowing what is broken, what is wasted and what to do first. No pitch, and no proposal unless you ask for one.</p>
+def audit_block(heading='Tell me about <em>your business.</em>'):
+    return f"""<section class="section rule" id="start" aria-labelledby="start-h"><div class="wrap split" style="align-items:start">
+  <div><p class="lbl">Work with me</p><h2 class="d" id="start-h" style="font-size:clamp(40px,6.4vw,76px);margin-top:16px">{heading}</h2>
+    <p class="lede" style="margin-top:22px">A short form. I reply within a few hours, and if it looks like a fit we set up a 30-minute intro call. I take on a small number of clients at a time.</p>
     <div class="contact-list">
-      <a href="https://wa.me/{WA}?text=Hi%20Vishnu%2C%20I%20would%20like%20a%20free%20audit%20of%20my%20ad%20accounts." target="_blank" rel="noopener">WhatsApp <span>{PHONE}</span></a>
-      <a href="mailto:{EMAIL}?subject=Free%20audit%20request">Email <span>{EMAIL}</span></a>
+      <a href="https://wa.me/{WA}?text=Hi%20Vishnu%2C%20I%20would%20like%20to%20talk%20about%20working%20together." target="_blank" rel="noopener">WhatsApp <span>{PHONE}</span></a>
+      <a href="mailto:{EMAIL}?subject=Working%20together">Email <span>{EMAIL}</span></a>
       <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn <span>vishnuprasad-ns</span></a>
     </div></div>
   <div class="form-card"><form class="form" id="audit-form" data-vns data-wa="{WA}" novalidate>
@@ -261,15 +261,17 @@ def audit_block(heading='Your ads should be working <em>harder than this.</em>')
     <div class="two"><div class="fg"><label for="f-budget">Monthly ad budget *</label><select id="f-budget" required><option value="">Select a range</option><option>₹10–25 lakh</option><option>₹25–50 lakh</option><option>₹50 lakh – ₹1 crore</option><option>₹1–5 crore</option><option>₹5 crore+</option><option value="other">Other (type your budget)</option></select>
         <input type="text" id="f-budget-other" maxlength="40" placeholder="Amount and currency, e.g. USD 15,000" aria-label="Your monthly ad budget" hidden></div>
       <div class="fg"><label for="f-need">I need help with *</label><select id="f-need" required><option value="">Select one</option><option>Meta Ads</option><option>Google Ads</option><option>Meta and Google together</option><option>Tracking and attribution</option><option>Social media management</option><option>Not sure yet</option></select></div></div>
-    <div class="fg"><label for="f-problem">What is not working right now? *</label><textarea id="f-problem" required placeholder="What you spend, what you get back, and what frustrates you."></textarea></div>
+    <div class="fg"><label for="f-problem">What would you like to change? *</label><textarea id="f-problem" required placeholder="What you sell, what you spend, and what you want to be different."></textarea></div>
     <label class="consent"><input type="checkbox" id="f-consent" data-consent required><span>I agree that {NAME} may contact me by phone, WhatsApp or email about this enquiry, as set out in the <a href="/privacy/" target="_blank" rel="noopener">privacy note</a>. *</span></label>
     <p class="err" id="form-err" role="alert" hidden></p>
-    <button type="submit" class="btn btn-solid">Request my free audit →</button>
+    <button type="submit" class="btn btn-solid">Send enquiry →</button>
     <p class="ok-msg" id="form-ok" role="status" hidden>WhatsApp has opened with your details. Press send there and I will reply within a few hours. If it did not open, message {PHONE}.</p>
     <p class="note">This opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
   </form></div>
 </div></section>"""
 
+
+RULES = '<div class="grid g3"><div class="card"><h3>Visibility before changes</h3><p>I fix tracking and attribution before I touch an ad, so every later decision can be measured.</p></div><div class="card"><h3>Your accounts, your data</h3><p>Campaigns run in accounts you own. You keep full access, during and after our work.</p></div><div class="card"><h3>Nothing hidden</h3><p>Weekly updates, monthly reviews, and a client login that shows approvals, work done and invoices.</p></div></div>'
 
 PORTAL_MOCK = """<div class="mock" role="img" aria-label="Example of the client login: three creatives with their approval status, and an invoice marked paid">
   <div class="mock-bar"><i></i><i></i><i></i></div>
@@ -286,38 +288,26 @@ PORTAL_MOCK = """<div class="mock" role="img" aria-label="Example of the client 
 home = f"""
 <section class="hero" aria-labelledby="h1"><div class="wrap">
   <p class="avail">Taking 2 new clients</p>
-  <h1 class="d" id="h1">I find where your ad budget is leaking. Then I <em>fix it.</em></h1>
-  <p class="lede">I'm {NAME}, an independent performance marketer. I run Meta and Google ads for businesses spending ₹10 lakh to ₹5 crore a month, and most see a measurable improvement within 60 to 90 days.</p>
-  <div class="cta-row"><a class="btn btn-solid" href="#audit">Get a free 30-minute audit →</a><a class="tlink" href="/work/">See the results</a></div>
+  <h1 class="d" id="h1">Performance marketing, <em>run personally.</em></h1>
+  <p class="lede">I'm {NAME}, an independent performance marketer. I plan, run and measure paid advertising for a small number of businesses, and every client can follow the work in a private login.</p>
+  <div class="cta-row"><a class="btn btn-solid" href="#start">Work with me →</a><a class="tlink" href="#onboarding">How onboarding works</a></div>
   <p class="cta-note">You work with me directly. No account managers, no handovers.</p>
-  <dl class="stats">{"".join(f'<div class="stat"><dt class="sr"><b>{e(a)}</b></dt><dd><span>{e(b)}</span></dd></div>' for a, b in STATS)}</dl>
 </div></section>
 
-<section class="section rule" aria-labelledby="res-h"><div class="wrap">
-  <div class="head"><p class="lbl">Results</p><h2 class="d" id="res-h">Same budgets. <em>Different outcomes.</em></h2>
-    <p>Client names stay private. The numbers are real, and I walk through the method on the audit call.</p></div>
-  {ledger(RESULTS)}
-  <p style="margin-top:28px"><a class="tlink" href="/work/">Read the five case studies →</a></p>
-</div></section>
-
-<section class="section alt" aria-labelledby="pain-h"><div class="wrap">
-  <div class="head"><p class="lbl">Sound familiar?</p><h2 class="d" id="pain-h">If your ads frustrate you, this is <em>usually why.</em></h2></div>
-  <div class="grid g2">{"".join(f'<div class="card rv"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in PAINS)}</div>
-  <p class="lede" style="margin-top:32px">None of these is an industry problem. Each is fixable, and I have fixed each of them repeatedly.</p>
-</div></section>
-
-<section class="section" id="services" aria-labelledby="svc-h"><div class="wrap">
+<section class="section rule" id="services" aria-labelledby="svc-h"><div class="wrap">
   <div class="head"><p class="lbl">Services</p><h2 class="d" id="svc-h">What I do, <em>and nothing else.</em></h2>
     <p>Four things, done properly. I also manage LinkedIn Ads, ChatGPT Ads, streaming TV, radio and outdoor where they earn their place.</p></div>
   <div class="grid g4">{"".join(f'<div class="card rv"><span class="n">0{i + 1}</span><h3>{e(s["name"])}</h3><p>{e(s["short"])}</p><a class="tlink" href="/{s["slug"]}/">How it works →</a></div>' for i, s in enumerate(SERVICES))}</div>
 </div></section>
 
-<section class="section rule" id="process" aria-labelledby="pro-h"><div class="wrap">
-  <div class="head"><p class="lbl">Process</p><h2 class="d" id="pro-h">Three steps. <em>No surprises.</em></h2></div>
+<section class="section alt" id="onboarding" aria-labelledby="pro-h"><div class="wrap">
+  <div class="head"><p class="lbl">Onboarding</p><h2 class="d" id="pro-h">Four steps. <em>No surprises.</em></h2>
+    <p>From your first message to work you can see.</p></div>
   <div class="steps">{"".join(f'<div class="step rv"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in STEPS)}</div>
+  <p style="margin-top:32px"><a class="btn btn-solid" href="#start">Start with step one →</a></p>
 </div></section>
 
-<section class="section alt" aria-labelledby="por-h"><div class="wrap split">
+<section class="section" aria-labelledby="por-h"><div class="wrap split">
   <div><p class="lbl">Client login</p><h2 class="d" id="por-h" style="font-size:clamp(36px,6vw,64px);margin-top:16px">You see everything. <em>Always.</em></h2>
     <p class="lede" style="margin-top:20px">Every client gets a private login on this website. No chasing updates over chat, no wondering what you are paying for.</p>
     <ul class="ticks"><li><b>Approvals.</b> Every creative reaches you before it is published.</li><li><b>Change requests.</b> Write what you want different. The new version comes back to you.</li><li><b>Monthly work.</b> What was done, what is pending, month by month.</li><li><b>Payments.</b> Every invoice and whether it is paid.</li></ul>
@@ -325,17 +315,10 @@ home = f"""
   <div class="rv">{PORTAL_MOCK}</div>
 </div></section>
 
-<section class="section" aria-labelledby="ab-h"><div class="wrap about solo">
-  <div><p class="lbl">About</p><h2 class="d" id="ab-h" style="font-size:clamp(36px,6vw,64px);margin:16px 0 24px">I manage ad spend the way I would manage <em>my own.</em></h2>
-    <div class="prose"><p>I have spent years inside ad accounts, running them and not writing strategy decks about them. Today I manage <strong>more than ₹5 crore in monthly ad spend</strong> across real estate, healthcare, education, e-commerce and hospitality.</p>
-    <p>I work with a small number of clients at a time, so you get my attention and not a junior account manager's. <strong>I optimise for returns, not for pretty reports.</strong></p>
-    <p><a class="tlink" href="/about/">More about me →</a></p></div></div>
-</div></section>
-
-<section class="section alt" aria-labelledby="q-h"><div class="wrap">
-  <div class="head"><p class="lbl">Clients</p><h2 class="d" id="q-h">In their <em>own words.</em></h2></div>
-  <div class="grid g2">{"".join(f'<figure class="quote rv"><blockquote>“{e(q)}”</blockquote><figcaption><cite><b>{e(n)}</b>{e(r)}</cite></figcaption></figure>' for q, n, r in QUOTES)}</div>
-  <p class="note" style="margin-top:18px">Names abbreviated and details shared with client permission.</p>
+<section class="section alt" aria-labelledby="ab-h"><div class="wrap">
+  <div class="head"><p class="lbl">How I work</p><h2 class="d" id="ab-h">Three rules I <em>do not break.</em></h2></div>
+  {RULES}
+  <p style="margin-top:32px"><a class="tlink" href="/about/">About me →</a>&emsp;<a class="tlink" href="/work/">Selected work →</a></p>
 </div></section>
 
 <section class="section" aria-labelledby="faq-h"><div class="wrap">
@@ -344,44 +327,44 @@ home = f"""
 </div></section>
 {audit_block()}
 """
-page("/", f"{NAME} | Performance Marketer for Meta Ads and Google Ads",
-     "Independent performance marketer managing ₹5 crore+ in monthly ad spend. Meta Ads, Google Ads, attribution and social media. Free 30-minute audit.",
+page("/", f"{NAME} | Freelance Performance Marketer for Meta Ads and Google Ads",
+     "Independent performance marketer in Kerala, India, working with clients worldwide. Meta Ads, Google Ads, tracking and social media, run personally.",
      home, [faq_ld(FAQS)])
 
-# ── RESULTS ───────────────────────────────────────────────────────────────────
-page("/work/", f"Results and case studies | {NAME}",
-     "Five performance marketing case studies with real numbers: cost per lead ₹680 to ₹195, return on ad spend 1.4× to 3.8×, three times the leads on the same budget.",
-     f"""<section class="p-hero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / Results</p>
-  <h1 class="d">Five businesses. Five problems. <em>The same outcome.</em></h1>
-  <p class="lede">Client names stay private. The numbers are real, and I walk through the method behind each on the audit call.</p></div></section>
-<section class="section" style="padding-top:0"><div class="wrap">{ledger(RESULTS)}</div></section>
-<section class="section rule" aria-label="Case studies"><div class="wrap">{"".join(case_html(c, "h2") for c in CASES)}</div></section>
-{audit_block('Want numbers like these <em>on your account?</em>')}""",
-     [crumbs_ld([("/", "Home"), ("/work/", "Results")])])
+# ── SELECTED WORK ─────────────────────────────────────────────────────────────
+page("/work/", f"Selected work | {NAME}",
+     "Five pieces of client work in real estate, education, healthcare, e-commerce and hospitality: the situation, what changed and what happened.",
+     f"""<section class="p-hero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / Selected work</p>
+  <h1 class="d">Selected <em>work.</em></h1>
+  <p class="lede">Five engagements, described plainly: the situation, what I changed and what happened. Client names stay private, and I walk through the detail on the intro call.</p></div></section>
+<section class="section rule" style="padding-top:0" aria-label="Case studies"><div class="wrap">{"".join(case_html(c, "h2") for c in CASES)}</div></section>
+<section class="section alt" aria-labelledby="q-h"><div class="wrap">
+  <div class="head"><p class="lbl">Clients</p><h2 class="d" id="q-h">In their <em>own words.</em></h2></div>
+  <div class="grid g2">{"".join(f'<figure class="quote"><blockquote>“{e(q)}”</blockquote><figcaption><cite><b>{e(n)}</b>{e(r)}</cite></figcaption></figure>' for q, n, r in QUOTES)}</div>
+  <p class="note" style="margin-top:18px">Names abbreviated and details shared with client permission.</p>
+</div></section>
+{audit_block()}""",
+     [crumbs_ld([("/", "Home"), ("/work/", "Selected work")])])
 
 # ── SERVICES ──────────────────────────────────────────────────────────────────
 page("/services/", f"Performance marketing services | {NAME}",
-     "Meta Ads, Google Ads, tracking and attribution, and social media management, run personally by an independent performance marketer. Free 30-minute audit.",
+     "Meta Ads, Google Ads, tracking and attribution, and social media management, run personally by an independent performance marketer.",
      f"""<section class="p-hero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / Services</p>
   <h1 class="d">Four services. <em>One person</em> accountable.</h1>
-  <p class="lede">I take on a small number of clients and do the work myself. Two ways to engage: retained management month to month, or a fixed-scope project with an audit, a roadmap and 30 days of implementation.</p></div></section>
+  <p class="lede">I take on a small number of clients and do the work myself. Two ways to engage: retained management month to month, or a fixed-scope project with a review, a roadmap and 30 days of implementation.</p></div></section>
 <section class="section" style="padding-top:0"><div class="wrap"><div class="grid g2">{"".join(f'<div class="card rv"><span class="n">0{i + 1}</span><h2 class="d" style="font-size:36px;margin-bottom:12px">{e(s["name"])}</h2><p>{e(s["short"])}</p><ul>{"".join(f"<li>{e(p)}</li>" for p in s["points"])}</ul><a class="tlink" href="/{s["slug"]}/">{e(s["name"])} in detail →</a></div>' for i, s in enumerate(SERVICES))}</div></div></section>
 {audit_block()}""",
      [crumbs_ld([("/", "Home"), ("/services/", "Services")])])
 
-CASE_BY = {c["id"]: c for c in CASES}
 for s in SERVICES:
-    c = CASE_BY.get(s["case"])
-    proof = f'<section class="section rule" aria-label="Case study"><div class="wrap"><p class="lbl" style="margin-bottom:8px">Proof</p>{case_html(c, "h2")}<p><a class="tlink" href="/work/">All case studies →</a></p></div></section>' if c else ""
     page(f"/{s['slug']}/", f"{s['title']} | {NAME}", s["lede"][:155],
          f"""<section class="p-hero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/services/">Services</a> / {e(s['name'])}</p>
   <h1 class="d">{s['h1']}</h1><p class="lede">{e(s['lede'])}</p>
-  <div class="cta-row"><a class="btn btn-solid" href="#audit">Get a free 30-minute audit →</a></div></div></section>
+  <div class="cta-row"><a class="btn btn-solid" href="#start">Work with me →</a><a class="tlink" href="/#onboarding">How onboarding works</a></div></div></section>
 <section class="section rule"><div class="wrap split" style="align-items:start">
   <div class="prose-block">{"".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in s['body'])}</div>
   <div><p class="lbl">What you get</p><ul class="ticks">{"".join(f"<li>{e(p)}</li>" for p in s['points'])}</ul>{('<div class="rv" style="margin-top:32px">' + PORTAL_MOCK + '</div>') if s['slug'] == 'social-media-management' else ''}</div>
 </div></section>
-{proof}
 <section class="section alt"><div class="wrap"><div class="head"><p class="lbl">Questions</p><h2 class="d">About {e(s['name'])}.</h2></div>{faq_html(s['faqs'])}</div></section>
 {audit_block()}""",
          [{"@type": "Service", "name": s["title"], "serviceType": s["name"], "description": s["lede"], "url": f"{SITE}/{s['slug']}/", "provider": {"@id": SITE + "/#business"}, "areaServed": "Worldwide"},
@@ -389,7 +372,7 @@ for s in SERVICES:
 
 # ── ABOUT ─────────────────────────────────────────────────────────────────────
 page("/about/", f"About {NAME} | Independent performance marketer",
-     f"{NAME} is an independent performance marketer from Kerala, India, managing ₹5 crore+ in monthly ad spend across eight industries for clients worldwide.",
+     f"{NAME} is an independent performance marketer from Kerala, India, working across eight industries with clients worldwide.",
      f"""<section class="p-hero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / About</p>
   <h1 class="d">I manage ad spend the way I would manage <em>my own.</em></h1></div></section>
 <section class="section" style="padding-top:0"><div class="wrap about solo">
@@ -397,13 +380,30 @@ page("/about/", f"About {NAME} | Independent performance marketer",
   <p>I have spent years inside ad accounts, running them and not writing strategy decks about them. Today I manage <strong>more than ₹5 crore in monthly ad spend</strong> across real estate, healthcare, education, e-commerce and hospitality. At that scale every small decision compounds, and you learn where budgets leak.</p>
   <p>I also manage investor accounts in the stock market and run my own venture. When your own money is at risk, you treat other people's budgets differently.</p>
   <p>I work with a small number of clients at a time, so you get my attention and not a junior account manager's. No padded retainers and no vanity metrics: an honest read on what is happening and what I would do about it.</p>
-  <dl class="stats" style="margin-top:24px">{"".join(f'<div class="stat"><dt><b>{e(a)}</b></dt><dd><span>{e(b)}</span></dd></div>' for a, b in STATS)}</dl>
-  <p style="margin-top:28px"><a class="btn btn-solid" href="/#audit">Get a free 30-minute audit →</a></p></div>
+  <p style="margin-top:28px"><a class="btn btn-solid" href="/#start">Work with me →</a></p></div>
 </div></section>
 <section class="section alt"><div class="wrap"><div class="head"><p class="lbl">How I work</p><h2 class="d">Three rules I <em>do not break.</em></h2></div>
-  <div class="grid g3"><div class="card"><h3>Visibility before changes</h3><p>I fix tracking and attribution before I touch an ad, so every later decision can be measured.</p></div><div class="card"><h3>Your accounts, your data</h3><p>Campaigns run in accounts you own. You keep full access, during and after our work.</p></div><div class="card"><h3>Nothing hidden</h3><p>Weekly updates, monthly reviews, and a client login that shows approvals, work done and invoices.</p></div></div></div></section>
+  {RULES}</div></section>
 {audit_block()}""",
      [{"@type": "AboutPage", "url": SITE + "/about/", "mainEntity": {"@id": SITE + "/#person"}}, crumbs_ld([("/", "Home"), ("/about/", "About")])])
+
+# ── LOCATION PAGE ─────────────────────────────────────────────────────────────
+KFAQ = [("Where are you based?", "In Kerala, India. I work with businesses across Kerala, the rest of India and abroad."),
+        ("Do you only work with Kerala businesses?", "No. Most of the work happens online, so location does not limit it. Being in the same time zone simply makes calls easier for clients in India."),
+        ("Which services do you offer as a freelancer?", "Meta Ads, Google Ads, tracking and attribution, and social media management. Each client also gets a private login to follow approvals, monthly work and invoices."),
+        ("How do I start?", "Send the short form on this page. I reply within a few hours and, if it looks like a fit, we set up a 30-minute intro call.")]
+page("/freelance-performance-marketer-kerala/", f"Freelance Performance Marketer in Kerala | {NAME}",
+     f"{NAME} is a freelance performance marketer based in Kerala, India: Meta Ads, Google Ads, tracking and social media, run personally for a small number of clients.",
+     f"""<section class="p-hero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / Kerala</p>
+  <h1 class="d">Freelance performance marketer in <em>Kerala.</em></h1>
+  <p class="lede">I'm {NAME}, an independent performance marketer based in Kerala, India. I run paid advertising for a small number of businesses here, across India and abroad, and I do the work myself.</p>
+  <div class="cta-row"><a class="btn btn-solid" href="#start">Work with me →</a><a class="tlink" href="/#onboarding">How onboarding works</a></div></div></section>
+<section class="section rule"><div class="wrap"><div class="head"><p class="lbl">Services</p><h2 class="d">What I can take on.</h2></div>
+  <div class="grid g4">{"".join(f'<div class="card"><h3>{e(s["name"])}</h3><p>{e(s["short"])}</p><a class="tlink" href="/{s["slug"]}/">How it works →</a></div>' for s in SERVICES)}</div></div></section>
+<section class="section alt"><div class="wrap"><div class="head"><p class="lbl">Why a freelancer</p><h2 class="d">One person, <em>accountable.</em></h2></div>{RULES}</div></section>
+<section class="section"><div class="wrap"><div class="head"><p class="lbl">Questions</p><h2 class="d">Working with me from Kerala.</h2></div>{faq_html(KFAQ)}</div></section>
+{audit_block()}""",
+     [faq_ld(KFAQ), crumbs_ld([("/", "Home"), ("/freelance-performance-marketer-kerala/", "Freelance performance marketer in Kerala")])])
 
 # ── CLIENT LOGIN (the app itself is assets/portal.js) ─────────────────────────
 page("/client/", f"Client login | {NAME}", "Private login for clients: approvals, change requests, monthly work and invoices.",
@@ -414,14 +414,14 @@ page("/client/", f"Client login | {NAME}", "Private login for clients: approvals
 <link rel="stylesheet" href="/assets/portal.css?v=1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
 <script src="/assets/portal-config.js?v=1" defer></script>
-<script src="/assets/portal.js?v=1" defer></script>""", index=False)
+<script src="/assets/portal.js?v=2" defer></script>""", index=False)
 
 # ── PRIVACY ───────────────────────────────────────────────────────────────────
 page("/privacy/", f"Privacy note | {NAME}", "What happens to the details you enter on this website, in plain words.",
      f"""<section class="p-hero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / Privacy</p><h1 class="d">Privacy <em>note.</em></h1>
   <p class="lede">What happens to the details you enter on this site, in plain words.</p></div></section>
 <section class="section" style="padding-top:0"><div class="wrap"><div class="prose-block">
-  <h2>The audit form</h2>
+  <h2>The enquiry form</h2>
   <p><strong>What it asks for.</strong> Your name, company, website, email, phone number, ad budget and your message, so I can reply usefully.</p>
   <p><strong>Where it goes.</strong> The public website does not store it. Pressing the button opens WhatsApp with your details written into a message, and nothing is sent until you press send there. The message reaches me on WhatsApp under WhatsApp's own privacy terms.</p>
   <p><strong>What I use it for.</strong> Only to reply to your enquiry and continue that conversation by phone, WhatsApp or email. I do not sell or share your details and I do not add you to a mailing list.</p>
@@ -438,7 +438,7 @@ page("/privacy/", f"Privacy note | {NAME}", "What happens to the details you ent
 # ── 404 AND REDIRECTS FOR OLD ADDRESSES ───────────────────────────────────────
 page("/404.html", f"Page not found | {NAME}", "This page does not exist.",
      """<section class="p-hero"><div class="wrap"><p class="lbl">404</p><h1 class="d">This page has <em>moved on.</em></h1>
-  <p class="lede">The site was rebuilt and some old addresses no longer exist.</p><div class="cta-row"><a class="btn btn-solid" href="/">Go to the home page</a><a class="tlink" href="/work/">See the results</a></div></div></section>""", index=False)
+  <p class="lede">The site was rebuilt and some old addresses no longer exist.</p><div class="cta-row"><a class="btn btn-solid" href="/">Go to the home page</a><a class="tlink" href="/services/">See the services</a></div></div></section>""", index=False)
 
 REDIRECTS = {"performance-marketing": "/", "tools/performance-marketing": "/", "tools": "/", "invest": "/", "apps": "/client/",
              "noxspire": "/", "stock-sense": "/", "dietx": "/", "gym": "/", "punch-edit": "/", "dresser-crab": "/", "tantara": "/", "tools/trading": "/"}
@@ -456,11 +456,11 @@ open(os.path.join(ROOT, "sitemap.xml"), "w").write(
 llms = [f"# {NAME}", "",
         f"> {NAME} is an independent performance marketer based in Kerala, India, working with clients worldwide. He manages more than ₹5 crore in monthly ad spend across eight industries, for businesses spending ₹10 lakh to ₹5 crore a month on paid media.", "",
         "## Services", *[f"- [{s['name']}]({SITE}/{s['slug']}/): {s['short']}" for s in SERVICES], "",
-        "## Results (client names private)", *[f"- {i}: {b} → {a} ({n})" for i, b, a, n in RESULTS], f"- [Five case studies]({SITE}/work/)", "",
-        "## How to engage", "- Free 30-minute audit of your ad accounts, then a written proposal.",
-        "- Retained management month to month, or a fixed-scope project (audit, roadmap, 30 days of implementation).",
+        "## Selected work", f"- [Five client engagements, names private]({SITE}/work/)", "",
+        "## How to engage", "- Onboarding: a short form, a 30-minute intro call, a written proposal, then access and a client login.",
+        "- Retained management month to month, or a fixed-scope project (review, roadmap, 30 days of implementation).",
         "- Every client gets a private login showing approvals, change requests, monthly work and invoices.", "",
         "## Questions and answers", *[f"- **{q}** {a}" for q, a in FAQS], "",
-        "## Contact", f"- WhatsApp: {PHONE}", f"- [Request a free audit]({SITE}/#audit)", f"- [LinkedIn]({LINKEDIN})", ""]
+        "## Contact", f"- WhatsApp: {PHONE}", f"- [Work with me]({SITE}/#start)", f"- [LinkedIn]({LINKEDIN})", ""]
 open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(llms))
 print(f"built {len(pages)} indexed pages, {len(REDIRECTS)} redirects")

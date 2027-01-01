@@ -41,7 +41,7 @@
     document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
   }
 
-  // Audit form: checks the fields, then opens WhatsApp with the details written in.
+  // Enquiry form: checks the fields, then opens WhatsApp with the details written in.
   var form = document.getElementById('audit-form');
   if (!form || !window.VNSForm) return;
   var budget = form.querySelector('#f-budget'), other = form.querySelector('#f-budget-other');
@@ -63,7 +63,7 @@
     var v = function (id) { var el = form.querySelector(id); return el ? el.value.trim() : ''; };
     var b = budget.value === 'other' ? other.value.trim() : budget.value;
     var lines = [
-      'Hi Vishnu, I would like a free audit.',
+      'Hi Vishnu, I would like to talk about working together.',
       '',
       'Name: ' + v('#f-name'),
       v('#f-company') ? 'Company: ' + v('#f-company') : null,

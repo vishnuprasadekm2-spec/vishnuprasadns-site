@@ -169,7 +169,7 @@
     show(h('div.portal-auth', h('p.lbl', 'Client login'), h('h1.d', 'Welcome ', h('em', 'back.')),
       h('p.lede', 'Sign in to see your approvals, monthly work and invoices.'),
       h('div.form-card', form),
-      h('p.note', 'Logins are created for clients only. ', h('a', { href: '/client/#demo', onclick: function () { setTimeout(function () { location.reload(); }); } }, 'See a demo with sample data'), ' or ', h('a', { href: '/#audit' }, 'ask for a free audit'), '.')));
+      h('p.note', 'Logins are created for clients only. ', h('a', { href: '/client/#demo', onclick: function () { setTimeout(function () { location.reload(); }); } }, 'See a demo with sample data'), ' or ', h('a', { href: '/#start' }, 'ask about working together'), '.')));
   }
 
   function passwordScreen() {
