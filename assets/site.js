@@ -41,19 +41,27 @@
     document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
   }
 
-  // Analytics: loads only after the visitor presses Allow. Nothing is loaded otherwise.
+  // Analytics and ad tags (Google Analytics, Meta Pixel, Google Ads): loaded only after the visitor presses Allow.
   (function () {
     var bar = document.getElementById('consent');
     if (!bar) return;
-    var id = bar.dataset.ga, choice = null;
-    try { choice = localStorage.getItem('vns-consent'); } catch (e) {}
+    var id = bar.dataset.ga, fb = bar.dataset.fb, aw = bar.dataset.aw, choice = null, KEY = 'vns-consent2';
+    try { choice = localStorage.getItem(KEY); } catch (e) {}
     function load() {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { dataLayer.push(arguments); };
       gtag('js', new Date()); gtag('config', id);
+      if (aw) gtag('config', aw);
       var s = document.createElement('script'); s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
       document.head.appendChild(s);
+      if (fb) {
+        // Meta Pixel base code
+        !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+          if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+          s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', fb); fbq('track', 'PageView');
+      }
     }
     if (choice === 'yes') return load();
     if (choice === 'no') return;
@@ -61,7 +69,7 @@
     bar.addEventListener('click', function (e) {
       var c = e.target.dataset && e.target.dataset.c;
       if (!c) return;
-      try { localStorage.setItem('vns-consent', c); } catch (err) {}
+      try { localStorage.setItem(KEY, c); } catch (err) {}
       bar.hidden = true;
       if (c === 'yes') load();
     });
@@ -100,6 +108,9 @@
     if (via === 'email') location.href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent('Working together') + '&body=' + encodeURIComponent(text);
     else window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     if (window.gtag) gtag('event', 'generate_lead', { method: via });
+    var note = document.getElementById('consent');
+    if (window.gtag && note && note.dataset.aw && note.dataset.awl) gtag('event', 'conversion', { send_to: note.dataset.aw + '/' + note.dataset.awl });
+    if (window.fbq) fbq('track', 'Lead', { content_name: via });
     ok.hidden = false;
   });
 })();
