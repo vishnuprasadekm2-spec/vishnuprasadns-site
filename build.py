@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds every public page of vishnuprasadns.com (v2: freelance performance marketing).
 Run:  python3 build.py      Every figure on the site lives in the data below; change it here only."""
-import html, json, os
+import datetime, html, json, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://vishnuprasadns.com"
@@ -13,6 +13,7 @@ LINKEDIN = "https://www.linkedin.com/in/vishnuprasad-ns"
 INSTAGRAM = "https://www.instagram.com/vixnue"
 CSS_V, JS_V = 4, 2
 YEAR = 2027
+TODAY = datetime.date.today().isoformat()
 pages = []  # (path, lastmod-worthy) for the sitemap
 
 e = html.escape
@@ -327,7 +328,7 @@ home = f"""
 </div></section>
 {audit_block()}
 """
-page("/", f"{NAME} | Freelance Performance Marketer for Meta Ads and Google Ads",
+page("/", f"{NAME} | Freelance Performance Marketer",
      "Independent performance marketer in Kerala, India, working with clients worldwide. Meta Ads, Google Ads, tracking and social media, run personally.",
      home, [faq_ld(FAQS)])
 
@@ -393,7 +394,7 @@ KFAQ = [("Where are you based?", "In Kerala, India. I work with businesses acros
         ("Which services do you offer as a freelancer?", "Meta Ads, Google Ads, tracking and attribution, and social media management. Each client also gets a private login to follow approvals, monthly work and invoices."),
         ("How do I start?", "Send the short form on this page. I reply within a few hours and, if it looks like a fit, we set up a 30-minute intro call.")]
 page("/freelance-performance-marketer-kerala/", f"Freelance Performance Marketer in Kerala | {NAME}",
-     f"{NAME} is a freelance performance marketer based in Kerala, India: Meta Ads, Google Ads, tracking and social media, run personally for a small number of clients.",
+     f"{NAME} is a freelance performance marketer in Kerala, India. Meta Ads, Google Ads, tracking and social media, run personally.",
      f"""<section class="p-hero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / Kerala</p>
   <h1 class="d">Freelance performance marketer in <em>Kerala.</em></h1>
   <p class="lede">I'm {NAME}, an independent performance marketer based in Kerala, India. I run paid advertising for a small number of businesses here, across India and abroad, and I do the work myself.</p>
@@ -452,7 +453,7 @@ for old, new in REDIRECTS.items():
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /client/\n\nSitemap: {SITE}/sitemap.xml\n")
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in pages) + "</urlset>\n")
+    + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")
 llms = [f"# {NAME}", "",
         f"> {NAME} is an independent performance marketer based in Kerala, India, working with clients worldwide. He manages more than ₹5 crore in monthly ad spend across eight industries, for businesses spending ₹10 lakh to ₹5 crore a month on paid media.", "",
         "## Services", *[f"- [{s['name']}]({SITE}/{s['slug']}/): {s['short']}" for s in SERVICES], "",
