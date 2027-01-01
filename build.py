@@ -17,7 +17,8 @@ PRICE_FROM = ""   # e.g. "₹60,000 a month" or "USD 1,200 a month"
 EXIT_TERMS = ""   # e.g. "Month to month. Leave with 30 days' notice."
 CERTS = []        # e.g. ["Google Ads Search Certification", "Meta Certified Media Buying Professional"]
 NOT_FIT = []      # e.g. ["Your monthly ad budget is under ₹1 lakh"]
-CSS_V, JS_V = 8, 4
+GA_ID = ""        # Google Analytics measurement ID, e.g. "G-XXXXXXXXXX". Empty = no analytics and no cookie notice.
+CSS_V, JS_V = 10, 5
 YEAR = 2027
 TODAY = datetime.date.today().isoformat()
 pages = []  # (path, lastmod-worthy) for the sitemap
@@ -221,6 +222,7 @@ def page(path, title, desc, body, graph=(), index=True):
   <div class="col"><h2>Services</h2>{"".join(f'<a href="/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES)}</div>
   <div class="col"><h2>Site</h2><a href="/work/">Selected work</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/#start">Work with me</a><a href="/freelance-performance-marketer-kerala/">Kerala</a><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a><a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a><a href="/privacy/">Privacy</a></div>
 </div></footer>
+{f'<div class="ga-note" id="consent" data-ga="{GA_ID}" hidden><p>This site uses Google Analytics to count visits. No advertising cookies. <a href="/privacy/">Details</a></p><div><button type="button" class="btn btn-solid" data-c="yes">Allow</button><button type="button" class="btn btn-line" data-c="no">Decline</button></div></div>' if GA_ID else ""}
 <script src="/assets/forms.js?v=1" defer></script>
 <script src="/assets/site.js?v={JS_V}" defer></script>
 </body>
@@ -479,7 +481,7 @@ page("/privacy/", f"Privacy note | {NAME}", "What happens to the details you ent
   <p><strong>Where it goes.</strong> Pressing a send button opens WhatsApp or your email app with your details written into a message, and that message is sent only when you press send there. This website itself does not store your details.</p>
   <p><strong>What I use it for.</strong> Only to reply to your enquiry and continue that conversation by phone, WhatsApp or email. I do not sell or share your details and I do not add you to a mailing list.</p>
   <h2>Cookies and tracking</h2>
-  <p>This site sets no advertising cookies. It remembers your light or dark choice in your own browser. Fonts load from Google Fonts and the site is hosted on GitHub Pages; both see your IP address when a page loads, as any web host does.</p>
+  <p>{"This site uses Google Analytics to count visits and see which pages are read, but only if you press Allow on the notice. If you decline, nothing is loaded. You can change your mind by clearing this site's data in your browser. " if GA_ID else ""}This site sets no advertising cookies. It remembers your light or dark choice in your own browser. Fonts load from Google Fonts and the site is hosted on GitHub Pages; both see your IP address when a page loads, as any web host does.</p>
   <h2>Removing your details</h2>
   <p>Message me on WhatsApp or by email and I will delete your details from my conversations and records.</p>
   <h2>Contact</h2>

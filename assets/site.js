@@ -41,6 +41,32 @@
     document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
   }
 
+  // Analytics: loads only after the visitor presses Allow. Nothing is loaded otherwise.
+  (function () {
+    var bar = document.getElementById('consent');
+    if (!bar) return;
+    var id = bar.dataset.ga, choice = null;
+    try { choice = localStorage.getItem('vns-consent'); } catch (e) {}
+    function load() {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', id);
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      document.head.appendChild(s);
+    }
+    if (choice === 'yes') return load();
+    if (choice === 'no') return;
+    bar.hidden = false;
+    bar.addEventListener('click', function (e) {
+      var c = e.target.dataset && e.target.dataset.c;
+      if (!c) return;
+      try { localStorage.setItem('vns-consent', c); } catch (err) {}
+      bar.hidden = true;
+      if (c === 'yes') load();
+    });
+  })();
+
   // Enquiry form: checks the fields, then opens WhatsApp or the visitor's email app with the details written in.
   var form = document.getElementById('audit-form');
   if (!form || !window.VNSForm) return;
@@ -73,6 +99,7 @@
     ].filter(function (x) { return x !== null; }).join('\n');
     if (via === 'email') location.href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent('Working together') + '&body=' + encodeURIComponent(text);
     else window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    if (window.gtag) gtag('event', 'generate_lead', { method: via });
     ok.hidden = false;
   });
 })();
