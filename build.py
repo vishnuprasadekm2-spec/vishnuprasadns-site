@@ -116,7 +116,7 @@ SERVICES = [
                ("How do I ask for a change?", "Reply with what you want different. I revise the creative and send it back for your approval.")]),
 ]
 
-STEPS = [("Tell me about your business", "A short form: what you sell, what you spend on ads and what you want to change. I reply within a few hours."),
+STEPS = [("Tell me about your business", "A short form: what you sell, what you spend on ads and what you want to change. I reply within the hour."),
          ("A 30-minute intro call", "We look at your ad accounts together, live. I tell you what I see and whether I am the right person for it. If I am not, I say so."),
          ("A proposal written for you", "A written plan based on what I found: what I would change first, what I would test, and what I expect at 60 and 90 days."),
          ("Onboarding", "You give me access to the ad accounts you own, and work begins. From then on: a weekly update on what moved, and a monthly review with the full picture.")]
@@ -248,7 +248,7 @@ def faq_html(faqs):
 def audit_block(heading='Tell me about <em>your business.</em>'):
     return f"""<section class="section rule" id="start" aria-labelledby="start-h"><div class="wrap split" style="align-items:start">
   <div><p class="lbl">Work with me</p><h2 class="d" id="start-h" style="font-size:clamp(40px,6.4vw,76px);margin-top:16px">{heading}</h2>
-    <p class="lede" style="margin-top:22px">A short form. I reply within a few hours, and if it looks like a fit we set up a 30-minute intro call. I take on a small number of clients at a time.</p>
+    <p class="lede" style="margin-top:22px">A short form. I reply within the hour, and if it looks like a fit we set up a 30-minute intro call. I take on a small number of clients at a time.</p>
     <div class="contact-list">
       <a href="https://wa.me/{WA}?text=Hi%20Vishnu%2C%20I%20would%20like%20to%20talk%20about%20working%20together." target="_blank" rel="noopener">WhatsApp <span>{PHONE}</span></a>
       <a href="mailto:{EMAIL}?subject=Working%20together">Email <span>{EMAIL}</span></a>
@@ -266,8 +266,8 @@ def audit_block(heading='Tell me about <em>your business.</em>'):
     <label class="consent"><input type="checkbox" id="f-consent" data-consent required><span>I agree that {NAME} may contact me by phone, WhatsApp or email about this enquiry, as set out in the <a href="/privacy/" target="_blank" rel="noopener">privacy note</a>. *</span></label>
     <p class="err" id="form-err" role="alert" hidden></p>
     <div class="cta-row" style="margin-top:0"><button type="submit" class="btn btn-solid" data-via="whatsapp">Send by WhatsApp →</button><button type="submit" class="btn btn-line" data-via="email">Send by email</button></div>
-    <p class="ok-msg" id="form-ok" role="status" hidden>Your message is ready in the app that just opened. Press send there and I will reply within a few hours. If nothing opened, message {PHONE}.</p>
-    <p class="note">This opens WhatsApp or your email app with your details filled in. You press send there, and I reply myself within a few hours.</p>
+    <p class="ok-msg" id="form-ok" role="status" hidden>Your message is ready in the app that just opened. Press send there and I will reply within the hour. If nothing opened, message {PHONE}.</p>
+    <p class="note">This opens WhatsApp or your email app with your details filled in. You press send there, and I reply myself within the hour.</p>
   </form></div>
 </div></section>"""
 
@@ -281,7 +281,7 @@ home = f"""
   <h1 class="d" id="h1">Performance marketing, <em>run personally.</em></h1>
   <p class="lede">I'm {NAME}, an independent performance marketer. I plan, run and measure paid advertising for a small number of businesses, and I do the work myself.</p>
   <div class="cta-row"><a class="btn btn-solid" href="#start">Work with me →</a><a class="tlink" href="#onboarding">How onboarding works</a></div>
-  <p class="cta-note">You work with me directly. No account managers, no handovers. I reply to every enquiry myself, within a few hours.</p>
+  <p class="cta-note">You work with me directly. No account managers, no handovers. I reply to every enquiry myself, within the hour.</p>
 </div></section>
 
 <section class="section rule" id="services" aria-labelledby="svc-h"><div class="wrap">
@@ -434,7 +434,7 @@ for a in ARTICLES:
 KFAQ = [("Where are you based?", "In Kerala, India. I work with businesses across Kerala, the rest of India and abroad."),
         ("Do you only work with Kerala businesses?", "No. Most of the work happens online, so location does not limit it. Being in the same time zone simply makes calls easier for clients in India."),
         ("Which services do you offer as a freelancer?", "Meta Ads, Google Ads, tracking and attribution, and social media management."),
-        ("How do I start?", "Send the short form on this page. I reply within a few hours and, if it looks like a fit, we set up a 30-minute intro call.")]
+        ("How do I start?", "Send the short form on this page. I reply within the hour and, if it looks like a fit, we set up a 30-minute intro call.")]
 page("/freelance-performance-marketer-kerala/", f"Freelance Performance Marketer in Kerala | {NAME}",
      f"{NAME} is a freelance performance marketer in Kerala, India. Meta Ads, Google Ads, tracking and social media, run personally.",
      f"""<section class="p-hero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / Kerala</p>
