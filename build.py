@@ -11,7 +11,7 @@ WA = "918075706171"
 PHONE = "+91 80757 06171"
 LINKEDIN = "https://www.linkedin.com/in/vishnuprasad-ns"
 INSTAGRAM = "https://www.instagram.com/vixnue"
-CSS_V, JS_V = 3, 2
+CSS_V, JS_V = 4, 2
 YEAR = 2027
 pages = []  # (path, lastmod-worthy) for the sitemap
 
@@ -184,8 +184,8 @@ def page(path, title, desc, body, graph=(), index=True):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B0C0B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -411,7 +411,7 @@ page("/client/", f"Client login | {NAME}", "Private login for clients: approvals
   <noscript><p class="lede">The client login needs JavaScript turned on in your browser.</p></noscript>
   <p class="lbl" id="portal-loading">Loading…</p>
 </div></section>
-<link rel="stylesheet" href="/assets/portal.css?v=1">
+<link rel="stylesheet" href="/assets/portal.css?v=2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
 <script src="/assets/portal-config.js?v=1" defer></script>
 <script src="/assets/portal.js?v=2" defer></script>""", index=False)
