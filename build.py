@@ -17,7 +17,7 @@ PRICE_FROM = ""   # e.g. "₹60,000 a month" or "USD 1,200 a month"
 EXIT_TERMS = ""   # e.g. "Month to month. Leave with 30 days' notice."
 CERTS = []        # e.g. ["Google Ads Search Certification", "Meta Certified Media Buying Professional"]
 NOT_FIT = []      # e.g. ["Your monthly ad budget is under ₹1 lakh"]
-GA_ID = ""        # Google Analytics measurement ID, e.g. "G-XXXXXXXXXX". Empty = no analytics and no cookie notice.
+GA_ID = "G-7YR9MG6M9M"        # Google Analytics measurement ID, e.g. "G-XXXXXXXXXX". Empty = no analytics and no cookie notice.
 CSS_V, JS_V = 10, 5
 YEAR = 2027
 TODAY = datetime.date.today().isoformat()
