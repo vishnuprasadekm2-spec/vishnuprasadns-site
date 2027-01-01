@@ -41,15 +41,10 @@
     document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
   }
 
-  // Enquiry form: checks the fields, then opens WhatsApp with the details written in.
+  // Enquiry form: checks the fields, saves the enquiry if the database is connected,
+  // then opens WhatsApp or the visitor's email app with the details written in.
   var form = document.getElementById('audit-form');
   if (!form || !window.VNSForm) return;
-  var budget = form.querySelector('#f-budget'), other = form.querySelector('#f-budget-other');
-  budget.addEventListener('change', function () {
-    var on = budget.value === 'other';
-    other.hidden = !on; other.required = on;
-    if (on) other.focus(); else { other.value = ''; other.classList.remove('bad'); }
-  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var err = form.querySelector('#form-err'), ok = form.querySelector('#form-ok');
@@ -61,21 +56,29 @@
     }
     err.hidden = true;
     var v = function (id) { var el = form.querySelector(id); return el ? el.value.trim() : ''; };
-    var b = budget.value === 'other' ? other.value.trim() : budget.value;
-    var lines = [
+    var via = e.submitter && e.submitter.dataset.via === 'email' ? 'email' : 'whatsapp';
+    var lead = { name: v('#f-name'), company: v('#f-company'), website: v('#f-site'), email: v('#f-email'), phone: r.phone,
+      currency: v('#f-cur'), budget: v('#f-budget'), need: v('#f-need'), message: v('#f-problem'), channel: via, page: location.pathname };
+    var db = window.PORTAL || {};
+    if (db.url && db.key) {
+      fetch(db.url + '/rest/v1/leads', { method: 'POST', keepalive: true, body: JSON.stringify(lead),
+        headers: { apikey: db.key, Authorization: 'Bearer ' + db.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' } }).catch(function () {});
+    }
+    var text = [
       'Hi Vishnu, I would like to talk about working together.',
       '',
-      'Name: ' + v('#f-name'),
-      v('#f-company') ? 'Company: ' + v('#f-company') : null,
-      v('#f-site') ? 'Website: ' + v('#f-site') : null,
-      'Email: ' + v('#f-email'),
-      'Phone: ' + r.phone,
-      'Monthly ad budget: ' + b,
-      'Need help with: ' + v('#f-need'),
+      'Name: ' + lead.name,
+      lead.company ? 'Company: ' + lead.company : null,
+      lead.website ? 'Website: ' + lead.website : null,
+      'Email: ' + lead.email,
+      'Phone: ' + lead.phone,
+      'Monthly ad budget: ' + lead.currency + ' ' + lead.budget,
+      'Need help with: ' + lead.need,
       '',
-      v('#f-problem')
-    ].filter(function (x) { return x !== null; });
-    window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      lead.message
+    ].filter(function (x) { return x !== null; }).join('\n');
+    if (via === 'email') location.href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent('Working together') + '&body=' + encodeURIComponent(text);
+    else window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     ok.hidden = false;
   });
 })();

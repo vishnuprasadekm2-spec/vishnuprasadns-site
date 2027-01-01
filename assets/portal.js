@@ -6,7 +6,8 @@
   var root = document.getElementById('portal');
   if (!root) return;
   var cfg = window.PORTAL || {};
-  var DEMO = location.hash === '#demo';
+  var READY = !!(cfg.url && cfg.key && window.supabase);
+  var DEMO = location.hash === '#demo' || !READY;
   var BUCKET = 'client-files';
 
   // ── tiny DOM helper: h('div.cls', {attrs}, children...) — text is always set as text ──
@@ -75,6 +76,7 @@
       decide: function (id, decision, note) { return sb.rpc('decide_item', { p_item: id, p_decision: decision, p_note: note || null }).then(ok); },
       // admin only (the database refuses these for anyone else)
       addClient: function (name) { return sb.from('clients').insert({ name: name }).select().single().then(ok); },
+      leads: function () { return sb.from('leads').select('*').order('created_at', { ascending: false }).limit(200).then(ok); },
       users: function () { return sb.from('profiles').select('*').order('email').then(ok); },
       assign: function (uid, cid) { return sb.from('profiles').update({ client_id: cid || null }).eq('id', uid).then(ok); },
       addItem: function (cid, f, file) {
@@ -128,7 +130,7 @@
     return {
       demo: true,
       me: function () { return wait({ role: 'client', client_id: 'demo', email: 'you@sample.co' }); },
-      signOut: function () { location.hash = ''; location.reload(); return wait(); },
+      signOut: function () { location.href = READY ? '/client/' : '/'; return wait(); },
       clients: function () { return wait([{ id: 'demo', name: 'Sample Company' }]); },
       load: function () { return wait(db); },
       fileUrl: function () { return wait(null); },
@@ -210,12 +212,13 @@
           clients.map(function (c) { return h('option', { value: c.id, selected: c.id === cid }, c.name); })) : null,
         signOutBtn()));
     var body = h('div.portal-body', h('p.lbl', 'Loading…'));
-    var names = [['approvals', 'Approvals'], ['work', 'Monthly work'], ['invoices', 'Invoices']].concat(admin ? [['people', 'Clients and logins']] : []);
+    var names = [['approvals', 'Approvals'], ['work', 'Monthly work'], ['invoices', 'Invoices']].concat(admin ? [['people', 'Clients and logins'], ['leads', 'Enquiries']] : []);
     var tabs = h('div.tabs', { role: 'tablist' }, names.map(function (t) {
       return h('button', { type: 'button', role: 'tab', 'aria-selected': String(tab === t[0]), onclick: function () { tab = t[0]; render(); } }, t[1]);
     }));
-    show(api.demo ? h('p.demo-note', 'This is a demo with invented data. Approve or ask for a change to see how it works. Nothing is saved.') : null, head, tabs, body);
+    show(api.demo ? h('p.demo-note', (READY ? '' : 'Client sign-in opens here shortly. Until then: ') + 'This is a demo with invented data. Approve or ask for a change to see how it works. Nothing is saved.') : null, head, tabs, body);
     if (tab === 'people') return peopleTab(body);
+    if (tab === 'leads') return leadsTab(body);
     if (!cid) return body.replaceChildren(h('p.lede', 'Add your first client under “Clients and logins”.'));
     api.load(cid).then(function (d) {
       var el = tab === 'approvals' ? approvals(d.items, admin) : tab === 'work' ? work(d.work, admin) : invoices(d.invoices, admin);
@@ -356,6 +359,16 @@
     } }, rows, msg, btn));
   }
 
+  function leadsTab(body) {
+    api.leads().then(function (rows) {
+      body.replaceChildren(rows.length ? h('ul.rows', rows.map(function (l) {
+        return h('li', h('div', h('b', [l.name, l.company].filter(Boolean).join(' · ')),
+          h('p.note', [day(l.created_at), l.email, l.phone, (l.currency || '') + ' ' + (l.budget || ''), l.need, 'sent by ' + l.channel].filter(Boolean).join(' · ')),
+          l.message ? h('p.caption', l.message) : null));
+      })) : h('p.lede', 'No enquiries saved yet.'));
+    }).catch(function (e) { body.replaceChildren(h('p.err', e.message)); });
+  }
+
   function peopleTab(body) {
     Promise.all([api.users(), api.clients()]).then(function (r) {
       clients = r[1];
@@ -376,9 +389,6 @@
   }
 
   // ── go ──
-  if (DEMO) { api = demoApi(); start(); }
-  else if (!cfg.url || !cfg.key || !window.supabase) {
-    show(notice('The client login is being set up.', 'It will open here shortly. Existing clients: message me on WhatsApp if you need anything in the meantime.'),
-      h('p', h('a.tlink', { href: '/client/#demo', onclick: function () { setTimeout(function () { location.reload(); }); } }, 'See a demo with sample data →')));
-  } else { api = supabaseApi(); start(); }
+  api = DEMO ? demoApi() : supabaseApi();
+  start();
 })();

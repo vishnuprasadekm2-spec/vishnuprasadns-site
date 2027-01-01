@@ -11,6 +11,11 @@
 ## Selected work
 - [Five client engagements, names private](https://vishnuprasadns.com/work/)
 
+## Insights
+- [Fix attribution before you touch an ad](https://vishnuprasadns.com/insights/fix-attribution-before-ads/): If you cannot trace a sale back to a campaign, every budget decision is an opinion. Why tracking comes first, and what it looked like for a clinic group.
+- [When leads get expensive and worse at the same time](https://vishnuprasadns.com/insights/lead-quality-qualifying-question/): Rising cost per lead and falling lead quality usually share one cause: the ad and the form let everyone in. How one qualifying question changes both.
+- [More budget will not fix a flat return on ad spend](https://vishnuprasadns.com/insights/more-budget-flat-roas/): If return on ad spend has been flat for months, spending more usually makes it worse. Where the money should go first, with an example from a fashion brand.
+
 ## How to engage
 - Onboarding: a short form, a 30-minute intro call, a written proposal, then access and a client login.
 - Retained management month to month, or a fixed-scope project (review, roadmap, 30 days of implementation).

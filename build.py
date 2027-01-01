@@ -11,7 +11,8 @@ WA = "918075706171"
 PHONE = "+91 80757 06171"
 LINKEDIN = "https://www.linkedin.com/in/vishnuprasad-ns"
 INSTAGRAM = "https://www.instagram.com/vixnue"
-CSS_V, JS_V = 4, 2
+BOOKING = ""  # paste a Calendly or Google Calendar booking link here to show "Book a call"
+CSS_V, JS_V = 5, 3
 YEAR = 2027
 TODAY = datetime.date.today().isoformat()
 pages = []  # (path, lastmod-worthy) for the sitemap
@@ -138,7 +139,7 @@ FAQS = [("What does a performance marketer do?", "A performance marketer runs pa
         ("Do you work with businesses outside India?", "Yes. I am based in Kerala, India, and work in English with clients in any time zone. The intro call, reporting and client login work the same way wherever you are."),
         ("Which industries have you worked in?", "Real estate, healthcare, education, e-commerce, hospitality, finance, automotive and more. Attribution, audience structure, creative testing and bidding work the same way across them. The details differ, and I know them.")]
 
-NAV = [("/services/", "Services"), ("/#onboarding", "Onboarding"), ("/work/", "Selected work"), ("/about/", "About"), ("/client/", "Client login")]
+NAV = [("/services/", "Services"), ("/#onboarding", "Onboarding"), ("/work/", "Selected work"), ("/insights/", "Insights"), ("/about/", "About"), ("/client/", "Client login")]
 
 
 # ── PAGE SHELL ────────────────────────────────────────────────────────────────
@@ -212,8 +213,9 @@ def page(path, title, desc, body, graph=(), index=True):
 <footer class="foot"><div class="wrap foot-in">
   <div><a class="brand" href="/">Vishnuprasad<i>.</i></a><p>Independent performance marketer.<br>Kerala, India. Working with clients worldwide.</p><p style="margin-top:14px">© {YEAR} {NAME}</p></div>
   <div class="col"><h2>Services</h2>{"".join(f'<a href="/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES)}</div>
-  <div class="col"><h2>Site</h2><a href="/work/">Selected work</a><a href="/about/">About</a><a href="/client/">Client login</a><a href="/#start">Work with me</a><a href="/freelance-performance-marketer-kerala/">Kerala</a><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a><a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a><a href="/privacy/">Privacy</a></div>
+  <div class="col"><h2>Site</h2><a href="/work/">Selected work</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/client/">Client login</a><a href="/#start">Work with me</a><a href="/freelance-performance-marketer-kerala/">Kerala</a><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a><a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a><a href="/privacy/">Privacy</a></div>
 </div></footer>
+<script src="/assets/portal-config.js?v=1" defer></script>
 <script src="/assets/forms.js?v=1" defer></script>
 <script src="/assets/site.js?v={JS_V}" defer></script>
 </body>
@@ -251,23 +253,22 @@ def audit_block(heading='Tell me about <em>your business.</em>'):
     <div class="contact-list">
       <a href="https://wa.me/{WA}?text=Hi%20Vishnu%2C%20I%20would%20like%20to%20talk%20about%20working%20together." target="_blank" rel="noopener">WhatsApp <span>{PHONE}</span></a>
       <a href="mailto:{EMAIL}?subject=Working%20together">Email <span>{EMAIL}</span></a>
-      <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn <span>vishnuprasad-ns</span></a>
+      <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn <span>vishnuprasad-ns</span></a>{f'<a href="{BOOKING}" target="_blank" rel="noopener">Book a 30-minute call <span>Pick a time</span></a>' if BOOKING else ''}
     </div></div>
-  <div class="form-card"><form class="form" id="audit-form" data-vns data-wa="{WA}" novalidate>
+  <div class="form-card"><form class="form" id="audit-form" data-vns data-wa="{WA}" data-email="{EMAIL}" novalidate>
     <div class="two"><div class="fg"><label for="f-name">Your name *</label><input type="text" id="f-name" data-name required autocomplete="name"></div>
       <div class="fg"><label for="f-company">Company</label><input type="text" id="f-company" autocomplete="organization"></div></div>
     <div class="two"><div class="fg"><label for="f-email">Work email *</label><input type="email" id="f-email" required autocomplete="email"></div>
       <div class="fg"><label for="f-site">Website</label><input type="text" id="f-site" inputmode="url" autocomplete="url" placeholder="yourcompany.com"></div></div>
     <div class="fg"><label for="f-phone">Phone *</label><div class="phone-row"><select id="f-cc" data-cc aria-label="Country code"></select><input type="tel" id="f-phone" data-phone inputmode="numeric" autocomplete="tel-national" required></div></div>
-    <div class="two"><div class="fg"><label for="f-budget">Monthly ad budget *</label><select id="f-budget" required><option value="">Select a range</option><option>₹10–25 lakh</option><option>₹25–50 lakh</option><option>₹50 lakh – ₹1 crore</option><option>₹1–5 crore</option><option>₹5 crore+</option><option value="other">Other (type your budget)</option></select>
-        <input type="text" id="f-budget-other" maxlength="40" placeholder="Amount and currency, e.g. USD 15,000" aria-label="Your monthly ad budget" hidden></div>
-      <div class="fg"><label for="f-need">I need help with *</label><select id="f-need" required><option value="">Select one</option><option>Meta Ads</option><option>Google Ads</option><option>Meta and Google together</option><option>Tracking and attribution</option><option>Social media management</option><option>Not sure yet</option></select></div></div>
+    <div class="fg"><label for="f-budget">Monthly ad budget *</label><div class="phone-row"><select id="f-cur" aria-label="Currency"><option>INR</option><option>USD</option><option>AED</option><option>GBP</option><option>EUR</option><option>SGD</option><option>AUD</option><option>Other</option></select><input type="text" id="f-budget" required maxlength="40" placeholder="Amount per month"></div></div>
+    <div class="fg"><label for="f-need">I need help with *</label><select id="f-need" required><option value="">Select one</option><option>Meta Ads</option><option>Google Ads</option><option>Meta and Google together</option><option>Tracking and attribution</option><option>Social media management</option><option>Not sure yet</option></select></div>
     <div class="fg"><label for="f-problem">What would you like to change? *</label><textarea id="f-problem" required placeholder="What you sell, what you spend, and what you want to be different."></textarea></div>
     <label class="consent"><input type="checkbox" id="f-consent" data-consent required><span>I agree that {NAME} may contact me by phone, WhatsApp or email about this enquiry, as set out in the <a href="/privacy/" target="_blank" rel="noopener">privacy note</a>. *</span></label>
     <p class="err" id="form-err" role="alert" hidden></p>
-    <button type="submit" class="btn btn-solid">Send enquiry →</button>
-    <p class="ok-msg" id="form-ok" role="status" hidden>WhatsApp has opened with your details. Press send there and I will reply within a few hours. If it did not open, message {PHONE}.</p>
-    <p class="note">This opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
+    <div class="cta-row" style="margin-top:0"><button type="submit" class="btn btn-solid" data-via="whatsapp">Send by WhatsApp →</button><button type="submit" class="btn btn-line" data-via="email">Send by email</button></div>
+    <p class="ok-msg" id="form-ok" role="status" hidden>Your message is ready in the app that just opened. Press send there and I will reply within a few hours. If nothing opened, message {PHONE}.</p>
+    <p class="note">This opens WhatsApp or your email app with your details filled in. You press send there.</p>
   </form></div>
 </div></section>"""
 
@@ -388,6 +389,67 @@ page("/about/", f"About {NAME} | Independent performance marketer",
 {audit_block()}""",
      [{"@type": "AboutPage", "url": SITE + "/about/", "mainEntity": {"@id": SITE + "/#person"}}, crumbs_ld([("/", "Home"), ("/about/", "About")])])
 
+# ── INSIGHTS ──────────────────────────────────────────────────────────────────
+PUBLISHED = "2027-01-01"
+ARTICLES = [
+    dict(slug="fix-attribution-before-ads", title="Fix attribution before you touch an ad",
+         desc="If you cannot trace a sale back to a campaign, every budget decision is an opinion. Why tracking comes first, and what it looked like for a clinic group.",
+         answer="If you cannot say which campaign produced which sale, do not change your ads yet. Fix the tracking first. Every decision you make after that can be measured, and most of the waste becomes visible without any creative work at all.",
+         service=("tracking-attribution", "Tracking and attribution"),
+         body=[("Why most accounts are flying blind", ["A business that advertises on three or four channels usually has three or four different versions of the truth. Each platform claims credit for the same customer. The monthly report adds those claims together and nobody in the room can say what a booking cost.",
+                   "When that is the situation, changing the ads is guessing. A new creative might work, or the numbers might simply move because of how they are counted."]),
+               ("What fixing it involves", ["Three things. First, one naming and link-tagging structure across every channel, so a campaign is called the same thing everywhere. Second, conversion events tied to the system where real leads, appointments or orders are recorded, and not only to clicks. Third, one weekly view of cost per result by channel and campaign.",
+                   "None of it is glamorous, and it is usually the cheapest work in the whole engagement."]),
+               ("What it looked like in practice", ["A multi-city diagnostic clinic group was spending ₹12 lakh a month across Meta, Google, streaming TV and outdoor. The marketing head could not tell leadership which channel produced which appointment.",
+                   "I rebuilt the tracking before changing a single ad. Once the numbers were visible, one channel turned out to be taking 40% of the budget with almost no traceable appointments. Moving that money to Meta and Google, on the same total budget, raised the revenue the team could trace to digital campaigns to 3.1 times what it had been."]),
+               ("How to check your own account", ["Ask one question: for last month, what did one real sale or booking cost on each channel? If the answer takes more than a few minutes, or differs depending on who you ask, attribution is your first project."])]),
+    dict(slug="lead-quality-qualifying-question", title="When leads get expensive and worse at the same time",
+         desc="Rising cost per lead and falling lead quality usually share one cause: the ad and the form let everyone in. How one qualifying question changes both.",
+         answer="When cost per lead climbs while your sales team complains about lead quality, the cause is usually the same: broad targeting, generic ads and a form that lets anyone through. Narrow who the ad speaks to and add one qualifying question to the form. Both numbers tend to improve together.",
+         service=("meta-ads", "Meta Ads"),
+         body=[("Why the two problems arrive together", ["An ad written for everyone attracts people who are curious, not people who are buying. They fill the form because it is easy. The platform then learns that these are the people you want and finds more of them.",
+                   "So the cost of a lead rises, and the share of leads worth calling falls. Raising the budget at this point buys more of the wrong people."]),
+               ("The three changes that matter", ["Separate new audiences from people who already know you, and give each its own campaign, budget and message.",
+                   "Say the specific thing in the ad. Naming the actual product, place or condition puts off the people who were never going to buy, before they click.",
+                   "Add a question to the lead form that a serious buyer answers easily and a browser does not bother with: a budget range, a timeline, a quantity."]),
+               ("What it looked like in practice", ["A residential developer was spending ₹18 lakh a month on Meta. Cost per lead had crept from ₹310 to ₹680 over six months, and the sales team said most leads were not serious.",
+                   "I rebuilt the structure, rewrote the ads to name the specific project and its ready-to-move status, and added budget range and timeline to buy to the form. In 60 days the cost per lead was ₹195 on the same budget, and the sales team converted three times as many of the leads it received."]),
+               ("A fair warning", ["A qualifying question reduces the number of leads. That is the point. Judge the change by what a sale costs, not by how many forms were filled."])]),
+    dict(slug="more-budget-flat-roas", title="More budget will not fix a flat return on ad spend",
+         desc="If return on ad spend has been flat for months, spending more usually makes it worse. Where the money should go first, with an example from a fashion brand.",
+         answer="If your return on ad spend has been flat for two quarters, spending more will not lift it. Look at where the budget goes. When all of it chases new customers, the cheapest sales you could make, from past buyers and recent visitors, are being ignored.",
+         service=("meta-ads", "Meta Ads"),
+         body=[("Why scaling a flat account fails", ["Spending more reaches further into audiences who have never heard of you, and those are the most expensive people to convert. The return on each extra rupee falls, so the average drops or at best stays where it was."]),
+               ("Where the cheaper sales are", ["People who bought before and people who visited recently already know the product. They convert at a much higher rate and cost far less to reach. An account that spends nothing on them is leaving its easiest revenue untouched.",
+                   "A sensible first move is to set aside a fixed share of the budget for them: product ads for people who left a cart, and new arrivals for past customers."]),
+               ("Fix the new-customer ads too", ["Polished studio work often loses to real footage of the product in use. It is worth testing one against the other in a fixed rhythm, and letting the results decide which gets the budget."]),
+               ("What it looked like in practice", ["A fashion brand selling direct to customers was spending ₹6 lakh a month on Meta. Return on ad spend had sat at 1.4 times for two quarters, and the cost of winning a customer had climbed from ₹520 to ₹1,100.",
+                   "I moved 30% of the budget to existing customers and returning visitors, rebuilt the new-customer ads around real styling videos, and added product ads for cart leavers and past buyers. In 75 days return on ad spend was 3.8 times and the cost of winning a customer was ₹480. The budget did not change."])]),
+]
+page("/insights/", f"Insights on performance marketing | {NAME}",
+     "Short, practical notes on paid advertising from an independent performance marketer: attribution, lead quality and return on ad spend.",
+     f"""<section class="p-hero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / Insights</p>
+  <h1 class="d">Notes from inside <em>ad accounts.</em></h1>
+  <p class="lede">Short, practical pieces on what I see most often and what I do about it.</p></div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><div class="grid g3">{"".join(f'<div class="card"><h2 class="d" style="font-size:30px;margin-bottom:12px">{e(a["title"])}</h2><p>{e(a["desc"])}</p><a class="tlink" href="/insights/{a["slug"]}/">Read →</a></div>' for a in ARTICLES)}</div></div></section>
+{audit_block()}""",
+     [crumbs_ld([("/", "Home"), ("/insights/", "Insights")])])
+for a in ARTICLES:
+    path = f"/insights/{a['slug']}/"
+    page(path, f"{a['title']} | {NAME}", a["desc"][:158],
+         f"""<article><section class="p-hero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/insights/">Insights</a></p>
+  <h1 class="d" style="font-size:clamp(38px,6.4vw,72px);max-width:14em">{e(a['title'])}</h1>
+  <p class="note" style="margin-top:18px">By <a href="/about/">{NAME}</a> · <time datetime="{PUBLISHED}">1 January 2027</time></p></div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><div class="prose-block">
+  <p class="lede" style="color:var(--ink)">{e(a['answer'])}</p>
+  {"".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{e(p)}</p>" for p in ps) for h, ps in a['body'])}
+  <p style="margin-top:20px">Related service: <a href="/{a['service'][0]}/">{e(a['service'][1])}</a>. More examples in <a href="/work/">selected work</a>.</p>
+</div></div></section></article>
+{audit_block()}""",
+         [{"@type": "Article", "headline": a["title"], "description": a["desc"], "datePublished": PUBLISHED, "dateModified": PUBLISHED, "url": SITE + path,
+           "mainEntityOfPage": SITE + path, "image": SITE + "/assets/og.jpg", "author": {"@id": SITE + "/#person"}, "publisher": {"@id": SITE + "/#person"}},
+          crumbs_ld([("/", "Home"), ("/insights/", "Insights"), (path, a["title"])])])
+
 # ── LOCATION PAGE ─────────────────────────────────────────────────────────────
 KFAQ = [("Where are you based?", "In Kerala, India. I work with businesses across Kerala, the rest of India and abroad."),
         ("Do you only work with Kerala businesses?", "No. Most of the work happens online, so location does not limit it. Being in the same time zone simply makes calls easier for clients in India."),
@@ -415,7 +477,7 @@ page("/client/", f"Client login | {NAME}", "Private login for clients: approvals
 <link rel="stylesheet" href="/assets/portal.css?v=2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
 <script src="/assets/portal-config.js?v=1" defer></script>
-<script src="/assets/portal.js?v=2" defer></script>""", index=False)
+<script src="/assets/portal.js?v=3" defer></script>""", index=False)
 
 # ── PRIVACY ───────────────────────────────────────────────────────────────────
 page("/privacy/", f"Privacy note | {NAME}", "What happens to the details you enter on this website, in plain words.",
@@ -423,8 +485,8 @@ page("/privacy/", f"Privacy note | {NAME}", "What happens to the details you ent
   <p class="lede">What happens to the details you enter on this site, in plain words.</p></div></section>
 <section class="section" style="padding-top:0"><div class="wrap"><div class="prose-block">
   <h2>The enquiry form</h2>
-  <p><strong>What it asks for.</strong> Your name, company, website, email, phone number, ad budget and your message, so I can reply usefully.</p>
-  <p><strong>Where it goes.</strong> The public website does not store it. Pressing the button opens WhatsApp with your details written into a message, and nothing is sent until you press send there. The message reaches me on WhatsApp under WhatsApp's own privacy terms.</p>
+  <p><strong>What it asks for.</strong> Your name, company, website, email, phone number, ad budget, what you need help with and your message, so I can reply usefully.</p>
+  <p><strong>Where it goes.</strong> Pressing a send button opens WhatsApp or your email app with your details written into a message, and that message is sent only when you press send there. Your details may also be saved in my private database, hosted by Supabase, so that an enquiry is not lost if the message is never sent. Only I can read it.</p>
   <p><strong>What I use it for.</strong> Only to reply to your enquiry and continue that conversation by phone, WhatsApp or email. I do not sell or share your details and I do not add you to a mailing list.</p>
   <h2>The client login</h2>
   <p>Clients sign in with an email address and password. Their account holds the creatives, comments, monthly work records and invoices for their own business. This is stored with Supabase, a hosted database provider, and is visible only to that client and to me. A cookie-like entry in your browser keeps you signed in.</p>
@@ -458,6 +520,7 @@ llms = [f"# {NAME}", "",
         f"> {NAME} is an independent performance marketer based in Kerala, India, working with clients worldwide. He manages more than ₹5 crore in monthly ad spend across eight industries, for businesses spending ₹10 lakh to ₹5 crore a month on paid media.", "",
         "## Services", *[f"- [{s['name']}]({SITE}/{s['slug']}/): {s['short']}" for s in SERVICES], "",
         "## Selected work", f"- [Five client engagements, names private]({SITE}/work/)", "",
+        "## Insights", *[f"- [{a['title']}]({SITE}/insights/{a['slug']}/): {a['desc']}" for a in ARTICLES], "",
         "## How to engage", "- Onboarding: a short form, a 30-minute intro call, a written proposal, then access and a client login.",
         "- Retained management month to month, or a fixed-scope project (review, roadmap, 30 days of implementation).",
         "- Every client gets a private login showing approvals, change requests, monthly work and invoices.", "",

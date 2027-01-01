@@ -152,5 +152,29 @@ drop policy if exists client_files_admin on storage.objects;
 create policy client_files_admin on storage.objects for all to authenticated
 using (bucket_id = 'client-files' and public.is_admin()) with check (bucket_id = 'client-files' and public.is_admin());
 
+-- Enquiries from the public form. Anyone may add one; only the admin can read them.
+create table if not exists public.leads (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  name text not null check (char_length(name) <= 120),
+  company text check (char_length(company) <= 160),
+  website text check (char_length(website) <= 200),
+  email text not null check (char_length(email) <= 200),
+  phone text check (char_length(phone) <= 40),
+  currency text check (char_length(currency) <= 10),
+  budget text check (char_length(budget) <= 60),
+  need text check (char_length(need) <= 80),
+  message text check (char_length(message) <= 4000),
+  channel text check (char_length(channel) <= 20),
+  page text check (char_length(page) <= 200)
+);
+alter table public.leads enable row level security;
+drop policy if exists leads_add on public.leads;
+create policy leads_add on public.leads for insert to anon, authenticated with check (true);
+drop policy if exists leads_admin on public.leads;
+create policy leads_admin on public.leads for select to authenticated using (is_admin());
+drop policy if exists leads_admin_delete on public.leads;
+create policy leads_admin_delete on public.leads for delete to authenticated using (is_admin());
+
 -- After you create your own login, make yourself the admin (replace the address):
 --   update public.profiles set role = 'admin' where email = 'you@example.com';

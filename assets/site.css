@@ -59,7 +59,7 @@ p a:hover,.prose a:hover,li a:hover{border-bottom-color:var(--ink)}
 .menu-btn span{display:block;width:20px;height:1.5px;background:currentColor;box-shadow:0 6px 0 currentColor,0 -6px 0 currentColor}
 .menu{position:fixed;inset:calc(var(--nav-h) + env(safe-area-inset-top,0px)) 0 0;z-index:99;background:var(--bg);padding:28px max(var(--gutter),env(safe-area-inset-left,0px));display:grid;align-content:start;gap:4px;overflow:auto}
 .menu a{font-family:var(--serif);font-size:34px;padding:10px 0;border-bottom:1px solid var(--line)}
-@media(min-width:900px){.nav-links{display:flex}.menu-btn,.menu{display:none!important}}
+@media(min-width:1060px){.nav-links{display:flex}.menu-btn,.menu{display:none!important}}
 
 /* sections */
 main{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))}
