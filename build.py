@@ -12,7 +12,7 @@ PHONE = "+91 80757 06171"
 LINKEDIN = "https://www.linkedin.com/in/vishnuprasad-ns"
 INSTAGRAM = "https://www.instagram.com/vixnue"
 BOOKING = ""  # paste a Calendly or Google Calendar booking link here to show "Book a call"
-CSS_V, JS_V = 6, 4
+CSS_V, JS_V = 7, 4
 YEAR = 2027
 TODAY = datetime.date.today().isoformat()
 pages = []  # (path, lastmod-worthy) for the sitemap
@@ -33,31 +33,31 @@ RESULTS = [  # industry, before, after, note
 ]
 
 CASES = [
-    dict(id="real-estate", meta="Real estate · Residential · Bangalore",
+    dict(id="real-estate", facts=[('Monthly ad spend', '₹18 lakh'), ('Channel', 'Meta'), ('Timeframe', '60 days'), ('Cost per lead', '₹680 → ₹195')], meta="Real estate · Residential · Bangalore",
          title="Cost per lead fell from ₹680 to ₹195 in 60 days, on the same budget.",
          before=("Cost per lead before", "₹680"), after=("After 60 days", "₹195"),
          situation="A residential developer spending ₹18 lakh a month on Meta. Cost per lead had crept from ₹310 to ₹680 over six months. Leads were arriving, but the sales team said most were not serious buyers. Targeting was broad, the creatives were generic, and there was no retargeting, no audience segmentation and no qualifying question in the lead form.",
          changed="I rebuilt the campaign structure and separated cold audiences from warm ones. I added a qualifying question to the lead form: budget range and timeline to buy. I rewrote the ad copy to name the specific project and its ready-to-move status, which filtered out window shoppers before they clicked.",
          result="Cost per lead went from ₹680 to ₹195, a 71% drop. The sales team converted three times as many incoming leads. The budget stayed at ₹18 lakh a month."),
-    dict(id="education", meta="Education · Professional certification · Mumbai",
+    dict(id="education", facts=[('Monthly ad spend', '₹8 lakh'), ('Channels', 'Meta, Google'), ('Timeframe', '90 days'), ('Leads a month', '~180 → ~540')], meta="Education · Professional certification · Mumbai",
          title="Three times the leads from the same budget, by fixing the funnel and not the ads.",
          before=("Leads a month before", "~180"), after=("After 90 days", "~540"),
          situation="An education company selling certification courses, spending ₹8 lakh a month across Meta and Google. Cost per lead was three times the industry benchmark. The team assumed the problem was audience targeting. It was not.",
          changed="The landing page did not match what the ads promised. I rebuilt the page to mirror the ad: outcomes first, pricing later. I separated cold and warm campaigns, so cold traffic saw educational content first and returning visitors saw the offer directly.",
          result="Cost per lead fell 42%. Monthly leads went from about 180 to about 540 on the same ₹8 lakh. The share of leads who became paying students rose from 4% to 9%."),
-    dict(id="healthcare", meta="Healthcare · Diagnostic clinics · Multi-city",
+    dict(id="healthcare", facts=[('Monthly ad spend', '₹12 lakh'), ('Channels', 'Meta, Google, streaming TV, outdoor'), ('Traceable revenue', '3.1×')], meta="Healthcare · Diagnostic clinics · Multi-city",
          title="Traceable revenue up 3.1×, by fixing attribution before touching a single ad.",
          before=("Traceable digital revenue before", "1×"), after=("After", "3.1×"),
          situation="A multi-city diagnostic clinic spending ₹12 lakh a month across Meta, Google, streaming TV and outdoor. Nobody could see what was working. The marketing head could not tell leadership which channel produced which appointment.",
          changed="Before changing any ad, I rebuilt the tracking: a consistent link-tagging structure, campaign naming, and events tied to real appointment bookings in the clinic's customer system. Once the numbers were visible, one channel turned out to be taking 40% of the budget with almost no traceable conversions. I moved that money to Meta and Google.",
          result="Revenue traceable to digital campaigns rose 3.1× on the same ₹12 lakh. The team now has a weekly dashboard showing cost per appointment by channel and campaign."),
-    dict(id="fashion", meta="E-commerce · Fashion, direct to consumer · Delhi NCR",
+    dict(id="fashion", facts=[('Monthly ad spend', '₹6 lakh'), ('Channel', 'Meta'), ('Timeframe', '75 days'), ('Return on ad spend', '1.4× → 3.8×')], meta="E-commerce · Fashion, direct to consumer · Delhi NCR",
          title="Return on ad spend went from 1.4× to 3.8× without one extra rupee of budget.",
          before=("Return on ad spend before", "1.4×"), after=("After 75 days", "3.8×"),
          situation="A fashion brand selling direct to customers, spending ₹6 lakh a month on Meta. Return on ad spend had sat at 1.4× for two quarters. The team kept raising spend hoping it would improve. The cost of winning a customer had climbed from ₹520 to ₹1,100. Every rupee went to finding new people; existing customers and warm visitors were ignored.",
          changed="I set aside 30% of the budget for existing customers and returning visitors, who convert at four times the rate of new audiences and cost far less to reach. I rebuilt the new-customer ads around real styling videos in place of polished studio shots, and added product ads for people who left a cart or had bought before.",
          result="Return on ad spend went from 1.4× to 3.8×. The cost of winning a customer fell from ₹1,100 to ₹480. The budget stayed at ₹6 lakh a month."),
-    dict(id="hospitality", meta="Hospitality · Resort group · Goa",
+    dict(id="hospitality", facts=[('Monthly ad spend', '₹22 lakh'), ('Channels', 'Meta, Google, streaming TV, YouTube'), ('Timeframe', '90 days'), ('Direct bookings', '2.4×')], meta="Hospitality · Resort group · Goa",
          title="Direct bookings from digital up 2.4×, by separating awareness from intent.",
          before=("Direct digital bookings before", "1×"), after=("After 90 days", "2.4×"),
          situation="A boutique resort group spending ₹22 lakh a month across Meta, Google, streaming TV and YouTube. Bookings came in but could not be attributed. The sales team was answering 'just looking' enquiries. Streaming TV and YouTube took 55% of the budget with no clear link to bookings.",
@@ -235,7 +235,8 @@ def ledger(rows):
 
 def case_html(c, tag="h3"):
     return f"""<article class="case rv" id="{c['id']}">
-  <div><p class="meta">{e(c['meta'])}</p><{tag}>{e(c['title'])}</{tag}></div>
+  <div><p class="meta">{e(c['meta'])}</p><{tag}>{e(c['title'])}</{tag}>
+    <dl class="facts">{"".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in c['facts'])}</dl></div>
   <div class="body"><div><h4>The situation</h4><p>{e(c['situation'])}</p></div><div><h4>What I changed</h4><p>{e(c['changed'])}</p></div><div><h4>The result</h4><p>{e(c['result'])}</p></div></div>
 </article>"""
 
@@ -266,7 +267,7 @@ def audit_block(heading='Tell me about <em>your business.</em>'):
     <p class="err" id="form-err" role="alert" hidden></p>
     <div class="cta-row" style="margin-top:0"><button type="submit" class="btn btn-solid" data-via="whatsapp">Send by WhatsApp →</button><button type="submit" class="btn btn-line" data-via="email">Send by email</button></div>
     <p class="ok-msg" id="form-ok" role="status" hidden>Your message is ready in the app that just opened. Press send there and I will reply within a few hours. If nothing opened, message {PHONE}.</p>
-    <p class="note">This opens WhatsApp or your email app with your details filled in. You press send there.</p>
+    <p class="note">This opens WhatsApp or your email app with your details filled in. You press send there, and I reply myself within a few hours.</p>
   </form></div>
 </div></section>"""
 
@@ -280,7 +281,7 @@ home = f"""
   <h1 class="d" id="h1">Performance marketing, <em>run personally.</em></h1>
   <p class="lede">I'm {NAME}, an independent performance marketer. I plan, run and measure paid advertising for a small number of businesses, and I do the work myself.</p>
   <div class="cta-row"><a class="btn btn-solid" href="#start">Work with me →</a><a class="tlink" href="#onboarding">How onboarding works</a></div>
-  <p class="cta-note">You work with me directly. No account managers, no handovers.</p>
+  <p class="cta-note">You work with me directly. No account managers, no handovers. I reply to every enquiry myself, within a few hours.</p>
 </div></section>
 
 <section class="section rule" id="services" aria-labelledby="svc-h"><div class="wrap">
