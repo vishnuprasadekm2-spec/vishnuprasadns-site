@@ -139,6 +139,7 @@ main{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))}
 .ticks{list-style:none;display:grid;gap:12px;margin-top:22px}
 .ticks li{padding-left:26px;position:relative;color:var(--muted)}
 .ticks li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:6px;border-left:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:rotate(-45deg)}
+.ticks.plain li::before{width:10px;height:0;border-left:0;transform:none;top:.75em;border-bottom-color:var(--subtle)}
 .ticks b{color:var(--ink);font-weight:500}
 
 /* about */

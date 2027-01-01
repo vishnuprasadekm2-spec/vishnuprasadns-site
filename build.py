@@ -12,7 +12,12 @@ PHONE = "+91 80757 06171"
 LINKEDIN = "https://www.linkedin.com/in/vishnuprasad-ns"
 INSTAGRAM = "https://www.instagram.com/vixnue"
 BOOKING = ""  # paste a Calendly or Google Calendar booking link here to show "Book a call"
-CSS_V, JS_V = 7, 4
+# Fill these in when decided. Each one appears on the site only when it is not empty.
+PRICE_FROM = ""   # e.g. "₹60,000 a month" or "USD 1,200 a month"
+EXIT_TERMS = ""   # e.g. "Month to month. Leave with 30 days' notice."
+CERTS = []        # e.g. ["Google Ads Search Certification", "Meta Certified Media Buying Professional"]
+NOT_FIT = []      # e.g. ["Your monthly ad budget is under ₹1 lakh"]
+CSS_V, JS_V = 8, 4
 YEAR = 2027
 TODAY = datetime.date.today().isoformat()
 pages = []  # (path, lastmod-worthy) for the sitemap
@@ -135,9 +140,11 @@ FAQS = [("What does a performance marketer do?", "A performance marketer runs pa
         ("What does working together look like?", "Two formats. Retained management: I run your accounts month to month, with weekly updates and monthly reviews. Project consulting: a fixed-scope review of your accounts, a roadmap and 30 days of implementation. We decide which fits on the intro call."),
         ("What if I am already with an agency?", "Most clients first speak to me while still with an agency. The intro call tells us both whether switching makes sense. Sometimes the problem can be fixed within your current setup, and I will tell you that."),
         ("How quickly will I see a change?", "Most clients see a measurable improvement within 60 days. Some accounts have faults that are obvious once you look. Others need 90 days of proper testing. I do not promise a number before I have seen your accounts."),
-        ("Do you work with businesses outside India?", "Yes. I am based in Kerala, India, and work in English with clients in any time zone. The intro call and reporting work the same way wherever you are."),
+        ("Do you work with businesses outside India?", "Yes. I am based in Kerala, India, and work in English with clients in any time zone. I reply within the hour whatever the time is where you are, and we hold calls at a time that suits you."),
         ("Which industries have you worked in?", "Real estate, healthcare, education, e-commerce, hospitality, finance, automotive and more. Attribution, audience structure, creative testing and bidding work the same way across them. The details differ, and I know them.")]
 
+if PRICE_FROM: FAQS.append(("What does it cost?", f"Engagements start from {PRICE_FROM}. The written proposal gives the exact fee for your account before you commit to anything."))
+if EXIT_TERMS: FAQS.append(("Am I locked in?", EXIT_TERMS))
 NAV = [("/services/", "Services"), ("/#onboarding", "Onboarding"), ("/work/", "Selected work"), ("/insights/", "Insights"), ("/about/", "About")]
 
 
@@ -272,6 +279,18 @@ def audit_block(heading='Tell me about <em>your business.</em>'):
 </div></section>"""
 
 
+def terms_html():
+    rows = [("Who does the work", "Me, personally"), ("Replies", "Within the hour, any day"),
+            ("Time zones", "Any. Calls at a time that suits you"), ("Language", "English")]
+    if PRICE_FROM: rows.append(("Starting from", PRICE_FROM))
+    if EXIT_TERMS: rows.append(("Commitment", EXIT_TERMS))
+    if CERTS: rows.append(("Certifications", ", ".join(CERTS)))
+    out = '<p class="lbl" style="margin-top:48px">Working together</p><dl class="facts" style="margin-top:14px">' + "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in rows) + "</dl>"
+    if NOT_FIT:
+        out += '<p class="lbl" style="margin-top:36px">Probably not the right fit if</p><ul class="ticks plain">' + "".join(f"<li>{e(x)}</li>" for x in NOT_FIT) + "</ul>"
+    return out
+
+
 RULES = '<div class="grid g3"><div class="card"><h3>Visibility before changes</h3><p>I fix tracking and attribution before I touch an ad, so every later decision can be measured.</p></div><div class="card"><h3>Your accounts, your data</h3><p>Campaigns run in accounts you own. You keep full access, during and after our work.</p></div><div class="card"><h3>Nothing hidden</h3><p>Weekly updates and monthly reviews. You always know what is happening and why.</p></div></div>'
 
 # ── HOME ──────────────────────────────────────────────────────────────────────
@@ -300,6 +319,7 @@ home = f"""
 <section class="section" aria-labelledby="ab-h"><div class="wrap">
   <div class="head"><p class="lbl">How I work</p><h2 class="d" id="ab-h">Three rules I <em>do not break.</em></h2></div>
   {RULES}
+  {terms_html()}
   <p style="margin-top:32px"><a class="tlink" href="/about/">About me →</a>&emsp;<a class="tlink" href="/work/">Selected work →</a></p>
 </div></section>
 
@@ -362,6 +382,7 @@ page("/about/", f"About {NAME} | Independent performance marketer",
   <p>I have spent years inside ad accounts, running them and not writing strategy decks about them. Today I manage <strong>more than ₹5 crore in monthly ad spend</strong> across real estate, healthcare, education, e-commerce and hospitality. At that scale every small decision compounds, and you learn where budgets leak.</p>
   <p>I also manage investor accounts in the stock market and run my own venture. When your own money is at risk, you treat other people's budgets differently.</p>
   <p>I work with a small number of clients at a time, so you get my attention and not a junior account manager's. No padded retainers and no vanity metrics: an honest read on what is happening and what I would do about it.</p>
+  {('<p><strong>Certifications:</strong> ' + e(", ".join(CERTS)) + '.</p>') if CERTS else ''}
   <p style="margin-top:28px"><a class="btn btn-solid" href="/#start">Work with me →</a></p></div>
 </div></section>
 <section class="section alt"><div class="wrap"><div class="head"><p class="lbl">How I work</p><h2 class="d">Three rules I <em>do not break.</em></h2></div>
