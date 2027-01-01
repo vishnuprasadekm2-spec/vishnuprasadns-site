@@ -12,7 +12,7 @@ PHONE = "+91 80757 06171"
 LINKEDIN = "https://www.linkedin.com/in/vishnuprasad-ns"
 INSTAGRAM = "https://www.instagram.com/vixnue"
 BOOKING = ""  # paste a Calendly or Google Calendar booking link here to show "Book a call"
-CSS_V, JS_V = 5, 3
+CSS_V, JS_V = 6, 4
 YEAR = 2027
 TODAY = datetime.date.today().isoformat()
 pages = []  # (path, lastmod-worthy) for the sitemap
@@ -103,23 +103,23 @@ SERVICES = [
                ("Which tools do you use?", "Whatever you already have where possible: Google Analytics, Google Tag Manager, the ad platforms' own conversion tools and your customer system. I add tools only when something cannot be measured without them."),
                ("What will I see at the end?", "A weekly view of cost per lead, booking or sale by channel and campaign, and a clear list of what to fund and what to cut.")]),
     dict(slug="social-media-management", name="Social media management", nav="Social media", title="Social media management",
-         h1="Social media you approve <em>before</em> it goes out.",
-         lede="I plan and produce the content for your social media accounts. Every creative reaches you for approval in your client login first, and nothing is published until you say yes.",
-         short="Monthly content for your social accounts, with every creative approved by you in your client login before it is published.",
-         points=["Creatives uploaded to your client login for approval", "One tap to approve, or write the change you want",
-                 "Revised versions uploaded again until you are happy", "A monthly record of everything approved, pending and published"],
-         body=[("How approvals work", "Each creative is uploaded to your private login. You open it, look at it, and either approve it or ask for a change in your own words. I make the change and upload the new version. You always see what is waiting for you and what has gone out."),
-               ("Why it works this way", "Approvals over chat get lost, and nobody remembers which version was final. One place with a clear status for every piece removes that problem for both of us.")],
+         h1="Social media, planned and <em>produced for you.</em>",
+         lede="I plan and produce the content for your social media accounts. Every creative reaches you for approval first, and nothing is published until you say yes.",
+         short="Monthly content for your social accounts. You see and approve every creative before it is published.",
+         points=["Every creative sent to you for approval before it goes out", "Changes made and sent back until you are happy",
+                 "Nothing published without your yes", "A monthly summary of what went out"],
+         body=[("How it works", "Each month I prepare the creatives for your accounts and send them to you. You approve each one or tell me what to change. I revise it and send it back. Only approved work is published."),
+               ("Why approval comes first", "Your accounts speak for your business. You should never be surprised by what appears on them.")],
          case=None,
          faqs=[("Which platforms do you manage?", "Tell me where your customers are on the intro call and I will confirm what I can take on for your business."),
                ("Can I have social media management without ads?", "Yes. It is a separate service, though it works best alongside paid campaigns because the same creative learning feeds both."),
-               ("How do I ask for a change?", "Open the creative in your client login, choose 'Request a change' and write what you want different. I upload the revised version for you to approve.")]),
+               ("How do I ask for a change?", "Reply with what you want different. I revise the creative and send it back for your approval.")]),
 ]
 
 STEPS = [("Tell me about your business", "A short form: what you sell, what you spend on ads and what you want to change. I reply within a few hours."),
          ("A 30-minute intro call", "We look at your ad accounts together, live. I tell you what I see and whether I am the right person for it. If I am not, I say so."),
          ("A proposal written for you", "A written plan based on what I found: what I would change first, what I would test, and what I expect at 60 and 90 days."),
-         ("Onboarding", "You give me access to the ad accounts you own, and you receive your client login. From then on: weekly updates, a monthly review, and every approval, piece of work and invoice visible to you at any time.")]
+         ("Onboarding", "You give me access to the ad accounts you own, and work begins. From then on: a weekly update on what moved, and a monthly review with the full picture.")]
 
 PAINS = [("Your agency sends reports, not results", "Every month, a deck full of impressions and reach. Cost per lead keeps creeping up. When you ask why, you hear that the algorithm changed."),
          ("You cannot see where the money leaks", "You spend across three or four channels with no clear attribution. You cannot tell which campaign produced which lead or which ad drove the sale."),
@@ -131,15 +131,14 @@ QUOTES = [("We'd been with two agencies before Vishnu. Both promised results, bo
 
 FAQS = [("What does a performance marketer do?", "A performance marketer runs paid advertising that is judged by measurable results: leads, bookings, sales and what each one costs. I manage Meta Ads and Google Ads, fix the tracking behind them, and move budget to what earns."),
         ("Who do you work with?", "Businesses spending ₹10 lakh to ₹5 crore a month on paid media, or the equivalent in your currency. Below that, a retained engagement rarely makes sense for either of us. Above it, the work usually needs a team. If you are outside the range, say so in the form and I will answer honestly."),
-        ("How does onboarding work?", "Four steps: a short form, a 30-minute intro call where we look at your accounts together, a written proposal, and then onboarding, when you give me access to the accounts you own and receive your client login."),
+        ("How does onboarding work?", "Four steps: a short form, a 30-minute intro call where we look at your accounts together, a written proposal, and then onboarding, when you give me access to the accounts you own and work begins."),
         ("What does working together look like?", "Two formats. Retained management: I run your accounts month to month, with weekly updates and monthly reviews. Project consulting: a fixed-scope review of your accounts, a roadmap and 30 days of implementation. We decide which fits on the intro call."),
         ("What if I am already with an agency?", "Most clients first speak to me while still with an agency. The intro call tells us both whether switching makes sense. Sometimes the problem can be fixed within your current setup, and I will tell you that."),
         ("How quickly will I see a change?", "Most clients see a measurable improvement within 60 days. Some accounts have faults that are obvious once you look. Others need 90 days of proper testing. I do not promise a number before I have seen your accounts."),
-        ("What is the client login?", "A private area of this website for each client. You see creatives waiting for your approval, ask for changes, follow the work done each month and check your invoices. Only you and I can see your account."),
-        ("Do you work with businesses outside India?", "Yes. I am based in Kerala, India, and work in English with clients in any time zone. The intro call, reporting and client login work the same way wherever you are."),
+        ("Do you work with businesses outside India?", "Yes. I am based in Kerala, India, and work in English with clients in any time zone. The intro call and reporting work the same way wherever you are."),
         ("Which industries have you worked in?", "Real estate, healthcare, education, e-commerce, hospitality, finance, automotive and more. Attribution, audience structure, creative testing and bidding work the same way across them. The details differ, and I know them.")]
 
-NAV = [("/services/", "Services"), ("/#onboarding", "Onboarding"), ("/work/", "Selected work"), ("/insights/", "Insights"), ("/about/", "About"), ("/client/", "Client login")]
+NAV = [("/services/", "Services"), ("/#onboarding", "Onboarding"), ("/work/", "Selected work"), ("/insights/", "Insights"), ("/about/", "About")]
 
 
 # ── PAGE SHELL ────────────────────────────────────────────────────────────────
@@ -213,9 +212,8 @@ def page(path, title, desc, body, graph=(), index=True):
 <footer class="foot"><div class="wrap foot-in">
   <div><a class="brand" href="/">Vishnuprasad<i>.</i></a><p>Independent performance marketer.<br>Kerala, India. Working with clients worldwide.</p><p style="margin-top:14px">© {YEAR} {NAME}</p></div>
   <div class="col"><h2>Services</h2>{"".join(f'<a href="/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES)}</div>
-  <div class="col"><h2>Site</h2><a href="/work/">Selected work</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/client/">Client login</a><a href="/#start">Work with me</a><a href="/freelance-performance-marketer-kerala/">Kerala</a><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a><a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a><a href="/privacy/">Privacy</a></div>
+  <div class="col"><h2>Site</h2><a href="/work/">Selected work</a><a href="/insights/">Insights</a><a href="/about/">About</a><a href="/#start">Work with me</a><a href="/freelance-performance-marketer-kerala/">Kerala</a><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a><a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a><a href="/privacy/">Privacy</a></div>
 </div></footer>
-<script src="/assets/portal-config.js?v=1" defer></script>
 <script src="/assets/forms.js?v=1" defer></script>
 <script src="/assets/site.js?v={JS_V}" defer></script>
 </body>
@@ -273,25 +271,14 @@ def audit_block(heading='Tell me about <em>your business.</em>'):
 </div></section>"""
 
 
-RULES = '<div class="grid g3"><div class="card"><h3>Visibility before changes</h3><p>I fix tracking and attribution before I touch an ad, so every later decision can be measured.</p></div><div class="card"><h3>Your accounts, your data</h3><p>Campaigns run in accounts you own. You keep full access, during and after our work.</p></div><div class="card"><h3>Nothing hidden</h3><p>Weekly updates, monthly reviews, and a client login that shows approvals, work done and invoices.</p></div></div>'
-
-PORTAL_MOCK = """<div class="mock" role="img" aria-label="Example of the client login: three creatives with their approval status, and an invoice marked paid">
-  <div class="mock-bar"><i></i><i></i><i></i></div>
-  <div class="mock-body">
-    <p class="lbl">Waiting for you · 1</p>
-    <div class="mock-row"><div class="thumb"></div><div><b>Launch offer, square post</b><span>Instagram · version 2</span></div><span class="pill wait">Needs approval</span></div>
-    <p class="lbl" style="margin-top:6px">This month</p>
-    <div class="mock-row"><div class="thumb"></div><div><b>Customer story, video</b><span>Meta Ads · version 1</span></div><span class="pill ok">Approved</span></div>
-    <div class="mock-row"><div class="thumb"></div><div><b>Festival banner</b><span>Change requested by you</span></div><span class="pill chg">Being revised</span></div>
-    <div class="mock-row"><div class="thumb"></div><div><b>Invoice, this month</b><span>Management fee</span></div><span class="pill ok">Paid</span></div>
-  </div></div>"""
+RULES = '<div class="grid g3"><div class="card"><h3>Visibility before changes</h3><p>I fix tracking and attribution before I touch an ad, so every later decision can be measured.</p></div><div class="card"><h3>Your accounts, your data</h3><p>Campaigns run in accounts you own. You keep full access, during and after our work.</p></div><div class="card"><h3>Nothing hidden</h3><p>Weekly updates and monthly reviews. You always know what is happening and why.</p></div></div>'
 
 # ── HOME ──────────────────────────────────────────────────────────────────────
 home = f"""
 <section class="hero" aria-labelledby="h1"><div class="wrap">
   <p class="avail">Taking 2 new clients</p>
   <h1 class="d" id="h1">Performance marketing, <em>run personally.</em></h1>
-  <p class="lede">I'm {NAME}, an independent performance marketer. I plan, run and measure paid advertising for a small number of businesses, and every client can follow the work in a private login.</p>
+  <p class="lede">I'm {NAME}, an independent performance marketer. I plan, run and measure paid advertising for a small number of businesses, and I do the work myself.</p>
   <div class="cta-row"><a class="btn btn-solid" href="#start">Work with me →</a><a class="tlink" href="#onboarding">How onboarding works</a></div>
   <p class="cta-note">You work with me directly. No account managers, no handovers.</p>
 </div></section>
@@ -309,21 +296,13 @@ home = f"""
   <p style="margin-top:32px"><a class="btn btn-solid" href="#start">Start with step one →</a></p>
 </div></section>
 
-<section class="section" aria-labelledby="por-h"><div class="wrap split">
-  <div><p class="lbl">Client login</p><h2 class="d" id="por-h" style="font-size:clamp(36px,6vw,64px);margin-top:16px">You see everything. <em>Always.</em></h2>
-    <p class="lede" style="margin-top:20px">Every client gets a private login on this website. No chasing updates over chat, no wondering what you are paying for.</p>
-    <ul class="ticks"><li><b>Approvals.</b> Every creative reaches you before it is published.</li><li><b>Change requests.</b> Write what you want different. The new version comes back to you.</li><li><b>Monthly work.</b> What was done, what is pending, month by month.</li><li><b>Payments.</b> Every invoice and whether it is paid.</li></ul>
-    <p style="margin-top:26px"><a class="tlink" href="/client/#demo">Try it with sample data →</a></p></div>
-  <div class="rv">{PORTAL_MOCK}</div>
-</div></section>
-
-<section class="section alt" aria-labelledby="ab-h"><div class="wrap">
+<section class="section" aria-labelledby="ab-h"><div class="wrap">
   <div class="head"><p class="lbl">How I work</p><h2 class="d" id="ab-h">Three rules I <em>do not break.</em></h2></div>
   {RULES}
   <p style="margin-top:32px"><a class="tlink" href="/about/">About me →</a>&emsp;<a class="tlink" href="/work/">Selected work →</a></p>
 </div></section>
 
-<section class="section" aria-labelledby="faq-h"><div class="wrap">
+<section class="section alt" aria-labelledby="faq-h"><div class="wrap">
   <div class="head"><p class="lbl">Questions</p><h2 class="d" id="faq-h">What people <em>usually ask.</em></h2></div>
   {faq_html(FAQS)}
 </div></section>
@@ -365,7 +344,7 @@ for s in SERVICES:
   <div class="cta-row"><a class="btn btn-solid" href="#start">Work with me →</a><a class="tlink" href="/#onboarding">How onboarding works</a></div></div></section>
 <section class="section rule"><div class="wrap split" style="align-items:start">
   <div class="prose-block">{"".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in s['body'])}</div>
-  <div><p class="lbl">What you get</p><ul class="ticks">{"".join(f"<li>{e(p)}</li>" for p in s['points'])}</ul>{('<div class="rv" style="margin-top:32px">' + PORTAL_MOCK + '</div>') if s['slug'] == 'social-media-management' else ''}</div>
+  <div><p class="lbl">What you get</p><ul class="ticks">{"".join(f"<li>{e(p)}</li>" for p in s['points'])}</ul></div>
 </div></section>
 <section class="section alt"><div class="wrap"><div class="head"><p class="lbl">Questions</p><h2 class="d">About {e(s['name'])}.</h2></div>{faq_html(s['faqs'])}</div></section>
 {audit_block()}""",
@@ -453,7 +432,7 @@ for a in ARTICLES:
 # ── LOCATION PAGE ─────────────────────────────────────────────────────────────
 KFAQ = [("Where are you based?", "In Kerala, India. I work with businesses across Kerala, the rest of India and abroad."),
         ("Do you only work with Kerala businesses?", "No. Most of the work happens online, so location does not limit it. Being in the same time zone simply makes calls easier for clients in India."),
-        ("Which services do you offer as a freelancer?", "Meta Ads, Google Ads, tracking and attribution, and social media management. Each client also gets a private login to follow approvals, monthly work and invoices."),
+        ("Which services do you offer as a freelancer?", "Meta Ads, Google Ads, tracking and attribution, and social media management."),
         ("How do I start?", "Send the short form on this page. I reply within a few hours and, if it looks like a fit, we set up a 30-minute intro call.")]
 page("/freelance-performance-marketer-kerala/", f"Freelance Performance Marketer in Kerala | {NAME}",
      f"{NAME} is a freelance performance marketer in Kerala, India. Meta Ads, Google Ads, tracking and social media, run personally.",
@@ -468,17 +447,6 @@ page("/freelance-performance-marketer-kerala/", f"Freelance Performance Marketer
 {audit_block()}""",
      [faq_ld(KFAQ), crumbs_ld([("/", "Home"), ("/freelance-performance-marketer-kerala/", "Freelance performance marketer in Kerala")])])
 
-# ── CLIENT LOGIN (the app itself is assets/portal.js) ─────────────────────────
-page("/client/", f"Client login | {NAME}", "Private login for clients: approvals, change requests, monthly work and invoices.",
-     """<section class="section" style="padding-top:clamp(32px,6vw,64px)"><div class="wrap" id="portal" data-state="loading">
-  <noscript><p class="lede">The client login needs JavaScript turned on in your browser.</p></noscript>
-  <p class="lbl" id="portal-loading">Loading…</p>
-</div></section>
-<link rel="stylesheet" href="/assets/portal.css?v=2">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
-<script src="/assets/portal-config.js?v=1" defer></script>
-<script src="/assets/portal.js?v=3" defer></script>""", index=False)
-
 # ── PRIVACY ───────────────────────────────────────────────────────────────────
 page("/privacy/", f"Privacy note | {NAME}", "What happens to the details you enter on this website, in plain words.",
      f"""<section class="p-hero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / Privacy</p><h1 class="d">Privacy <em>note.</em></h1>
@@ -486,10 +454,8 @@ page("/privacy/", f"Privacy note | {NAME}", "What happens to the details you ent
 <section class="section" style="padding-top:0"><div class="wrap"><div class="prose-block">
   <h2>The enquiry form</h2>
   <p><strong>What it asks for.</strong> Your name, company, website, email, phone number, ad budget, what you need help with and your message, so I can reply usefully.</p>
-  <p><strong>Where it goes.</strong> Pressing a send button opens WhatsApp or your email app with your details written into a message, and that message is sent only when you press send there. Your details may also be saved in my private database, hosted by Supabase, so that an enquiry is not lost if the message is never sent. Only I can read it.</p>
+  <p><strong>Where it goes.</strong> Pressing a send button opens WhatsApp or your email app with your details written into a message, and that message is sent only when you press send there. This website itself does not store your details.</p>
   <p><strong>What I use it for.</strong> Only to reply to your enquiry and continue that conversation by phone, WhatsApp or email. I do not sell or share your details and I do not add you to a mailing list.</p>
-  <h2>The client login</h2>
-  <p>Clients sign in with an email address and password. Their account holds the creatives, comments, monthly work records and invoices for their own business. This is stored with Supabase, a hosted database provider, and is visible only to that client and to me. A cookie-like entry in your browser keeps you signed in.</p>
   <h2>Cookies and tracking</h2>
   <p>This site sets no advertising cookies. It remembers your light or dark choice in your own browser. Fonts load from Google Fonts and the site is hosted on GitHub Pages; both see your IP address when a page loads, as any web host does.</p>
   <h2>Removing your details</h2>
@@ -503,7 +469,7 @@ page("/404.html", f"Page not found | {NAME}", "This page does not exist.",
      """<section class="p-hero"><div class="wrap"><p class="lbl">404</p><h1 class="d">This page has <em>moved on.</em></h1>
   <p class="lede">The site was rebuilt and some old addresses no longer exist.</p><div class="cta-row"><a class="btn btn-solid" href="/">Go to the home page</a><a class="tlink" href="/services/">See the services</a></div></div></section>""", index=False)
 
-REDIRECTS = {"performance-marketing": "/", "tools/performance-marketing": "/", "tools": "/", "invest": "/", "apps": "/client/",
+REDIRECTS = {"performance-marketing": "/", "tools/performance-marketing": "/", "tools": "/", "invest": "/", "apps": "/", "client": "/",
              "noxspire": "/", "stock-sense": "/", "dietx": "/", "gym": "/", "punch-edit": "/", "dresser-crab": "/", "tantara": "/", "tools/trading": "/"}
 for old, new in REDIRECTS.items():
     d = os.path.join(ROOT, old)
@@ -512,7 +478,7 @@ for old, new in REDIRECTS.items():
         f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{new}"><meta http-equiv="refresh" content="0;url={new}"></head><body><p>This page has moved. <a href="{new}">Continue</a>.</p></body></html>')
 
 # ── ROBOTS, SITEMAP, LLMS.TXT ─────────────────────────────────────────────────
-open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /client/\n\nSitemap: {SITE}/sitemap.xml\n")
+open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")
@@ -521,9 +487,9 @@ llms = [f"# {NAME}", "",
         "## Services", *[f"- [{s['name']}]({SITE}/{s['slug']}/): {s['short']}" for s in SERVICES], "",
         "## Selected work", f"- [Five client engagements, names private]({SITE}/work/)", "",
         "## Insights", *[f"- [{a['title']}]({SITE}/insights/{a['slug']}/): {a['desc']}" for a in ARTICLES], "",
-        "## How to engage", "- Onboarding: a short form, a 30-minute intro call, a written proposal, then access and a client login.",
+        "## How to engage", "- Onboarding: a short form, a 30-minute intro call, a written proposal, then access to your accounts and the work begins.",
         "- Retained management month to month, or a fixed-scope project (review, roadmap, 30 days of implementation).",
-        "- Every client gets a private login showing approvals, change requests, monthly work and invoices.", "",
+        "",
         "## Questions and answers", *[f"- **{q}** {a}" for q, a in FAQS], "",
         "## Contact", f"- WhatsApp: {PHONE}", f"- [Work with me]({SITE}/#start)", f"- [LinkedIn]({LINKEDIN})", ""]
 open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(llms))

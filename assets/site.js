@@ -41,8 +41,7 @@
     document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
   }
 
-  // Enquiry form: checks the fields, saves the enquiry if the database is connected,
-  // then opens WhatsApp or the visitor's email app with the details written in.
+  // Enquiry form: checks the fields, then opens WhatsApp or the visitor's email app with the details written in.
   var form = document.getElementById('audit-form');
   if (!form || !window.VNSForm) return;
   form.addEventListener('submit', function (e) {
@@ -59,11 +58,6 @@
     var via = e.submitter && e.submitter.dataset.via === 'email' ? 'email' : 'whatsapp';
     var lead = { name: v('#f-name'), company: v('#f-company'), website: v('#f-site'), email: v('#f-email'), phone: r.phone,
       currency: v('#f-cur'), budget: v('#f-budget'), need: v('#f-need'), message: v('#f-problem'), channel: via, page: location.pathname };
-    var db = window.PORTAL || {};
-    if (db.url && db.key) {
-      fetch(db.url + '/rest/v1/leads', { method: 'POST', keepalive: true, body: JSON.stringify(lead),
-        headers: { apikey: db.key, Authorization: 'Bearer ' + db.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' } }).catch(function () {});
-    }
     var text = [
       'Hi Vishnu, I would like to talk about working together.',
       '',

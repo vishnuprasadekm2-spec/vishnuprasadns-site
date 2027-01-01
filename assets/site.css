@@ -1,4 +1,4 @@
-/* vishnuprasadns.com v2. One stylesheet for the public site and the client portal. */
+/* vishnuprasadns.com v2. One stylesheet for the whole site. */
 :root{
   /* Palette: off-white ground, white cards, deep navy, slate text, emerald accent. */
   --bg:#F8FAFC;--bg2:#F1F5F9;--card:#FFFFFF;--ink:#0F172A;--text:#334155;--muted:#64748B;--subtle:#94A3B8;
@@ -130,25 +130,13 @@ main{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))}
 .step p{color:var(--muted);max-width:40em}
 @media(min-width:800px){.step{grid-template-columns:80px 1fr 1.6fr;align-items:baseline;gap:24px}}
 
-/* portal preview (public page) and shared portal pieces */
+/* two-column blocks and tick lists */
 .split{display:grid;gap:40px;align-items:center}
 @media(min-width:960px){.split{grid-template-columns:1fr 1.1fr;gap:72px}}
 .ticks{list-style:none;display:grid;gap:12px;margin-top:22px}
 .ticks li{padding-left:26px;position:relative;color:var(--muted)}
 .ticks li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:6px;border-left:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:rotate(-45deg)}
 .ticks b{color:var(--ink);font-weight:500}
-.mock{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--ink) 30%,transparent);overflow:hidden;font-size:13px}
-.mock-bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
-.mock-bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.mock-body{padding:18px;display:grid;gap:12px}
-.mock-row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
-.thumb{width:44px;height:44px;border-radius:4px;background:linear-gradient(135deg,var(--bg2),var(--line))}
-.mock-row b{display:block;font-weight:500;color:var(--ink)}
-.mock-row span{color:var(--muted);font-size:12px}
-.pill{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.04em;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.pill.ok{color:var(--accent-t);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
-.pill.wait{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
-.pill.chg{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
 
 /* about */
 .about{display:grid;gap:36px}
