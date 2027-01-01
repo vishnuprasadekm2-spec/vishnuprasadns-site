@@ -156,7 +156,7 @@ main{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px))}
 .about img{width:100%;max-width:380px;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.05);border-radius:2px}
 .about .prose{display:grid;gap:16px;color:var(--muted);max-width:38em}
 .about .prose strong{color:var(--ink);font-weight:500}
-@media(min-width:900px){.about{grid-template-columns:380px 1fr;gap:72px;align-items:start}}
+@media(min-width:900px){.about{grid-template-columns:380px 1fr;gap:72px;align-items:start}.about.solo{grid-template-columns:1fr}}
 
 /* quotes */
 .quote{display:grid;gap:18px;align-content:space-between}

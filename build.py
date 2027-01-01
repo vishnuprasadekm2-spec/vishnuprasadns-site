@@ -11,7 +11,7 @@ WA = "918075706171"
 PHONE = "+91 80757 06171"
 LINKEDIN = "https://www.linkedin.com/in/vishnuprasad-ns"
 INSTAGRAM = "https://www.instagram.com/vixnue"
-CSS_V, JS_V = 1, 1
+CSS_V, JS_V = 2, 1
 YEAR = 2027
 pages = []  # (path, lastmod-worthy) for the sitemap
 
@@ -141,7 +141,7 @@ NAV = [("/work/", "Results"), ("/services/", "Services"), ("/#process", "Process
 
 # ── PAGE SHELL ────────────────────────────────────────────────────────────────
 PERSON = {"@type": "Person", "@id": SITE + "/#person", "name": NAME, "alternateName": "Vishnu NS",
-          "jobTitle": "Performance marketer", "url": SITE + "/", "image": SITE + "/assets/portrait.jpg",
+          "jobTitle": "Performance marketer", "url": SITE + "/",
           "address": {"@type": "PostalAddress", "addressRegion": "Kerala", "addressCountry": "IN"},
           "knowsAbout": ["Performance marketing", "Meta Ads", "Google Ads", "Marketing attribution", "Conversion tracking", "Social media management", "Lead generation"],
           "sameAs": [LINKEDIN, INSTAGRAM]}
@@ -325,8 +325,7 @@ home = f"""
   <div class="rv">{PORTAL_MOCK}</div>
 </div></section>
 
-<section class="section" aria-labelledby="ab-h"><div class="wrap about">
-  <img src="/assets/portrait.jpg" alt="{NAME}" width="450" height="756" loading="lazy">
+<section class="section" aria-labelledby="ab-h"><div class="wrap about solo">
   <div><p class="lbl">About</p><h2 class="d" id="ab-h" style="font-size:clamp(36px,6vw,64px);margin:16px 0 24px">I manage ad spend the way I would manage <em>my own.</em></h2>
     <div class="prose"><p>I have spent years inside ad accounts, running them and not writing strategy decks about them. Today I manage <strong>more than ₹5 crore in monthly ad spend</strong> across real estate, healthcare, education, e-commerce and hospitality.</p>
     <p>I work with a small number of clients at a time, so you get my attention and not a junior account manager's. <strong>I optimise for returns, not for pretty reports.</strong></p>
@@ -393,8 +392,7 @@ page("/about/", f"About {NAME} | Independent performance marketer",
      f"{NAME} is an independent performance marketer from Kerala, India, managing ₹5 crore+ in monthly ad spend across eight industries for clients worldwide.",
      f"""<section class="p-hero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / About</p>
   <h1 class="d">I manage ad spend the way I would manage <em>my own.</em></h1></div></section>
-<section class="section" style="padding-top:0"><div class="wrap about">
-  <img src="/assets/portrait.jpg" alt="{NAME}" width="450" height="756">
+<section class="section" style="padding-top:0"><div class="wrap about solo">
   <div class="prose"><p><strong>{NAME} is an independent performance marketer based in Kerala, India.</strong> I run paid advertising for businesses and am judged by what it brings in: leads, bookings, sales and what each one costs.</p>
   <p>I have spent years inside ad accounts, running them and not writing strategy decks about them. Today I manage <strong>more than ₹5 crore in monthly ad spend</strong> across real estate, healthcare, education, e-commerce and hospitality. At that scale every small decision compounds, and you learn where budgets leak.</p>
   <p>I also manage investor accounts in the stock market and run my own venture. When your own money is at risk, you treat other people's budgets differently.</p>
