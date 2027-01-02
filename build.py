@@ -21,7 +21,7 @@ GA_ID = "G-7YR9MG6M9M"        # Google Analytics measurement ID, e.g. "G-XXXXXXX
 META_PIXEL = "740948027955256"  # Meta Pixel (dataset) ID from ad account 306798258654957
 ADS_ID = ""        # Google Ads tag, e.g. "AW-1234567890". Empty = off.
 ADS_LABEL = ""     # Google Ads conversion label for an enquiry, the part after the slash in "AW-123/AbCdEf"
-CSS_V, JS_V = 10, 6
+CSS_V, JS_V = 11, 6
 YEAR = 2027
 TODAY = datetime.date.today().isoformat()
 pages = []  # (path, lastmod-worthy) for the sitemap
@@ -246,10 +246,11 @@ def ledger(rows):
 
 
 def case_html(c, tag="h3"):
+    sub = "h3" if tag == "h2" else "h4"
     return f"""<article class="case rv" id="{c['id']}">
   <div><p class="meta">{e(c['meta'])}</p><{tag}>{e(c['title'])}</{tag}>
     <dl class="facts">{"".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in c['facts'])}</dl></div>
-  <div class="body"><div><h4>The situation</h4><p>{e(c['situation'])}</p></div><div><h4>What I changed</h4><p>{e(c['changed'])}</p></div><div><h4>The result</h4><p>{e(c['result'])}</p></div></div>
+  <div class="body"><div><{sub} class="sub">The situation</{sub}><p>{e(c['situation'])}</p></div><div><{sub} class="sub">What I changed</{sub}><p>{e(c['changed'])}</p></div><div><{sub} class="sub">The result</{sub}><p>{e(c['result'])}</p></div></div>
 </article>"""
 
 
